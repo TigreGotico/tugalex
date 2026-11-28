@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.0a2](https://github.com/TigreGotico/tugalex/tree/3.0.0a2) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.0.0a1...3.0.0a2)
+
+**Merged pull requests:**
+
+- ci: add the informational docs standard check [\#123](https://github.com/TigreGotico/tugalex/pull/123) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.0.0a1](https://github.com/TigreGotico/tugalex/tree/3.0.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/2.5.10a2...3.0.0a1)
