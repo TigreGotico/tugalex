@@ -8,13 +8,38 @@ verify: diff <(ls docs/*.md | xargs -n1 basename | grep -v '^index.md$' | LC_ALL
 see: `../README.md`, `../AGENTS.md`
 -->
 
-TugaLex is a lexicon library for Portuguese: a word list, noun and given-name gender, and homograph pronunciations. These pages show each lookup and list every public name.
+TugaLex gives a Portuguese program the word list of a region, the gender of a noun or a given name, and the pronunciation of a homograph, from data inside the wheel.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/gender-rows-dark.svg">
+  <img alt="Rows of each gender value in the two gender lists. Noun exceptions: 14,295 masculine, 3,685 feminine, 5,369 both genders, 176 none. Given names: 5,010 masculine, 4,694 feminine, 683 both genders." src="img/gender-rows.svg">
+</picture>
+
+`docs/img/plot_gender_rows.py` makes this figure from `tugalex/data/noun_gender_exceptions.csv.gz` and `tugalex/data/given_names.csv.gz`.
+
+## Quickstart
+
+```bash
+uv pip install --prerelease=allow tugalex
+```
+
+```python
+>>> from tugalex import TugaLexicon
+>>> TugaLexicon.get_noun_gender("lei")
+'f'
+>>> TugaLexicon.get_given_name_gender("Isabel")
+'f'
+>>> TugaLexicon().homographs["acordo"]
+{'NOUN': 'ɐˈkoɾdu', 'VERB': 'ɐˈkɔɾdu'}
+```
+
+## Pages
 
 | Page | You get |
 | --- | --- |
 | [quickstart.md](quickstart.md) | Install, then each lookup with its real output |
 | [api.md](api.md) | Every public name with its signature, default and return value |
-| [advanced.md](advanced.md) | Recipes for homographs and the word list, and the edge cases of the lookups |
+| [advanced.md](advanced.md) | Recipes for homographs and the word list, the edge cases of the lookups, and the known defects |
 | [datasets.md](datasets.md) | The data files in the wheel, how to rebuild them, and the projects that use TugaLex |
 
 ## Pick a starting page
@@ -24,10 +49,8 @@ TugaLex is a lexicon library for Portuguese: a word list, noun and given-name ge
 | Get the gender of a noun or a name | [quickstart.md](quickstart.md) |
 | Look up a method or a default | [api.md](api.md) |
 | Read the pronunciation of a homograph | [advanced.md](advanced.md) |
+| Check a known defect | [advanced.md](advanced.md) |
 | Rebuild a dataset | [datasets.md](datasets.md) |
 | Change the repository | [AGENTS.md](../AGENTS.md) |
 
 Runnable scripts for each feature are in [examples/](../examples).
-
----
-[Home](../README.md) · [Quickstart →](quickstart.md)

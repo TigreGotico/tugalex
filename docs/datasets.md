@@ -19,6 +19,24 @@ This page lists the datasets under `tugalex/data/`, says how to rebuild each one
 | `noun_gender_exceptions.csv.gz` | The nouns whose gender the suffix rules get wrong or do not cover, the nouns of both genders, and the closed-class words, some with an empty gender: 23,525 rows. |
 | `given_names.csv.gz` | Given names with their gender: 10,387 rows. |
 
+## Gender values
+
+The two gender lists use the values `m`, `f` and `mf`. The noun list also holds words with an empty gender: closed-class words that take no gender.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/gender-rows-dark.svg">
+  <img alt="Rows of each gender value in the two gender lists. Noun exceptions: 14,295 masculine, 3,685 feminine, 5,369 both genders, 176 none. Given names: 5,010 masculine, 4,694 feminine, 683 both genders." src="img/gender-rows.svg">
+</picture>
+
+| Gender value | Noun exceptions | Given names |
+| --- | ---: | ---: |
+| m | 14,295 | 5,010 |
+| f | 3,685 | 4,694 |
+| mf | 5,369 | 683 |
+| empty | 176 | 0 |
+
+`docs/img/plot_gender_rows.py` makes the figure and `docs/img/gender-rows.json` from the two data files. `tests/test_docs_figures.py` compares that JSON with the data files.
+
 ## Check the counts
 
 Count the rows of a packaged file with the standard library:

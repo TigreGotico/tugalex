@@ -20,7 +20,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 | `tugalex/data/` | The packaged datasets ([datasets.md](docs/datasets.md)) |
 | `scripts/` | The build scripts for the datasets and their override files |
 | `tests/`, `examples/` | The pytest suite and one runnable script for each feature |
-| `docs/` | The documentation |
+| `docs/` | The documentation; `docs/img/` holds the figure scripts, their JSON data and the SVG files |
 | `*.ipynb` | An analysis notebook for the phonetic lexicon dataset on Hugging Face |
 
 ## Setup and tests
@@ -43,5 +43,6 @@ Use uv, never pip. Each `verify` command calls `python`, so run `source .venv/bi
 ## Before you push
 
 1. Run the full test suite.
-2. If you changed a page, run its `verify` command from the `agent-hint` comment after its H1.
-3. A page you add goes in the table of `docs/index.md` and gets an `agent-hint` comment and a footer whose Home link points to the index.
+2. If you changed a figure, run `uv run --with matplotlib python docs/img/plot_gender_rows.py`; `tests/test_docs_figures.py` compares its JSON with the data files.
+3. If you changed a page, run its `verify` command from the `agent-hint` comment after its H1.
+4. A page you add goes in the table of `docs/index.md` and gets an `agent-hint` comment and a footer whose Home link points to the index.

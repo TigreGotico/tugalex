@@ -1,7 +1,7 @@
 # Advanced
 
 <!-- agent-hint
-covers: recipes for homographs and the word list, and the edge cases of the lookups
+covers: recipes for homographs and the word list, the edge cases of the lookups, and the known defects
 source: `tugalex/__init__.py`, `tests/test_lexicon.py`, `tests/test_wordlist.py`
 generated: no
 verify: d=$(mktemp -d) && sed '/^```/d' docs/advanced.md > $d/v.txt && python -I -m doctest $d/v.txt
@@ -67,6 +67,18 @@ The POS casing gotcha, shown:
 True
 >>> lex.homographs["acordo"]["NOUN"]
 'ɐˈkoɾdu'
+```
+
+## Known defects
+
+| Defect | Effect | Status |
+| --- | --- | --- |
+| `get_noun_gender` returns `mf` for `coração`, `moto` and `visão`. Priberam gives `coração` (the organ) as «nome masculino». | A caller that reads the gender from this value has no single gender for these nouns. | Open: [tugaphone#592](https://github.com/TigreGotico/tugaphone/issues/592) covers numerals that take the wrong gender before nouns that TugaLex lists as `mf`. |
+
+```python
+>>> from tugalex import TugaLexicon
+>>> [TugaLexicon.get_noun_gender(w) for w in ("coração", "moto", "visão")]
+['mf', 'mf', 'mf']
 ```
 
 ---
