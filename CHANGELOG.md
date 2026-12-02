@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.0a4](https://github.com/TigreGotico/tugalex/tree/3.0.0a4) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.0.0a3...3.0.0a4)
+
+**Merged pull requests:**
+
+- feat: pt-BR and pt-PT variant pairs and false friends with Priberam sources [\#127](https://github.com/TigreGotico/tugalex/pull/127) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.0.0a3](https://github.com/TigreGotico/tugalex/tree/3.0.0a3) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.0.0a2...3.0.0a3)
