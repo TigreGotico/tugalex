@@ -23,7 +23,9 @@ def test_public_names_of_the_module():
     public = {name for name in vars(tugalex) if not name.startswith("_")
               and getattr(vars(tugalex)[name], "__module__", "tugalex") == "tugalex"}
     assert public >= {"TugaLexicon", "suffix_noun_gender", "NOUN_GENDER_SUFFIXES",
-                      "NOUN_GENDER_PATH", "GIVEN_NAMES_PATH", "WORDLIST_PATH"}
+                      "NOUN_GENDER_PATH", "GIVEN_NAMES_PATH", "WORDLIST_PATH",
+                      "VARIANT_PAIRS_PATH", "FALSE_FRIENDS_PATH", "variant_pairs",
+                      "br_to_pt_map", "pt_to_br_map", "false_friends"}
     for removed in ("REGIONAL_DICT_PATH", "DICTIONARY_REMOVAL_VERSION", "SPELLING_REMOVAL_VERSION",
                     "IPA_MAP", "SYLLABLE_MAP", "WORD_REPLACEMENT_MAP"):
         assert not hasattr(tugalex, removed), removed
@@ -36,6 +38,6 @@ def test_constructor_takes_no_dictionary_path():
 
 def test_packaged_data_files():
     assert sorted(p.name for p in DATA.iterdir() if p.is_file()) == [
-        "given_names.csv.gz", "heterophonic_homographs.csv",
-        "noun_gender_exceptions.csv.gz", "words.csv.gz",
+        "false_friends.json", "given_names.csv.gz", "heterophonic_homographs.csv",
+        "noun_gender_exceptions.csv.gz", "variant_pairs.json", "words.csv.gz",
     ]

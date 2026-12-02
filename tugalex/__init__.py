@@ -1,5 +1,6 @@
 import csv
 import gzip
+import json
 import os
 import re
 from collections import defaultdict
@@ -10,6 +11,8 @@ _DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 NOUN_GENDER_PATH = os.path.join(_DATA_DIR, "noun_gender_exceptions.csv.gz")
 GIVEN_NAMES_PATH = os.path.join(_DATA_DIR, "given_names.csv.gz")
 WORDLIST_PATH = os.path.join(_DATA_DIR, "words.csv.gz")
+VARIANT_PAIRS_PATH = os.path.join(_DATA_DIR, "variant_pairs.json")
+FALSE_FRIENDS_PATH = os.path.join(_DATA_DIR, "false_friends.json")
 
 # Suffix rules for the gender of a Portuguese noun, singular or plural. The
 # first match wins. Each rule is right for at least 80% of the nouns it
@@ -59,6 +62,55 @@ def _wordlists() -> Dict[str, List[str]]:
             for region in row["regions"].split():
                 wordlists[region].append(row["word"])
     return dict(wordlists)
+
+
+@lru_cache(maxsize=1)
+def _variant_pairs() -> List[dict]:
+    with open(VARIANT_PAIRS_PATH, encoding="utf-8") as f:
+        return json.load(f)["pairs"]
+
+
+@lru_cache(maxsize=1)
+def _false_friends() -> Dict[str, List[dict]]:
+    with open(FALSE_FRIENDS_PATH, encoding="utf-8") as f:
+        return {entry["word"]: entry["senses"] for entry in json.load(f)["words"]}
+
+
+def variant_pairs(status: Tuple[str, ...] = ("supported", "partial")) -> List[dict]:
+    """The pt-BR/pt-PT vocabulary pairs whose status is in ``status``.
+
+    Status is "supported" (the Priberam entry of each side carries its regional
+    label), "partial" (one side does) or "unlabelled" (neither does). Each entry
+    has ``br``, ``pt``, ``pos``, ``status``, and ``br_side`` and ``pt_side`` with
+    ``quote``, ``source`` and ``labelled``. The entries are shared: do not edit them.
+    """
+    return [pair for pair in _variant_pairs() if pair["status"] in status]
+
+
+def br_to_pt_map(status: Tuple[str, ...] = ("supported", "partial")) -> Dict[str, List[str]]:
+    """Brazilian word -> its European forms, in file order. A word can have several."""
+    mapping: Dict[str, List[str]] = {}
+    for pair in variant_pairs(status):
+        mapping.setdefault(pair["br"], []).append(pair["pt"])
+    return mapping
+
+
+def pt_to_br_map(status: Tuple[str, ...] = ("supported", "partial")) -> Dict[str, List[str]]:
+    """European word -> its Brazilian forms, in file order. A word can have several."""
+    mapping: Dict[str, List[str]] = {}
+    for pair in variant_pairs(status):
+        mapping.setdefault(pair["pt"], []).append(pair["br"])
+    return mapping
+
+
+def false_friends() -> Dict[str, List[dict]]:
+    """Words whose sense differs between pt-BR and pt-PT: word -> senses.
+
+    Each sense has ``region_label``, ``quote``, ``source`` and ``note``. The
+    keys are the set of words to avoid in a vocabulary conversion. The senses
+    are shared: do not edit them.
+    """
+    return _false_friends()
 
 
 class TugaLexicon:

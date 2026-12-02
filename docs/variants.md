@@ -1,0 +1,76 @@
+# Variant pairs and false friends
+
+<!-- agent-hint
+covers: the pt-BR and pt-PT vocabulary pairs, the false friends, their status values, their sources and the functions that read them
+source: `tugalex/data/variant_pairs.json`, `tugalex/data/false_friends.json`, `tugalex/__init__.py`, `tests/test_variant_pairs.py`
+generated: no
+verify: d=$(mktemp -d) && sed '/^```/d' docs/variants.md > $d/v.txt && python -I -m doctest $d/v.txt
+see: `api.md`, `datasets.md`, `index.md`
+-->
+
+TugaLex lists 24 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 11 words whose meaning differs between the two, for example `rapariga`. Each entry quotes the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
+
+## Look up a pair
+
+```python
+>>> from tugalex import br_to_pt_map, pt_to_br_map
+>>> br_to_pt_map()["ônibus"]
+['autocarro']
+>>> pt_to_br_map()["comboio"]
+['trem']
+```
+
+A map gives a list because a word can have more than one form.
+
+## Status of a pair
+
+The status says how many sides of a pair carry a regional label in the Priberam entry.
+
+| Status | Meaning | Pairs |
+| --- | --- | ---: |
+| `supported` | The entry of each side carries its label, `[Brasil]` or `[Portugal]` | 7 |
+| `partial` | The entry of one side carries its label | 10 |
+| `unlabelled` | Neither entry carries a label | 7 |
+
+`variant_pairs`, `br_to_pt_map` and `pt_to_br_map` return the `supported` and `partial` pairs by default. Pass `status` to change that.
+
+```python
+>>> from tugalex import variant_pairs
+>>> len(variant_pairs()), len(variant_pairs(("unlabelled",)))
+(17, 7)
+>>> br_to_pt_map()["sorvete"]
+Traceback (most recent call last):
+    ...
+KeyError: 'sorvete'
+>>> br_to_pt_map(("unlabelled",))["sorvete"]
+['gelado']
+```
+
+## Read the source of a pair
+
+Each pair has a `br_side` and a `pt_side`. A side holds the Priberam `quote`, its `source` and a `labelled` flag. The source names the saved page in the papers library and the Priberam URL.
+
+```python
+>>> pair = variant_pairs()[0]
+>>> pair["br"], pair["pt"], pair["status"]
+('ônibus', 'autocarro', 'supported')
+>>> pair["pt_side"]["source"]["url"]
+'https://dicionario.priberam.org/autocarro'
+```
+
+## False friends
+
+`false_friends()` returns a dict from a word to its senses. A sense holds `region_label`, `quote`, `source` and `note`. The label is the one in the Priberam entry. `no regional label` means the sense has none.
+
+```python
+>>> from tugalex import false_friends
+>>> sorted(false_friends())
+['banheiro', 'bicha', 'camisola', 'cueca', 'moça', 'passadeira', 'peixe', 'propina', 'puto', 'rapariga', 'rato']
+>>> [sense["note"] for sense in false_friends()["propina"]]
+['pt-PT usage: tuition fee', 'pt-BR: bribe']
+```
+
+A converter that writes Brazilian output avoids a word from this list unless it knows the sense.
+
+---
+[← Advanced](advanced.md) · [Home](index.md) · [Datasets →](datasets.md)
