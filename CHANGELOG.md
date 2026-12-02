@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.0a3](https://github.com/TigreGotico/tugalex/tree/3.0.0a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.0.0a2...3.0.0a3)
+
+**Merged pull requests:**
+
+- docs: index, navigation, agent hints and a data figure [\#125](https://github.com/TigreGotico/tugalex/pull/125) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.0.0a2](https://github.com/TigreGotico/tugalex/tree/3.0.0a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.0.0a1...3.0.0a2)
