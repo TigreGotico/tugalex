@@ -43,7 +43,7 @@ True
 
 ## Documentation
 
-The documentation starts at [docs/index.md](docs/index.md). [docs/quickstart.md](docs/quickstart.md) walks through each lookup with its output. Runnable scripts for each feature are in [examples/](examples).
+The documentation starts at [docs/index.md](docs/index.md). [docs/quickstart.md](docs/quickstart.md) walks through each lookup with its output. Runnable scripts for each feature are in [examples/](examples). Known defects of the data are listed in [docs/advanced.md](docs/advanced.md#known-defects).
 
 ## Development
 
