@@ -30,9 +30,9 @@ The two gender lists use the values `m`, `f` and `mf`. The noun list also holds 
 
 | Gender value | Noun exceptions | Given names |
 | --- | ---: | ---: |
-| `m` | 14,295 | 5,010 |
-| `f` | 3,685 | 4,694 |
-| `mf` | 5,369 | 683 |
+| m | 14,295 | 5,010 |
+| f | 3,685 | 4,694 |
+| mf | 5,369 | 683 |
 | empty | 176 | 0 |
 
 `docs/img/plot_gender_rows.py` makes the figure and `docs/img/gender-rows.json` from the two data files. `tests/test_docs_figures.py` compares that JSON with the data files.

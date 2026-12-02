@@ -73,7 +73,7 @@ True
 
 | Defect | Effect | Status |
 | --- | --- | --- |
-| `get_noun_gender` returns `mf` for `coração`, `moto` and `visão`. Priberam gives `coração` as «nome masculino». | A caller that reads the gender from this value has no single gender for these nouns. | Open: [tugaphone#592](https://github.com/TigreGotico/tugaphone/issues/592) covers numerals that take the wrong gender before nouns that TugaLex lists as `mf`. |
+| `get_noun_gender` returns `mf` for `coração`, `moto` and `visão`. Priberam gives `coração` (the organ) as «nome masculino». | A caller that reads the gender from this value has no single gender for these nouns. | Open: [tugaphone#592](https://github.com/TigreGotico/tugaphone/issues/592) covers numerals that take the wrong gender before nouns that TugaLex lists as `mf`. |
 
 ```python
 >>> from tugalex import TugaLexicon
