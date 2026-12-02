@@ -108,6 +108,29 @@ The POS-dependent pronunciations of the 27 heterophonic homographs, shaped as `{
 (27, 55)
 ```
 
+## Variant pairs and false friends
+
+These module functions read `tugalex/data/variant_pairs.json` and `tugalex/data/false_friends.json`. They load each file on first use and cache it. [variants.md](variants.md) explains the data.
+
+| Name | Returns |
+| --- | --- |
+| `variant_pairs(status=("supported", "partial"))` | The list of pair entries whose status is in `status` |
+| `br_to_pt_map(status=...)` | A dict from a Brazilian word to the list of its European forms |
+| `pt_to_br_map(status=...)` | A dict from a European word to the list of its Brazilian forms |
+| `false_friends()` | A dict from a word to the list of its senses |
+
+```python
+>>> from tugalex import br_to_pt_map, false_friends, pt_to_br_map, variant_pairs
+>>> len(variant_pairs()), len(variant_pairs(("unlabelled",)))
+(17, 7)
+>>> br_to_pt_map()["ônibus"]
+['autocarro']
+>>> pt_to_br_map()["comboio"]
+['trem']
+>>> sorted(false_friends())[:3]
+['banheiro', 'bicha', 'camisola']
+```
+
 ## Module constants
 
 | Name | Value |
@@ -116,6 +139,8 @@ The POS-dependent pronunciations of the 27 heterophonic homographs, shaped as `{
 | `NOUN_GENDER_PATH` | the path of `tugalex/data/noun_gender_exceptions.csv.gz` |
 | `GIVEN_NAMES_PATH` | the path of `tugalex/data/given_names.csv.gz` |
 | `WORDLIST_PATH` | the path of `tugalex/data/words.csv.gz` |
+| `VARIANT_PAIRS_PATH` | the path of `tugalex/data/variant_pairs.json` |
+| `FALSE_FRIENDS_PATH` | the path of `tugalex/data/false_friends.json` |
 
 ---
 [← Quickstart](quickstart.md) · [Home](index.md) · [Advanced →](advanced.md)

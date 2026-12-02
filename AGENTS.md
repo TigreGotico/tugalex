@@ -16,7 +16,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 
 | Path | Holds |
 |---|---|
-| `tugalex/__init__.py` | `TugaLexicon` and the noun-gender suffix rules ([api.md](docs/api.md)) |
+| `tugalex/__init__.py` | `TugaLexicon`, the noun-gender suffix rules and the variant-pair functions ([api.md](docs/api.md)) |
 | `tugalex/data/` | The packaged datasets ([datasets.md](docs/datasets.md)) |
 | `scripts/` | The build scripts for the datasets and their override files |
 | `tests/`, `examples/` | The pytest suite and one runnable script for each feature |

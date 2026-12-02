@@ -1,0 +1,213 @@
+{
+ "source": "Dicionário Priberam da Língua Portuguesa, https://dicionario.priberam.org",
+ "words": [
+  {
+   "word": "rapariga",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "1. Mulher nova. = JOVEM, MOÇA",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rapariga.html",
+      "url": "https://dicionario.priberam.org/rapariga"
+     },
+     "note": "pt-PT: girl/young woman"
+    },
+    {
+     "region_label": "BR regional",
+     "quote": "4. [Brasil: Regionalismo] Prostituta ou concubina.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rapariga.html",
+      "url": "https://dicionario.priberam.org/rapariga"
+     },
+     "note": "pt-BR regional: prostitute; avoid in pt-BR output"
+    }
+   ]
+  },
+  {
+   "word": "moça",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "4. [Brasil, Calão, Depreciativo] [Brasil, Tabuísmo, Depreciativo] Mulher que exerce a prostituição.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_moça.html",
+      "url": "https://dicionario.priberam.org/moça"
+     },
+     "note": "general sense 1 is young woman; BR vulgar senses 4 and 5"
+    }
+   ]
+  },
+  {
+   "word": "puto",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "1. [Portugal, Informal] Criança ou jovem do sexo masculino.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_puto.html",
+      "url": "https://dicionario.priberam.org/puto"
+     },
+     "note": "pt-PT: boy/kid"
+    },
+    {
+     "region_label": "BR",
+     "quote": "3. [Brasil, Informal, Depreciativo] Homem homossexual.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_puto.html",
+      "url": "https://dicionario.priberam.org/puto"
+     },
+     "note": "pt-BR: derogatory"
+    }
+   ]
+  },
+  {
+   "word": "bicha",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "3. [Portugal, Informal] Fileira de pessoas, umas atrás das outras",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html",
+      "url": "https://dicionario.priberam.org/bicha"
+     },
+     "note": "pt-PT: queue"
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "10. [Informal, Depreciativo] Homossexual masculino.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html",
+      "url": "https://dicionario.priberam.org/bicha"
+     },
+     "note": "derogatory; pt-BR does not use bicha for a queue (fila)"
+    }
+   ]
+  },
+  {
+   "word": "propina",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "3. Quantia paga para frequentar um estabelecimento de ensino superior.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_propina.html",
+      "url": "https://dicionario.priberam.org/propina"
+     },
+     "note": "pt-PT usage: tuition fee"
+    },
+    {
+     "region_label": "BR",
+     "quote": "5. [Brasil, Informal] Dinheiro ou bem que se oferece a alguém em troca de favor ou negócio lucrativo, geralmente ilícito",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_propina.html",
+      "url": "https://dicionario.priberam.org/propina"
+     },
+     "note": "pt-BR: bribe"
+    }
+   ]
+  },
+  {
+   "word": "camisola",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "1. [ Vestuário ] Peça de roupa, geralmente com mangas, que se veste pela cabeça e que cobre o tronco.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_camisola.html",
+      "url": "https://dicionario.priberam.org/camisola"
+     },
+     "note": "pt-PT usage: sweater/jersey"
+    },
+    {
+     "region_label": "BR",
+     "quote": "2. [Brasil] [ Vestuário ] Camisa comprida de dormir.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_camisola.html",
+      "url": "https://dicionario.priberam.org/camisola"
+     },
+     "note": "pt-BR: nightdress"
+    }
+   ]
+  },
+  {
+   "word": "cueca",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "3. [ Vestuário ] Peça de roupa interior",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_cueca.html",
+      "url": "https://dicionario.priberam.org/cueca"
+     },
+     "note": "plural cuecas = underpants"
+    },
+    {
+     "region_label": "PT",
+     "quote": "2. [Portugal, Informal] [ Futebol ] Forma de ultrapassar um adversário fazendo passar a bola por entre as pernas dele",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_cueca.html",
+      "url": "https://dicionario.priberam.org/cueca"
+     },
+     "note": "pt-PT football move; pt-BR equivalent caneta"
+    }
+   ]
+  },
+  {
+   "word": "peixe",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "4. [Brasil, Informal] Pessoa que é privilegiada por ser protegida de outra.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_peixe.html",
+      "url": "https://dicionario.priberam.org/peixe"
+     },
+     "note": "pt-BR figurative; sense 3 \"[Informal] Mulher vistosa.\" has no regional label"
+    }
+   ]
+  },
+  {
+   "word": "banheiro",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "3. [Portugal] Pessoa cuja actividade é a vigilância de praias ou estâncias balneares",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+      "url": "https://dicionario.priberam.org/banheiro"
+     },
+     "note": "pt-PT: lifeguard; BR sense 5 is the toilet room"
+    }
+   ]
+  },
+  {
+   "word": "passadeira",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "14. [Brasil] Mulher que passa a roupa a ferro",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+      "url": "https://dicionario.priberam.org/passadeira"
+     },
+     "note": "pt-BR: ironing woman; PT sense 2 is pedestrian crossing"
+    }
+   ]
+  },
+  {
+   "word": "rato",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "8. [Brasil, Informal] Agente policial.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
+      "url": "https://dicionario.priberam.org/rato"
+     },
+     "note": "pt-BR slang: police officer"
+    }
+   ]
+  }
+ ]
+}

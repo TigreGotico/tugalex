@@ -82,4 +82,4 @@ True
 ```
 
 ---
-[← API reference](api.md) · [Home](index.md) · [Datasets →](datasets.md)
+[← API reference](api.md) · [Home](index.md) · [Variants →](variants.md)

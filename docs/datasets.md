@@ -18,6 +18,8 @@ This page lists the datasets under `tugalex/data/`, says how to rebuild each one
 | `heterophonic_homographs.csv` | 27 words pronounced differently depending on POS, 55 rows with the columns `word,pos,ipa`. |
 | `noun_gender_exceptions.csv.gz` | The nouns whose gender the suffix rules get wrong or do not cover, the nouns of both genders, and the closed-class words, some with an empty gender: 23,525 rows. |
 | `given_names.csv.gz` | Given names with their gender: 10,387 rows. |
+| `variant_pairs.json` | 24 pt-BR and pt-PT vocabulary pairs, each side with its Priberam quote and source: 7 supported, 10 partial, 7 unlabelled. `variant_pairs` reads it. |
+| `false_friends.json` | 11 words with 17 senses whose meaning differs between pt-BR and pt-PT, each with its Priberam quote and source. `false_friends` reads it. |
 
 ## Gender values
 
@@ -99,4 +101,4 @@ TugaLex is one piece of the TigreGotico Portuguese NLP stack.
 - [text2spoken](https://github.com/TigreGotico/text2spoken) rewrites written text into the words that a person says when they read it aloud. Its Portuguese rules read the TugaLex word list and the noun and given-name genders.
 
 ---
-[← Advanced](advanced.md) · [Home](index.md)
+[← Variants](variants.md) · [Home](index.md)

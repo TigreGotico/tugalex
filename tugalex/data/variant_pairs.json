@@ -1,0 +1,533 @@
+{
+ "source": "Dicionário Priberam da Língua Portuguesa, https://dicionario.priberam.org",
+ "pairs": [
+  {
+   "br": "ônibus",
+   "pt": "autocarro",
+   "pos": "nome masculino",
+   "status": "supported",
+   "br_side": {
+    "quote": "3. [Brasil] Grande veículo automóvel de transporte colectivo de passageiros, urbano, rodoviário ou turístico. (Equivalente no português de Portugal: autocarro.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_ônibus.html",
+     "url": "https://dicionario.priberam.org/ônibus"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "1. [Portugal] Grande veículo automóvel de transporte colectivo de passageiros, urbano, rodoviário ou turístico. (Equivalente no português do Brasil: ónibus .)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_autocarro.html",
+     "url": "https://dicionario.priberam.org/autocarro"
+    },
+    "labelled": true
+   }
+  },
+  {
+   "br": "trem",
+   "pt": "comboio",
+   "pos": "nome masculino",
+   "status": "partial",
+   "br_side": {
+    "quote": "9. [Brasil] [ Termo ferroviário ] Conjunto de vagões ou carruagens engatadas umas nas outras e puxadas por uma locomotiva. (Equivalente no português de Portugal: comboio.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_trem.html",
+     "url": "https://dicionario.priberam.org/trem"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "1. Conjunto de vagões ou carruagens engatadas umas nas outras e puxadas por uma locomotiva (ex.: comboio de alta velocidade ). [Equivalente no português do Brasil: trem.]",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_comboio.html",
+     "url": "https://dicionario.priberam.org/comboio"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "celular",
+   "pt": "telemóvel",
+   "pos": "nome masculino",
+   "status": "supported",
+   "br_side": {
+    "quote": "4. [Brasil] Aparelho portátil com autonomia energética, que funciona em radiofrequência e permite efectuar ligações telefónicas . (Equivalente no português de Portugal: telemóvel.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_celular.html",
+     "url": "https://dicionario.priberam.org/celular"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "1. [Portugal] Aparelho portátil com autonomia energética, que funciona em radiofrequência e permite efectuar ligações telefónicas . (Equivalente no português do Brasil: celular.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_telemóvel.html",
+     "url": "https://dicionario.priberam.org/telemóvel"
+    },
+    "labelled": true
+   }
+  },
+  {
+   "br": "geladeira",
+   "pt": "frigorífico",
+   "pos": "nome feminino/masculino",
+   "status": "partial",
+   "br_side": {
+    "quote": "2. [Brasil] Aparelho electrodoméstico em que se conservam frescos os produtos alimentares. (Equivalente no português de Portugal: frigorífico.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_geladeira.html",
+     "url": "https://dicionario.priberam.org/geladeira"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "3. Aparelho electrodoméstico em que se conservam frescos os produtos alimentares. (Equivalente no português do Brasil: geladeira.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_frigorífico.html",
+     "url": "https://dicionario.priberam.org/frigorífico"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "banheiro",
+   "pt": "casa de banho",
+   "pos": "nome masculino / loc.",
+   "status": "partial",
+   "br_side": {
+    "quote": "5. [Brasil] Compartimento dotado de equipamento sanitário que permite realizar as necessidades fisiológicas e a higiene pessoal. = CASA DE BANHO, CASINHA",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+     "url": "https://dicionario.priberam.org/banheiro"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "casa de banho • Compartimento dotado de equipamento sanitário que permite realizar as necessidades fisiológicas e a higiene pessoal. = BANHEIRO, CASINHA",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_casa_de_banho.html",
+     "url": "https://dicionario.priberam.org/casa%20de%20banho"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "sorvete",
+   "pt": "gelado",
+   "pos": "nome masculino",
+   "status": "unlabelled",
+   "br_side": {
+    "quote": "1. Creme congelado, doce e aromatizado, feito geralmente de água, leite ou sumo de frutas. = GELADO",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_sorvete.html",
+     "url": "https://dicionario.priberam.org/sorvete"
+    },
+    "labelled": false
+   },
+   "pt_side": {
+    "quote": "7. Sobremesa congelada, doce e aromatizada, feita geralmente de água, leite ou sumo de frutas. = SORVETE",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_gelado.html",
+     "url": "https://dicionario.priberam.org/gelado"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "suco",
+   "pt": "sumo",
+   "pos": "nome masculino",
+   "status": "unlabelled",
+   "br_side": {
+    "quote": "3. Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUMO",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_suco.html",
+     "url": "https://dicionario.priberam.org/suco"
+    },
+    "labelled": false
+   },
+   "pt_side": {
+    "quote": "1. Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUCO",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_sumo.html",
+     "url": "https://dicionario.priberam.org/sumo"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "açougue",
+   "pt": "talho",
+   "pos": "nome masculino",
+   "status": "unlabelled",
+   "br_side": {
+    "quote": "1. Estabelecimento comercial onde se vende carne. = TALHO",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_açougue.html",
+     "url": "https://dicionario.priberam.org/açougue"
+    },
+    "labelled": false
+   },
+   "pt_side": {
+    "quote": "4. Casa ou secção de um estabelecimento onde se vende carne. = AÇOUGUE",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_talho.html",
+     "url": "https://dicionario.priberam.org/talho"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "xícara",
+   "pt": "chávena",
+   "pos": "nome feminino",
+   "status": "unlabelled",
+   "br_side": {
+    "quote": "1. Pequeno recipiente para tomar chá ou outra bebida",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_xícara.html",
+     "url": "https://dicionario.priberam.org/xícara"
+    },
+    "labelled": false
+   },
+   "pt_side": {
+    "quote": "1. Recipiente com uma pega, onde se serve leite, chá ou qualquer outra bebida.",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_chávena.html",
+     "url": "https://dicionario.priberam.org/chávena"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "terno",
+   "pt": "fato",
+   "pos": "nome masculino",
+   "status": "supported",
+   "br_side": {
+    "quote": "3. [Brasil] [ Vestuário ] Indumentária completa, geralmente da mesma fazenda, composto de casaco , colete e calças ou de casaco e calças.",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_terno.html",
+     "url": "https://dicionario.priberam.org/terno"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "2. [Portugal] [ Vestuário ] Indumentária completa, geralmente do mesmo tecido, composta de casaco , colete e calças ou de casaco e calças.",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_fato.html",
+     "url": "https://dicionario.priberam.org/fato"
+    },
+    "labelled": true
+   }
+  },
+  {
+   "br": "cardápio",
+   "pt": "ementa",
+   "pos": "nome masculino / feminino",
+   "status": "unlabelled",
+   "br_side": {
+    "quote": "2. Relação dos pratos de uma refeição. = EMENTA, MENU",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_cardápio.html",
+     "url": "https://dicionario.priberam.org/cardápio"
+    },
+    "labelled": false
+   },
+   "pt_side": {
+    "quote": "5. Lista de pratos de uma refeição. = CARDÁPIO, MENU",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_ementa.html",
+     "url": "https://dicionario.priberam.org/ementa"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "grama",
+   "pt": "relva",
+   "pos": "nome feminino",
+   "status": "unlabelled",
+   "br_side": {
+    "quote": "2. [Figurado] Relva.",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_grama.html",
+     "url": "https://dicionario.priberam.org/grama"
+    },
+    "labelled": false
+   },
+   "pt_side": {
+    "quote": "2. Terreno coberto de erva. = RELVADO",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_relva.html",
+     "url": "https://dicionario.priberam.org/relva"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "fila",
+   "pt": "bicha",
+   "pos": "nome feminino",
+   "status": "partial",
+   "br_side": {
+    "quote": "2. Organização alinhada de pessoas, geralmente por ordem de chegada, onde há grande afluência (ex.: pôs-se na fila para entrar no museu ). = BICHA",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_fila.html",
+     "url": "https://dicionario.priberam.org/fila"
+    },
+    "labelled": false
+   },
+   "pt_side": {
+    "quote": "3. [Portugal, Informal] Fileira de pessoas, umas atrás das outras (ex.: bicha da caixa do supermercado ). = FILA",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html",
+     "url": "https://dicionario.priberam.org/bicha"
+    },
+    "labelled": true
+   }
+  },
+  {
+   "br": "moça",
+   "pt": "rapariga",
+   "pos": "nome feminino",
+   "status": "unlabelled",
+   "br_side": {
+    "quote": "1. Pessoa nova do sexo feminino. = RAPARIGA",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_moça.html",
+     "url": "https://dicionario.priberam.org/moça"
+    },
+    "labelled": false
+   },
+   "pt_side": {
+    "quote": "1. Mulher nova. = JOVEM, MOÇA",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rapariga.html",
+     "url": "https://dicionario.priberam.org/rapariga"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "mouse",
+   "pt": "rato",
+   "pos": "nome masculino",
+   "status": "partial",
+   "br_side": {
+    "quote": "[Brasil] [ Informática ] Dispositivo que se liga ao computador e que serve para transmitir ordens por botões e alterar a posição do cursor sobre o monitor do computador. (Equivalente no português de Portugal: rato.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_mouse.html",
+     "url": "https://dicionario.priberam.org/mouse"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "6. [ Informática ] Dispositivo que se liga ao computador e que serve para transmitir ordens por botões e alterar a posição do cursor sobre o monitor do computador. (Equivalente no português do Brasil: mouse .)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
+     "url": "https://dicionario.priberam.org/rato"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "time",
+   "pt": "equipa",
+   "pos": "nome masculino / feminino",
+   "status": "partial",
+   "br_side": {
+    "quote": "[Brasil] [ Desporto ] [ Esporte ] Grupo de pessoas que praticam a mesma modalidade desportiva e entram juntas numa competição (ex.: time de futebol ). = EQUIPA",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_time.html",
+     "url": "https://dicionario.priberam.org/time"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "2. [ Desporto ] [ Esporte ] Grupo de pessoas que praticam a mesma modalidade desportiva e entram juntas numa competição.",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_equipa.html",
+     "url": "https://dicionario.priberam.org/equipa"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "aeromoça",
+   "pt": "hospedeira",
+   "pos": "nome feminino",
+   "status": "partial",
+   "br_side": {
+    "quote": "[Brasil] Profissional que vela pela segurança e pelo conforto dos passageiros a bordo dos aviões comerciais; comissária de bordo. = ASSISTENTE DE BORDO",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_aeromoça.html",
+     "url": "https://dicionario.priberam.org/aeromoça"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "2. Profissional que vela pela segurança e pelo conforto dos passageiros a bordo dos aviões comerciais; comissária de bordo. = ASSISTENTE DE BORDO",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_hospedeira.html",
+     "url": "https://dicionario.priberam.org/hospedeira"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "pedágio",
+   "pt": "portagem",
+   "pos": "nome masculino / feminino",
+   "status": "supported",
+   "br_side": {
+    "quote": "2. [Brasil] Taxa cobrada pela utilização de estruturas destinadas ao transporte, como auto-estradas , pontes, etc (ex.: o pedágio subiu ). [Equivalente no português de Portugal: portagem.]",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pedágio.html",
+     "url": "https://dicionario.priberam.org/pedágio"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "2. [Portugal] Taxa cobrada pela utilização de estruturas destinadas ao transporte ou circulação de veículos, como auto-estradas , pontes, etc. [Equivalente no Brasil: pedágio.]",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_portagem.html",
+     "url": "https://dicionario.priberam.org/portagem"
+    },
+    "labelled": true
+   }
+  },
+  {
+   "br": "carteira de motorista",
+   "pt": "carta de condução",
+   "pos": "loc. nominal",
+   "status": "supported",
+   "br_side": {
+    "quote": "carteira de motorista • [Brasil] • [Brasil] O mesmo que carteira de habilitação .",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_carteira_de_motorista.html",
+     "url": "https://dicionario.priberam.org/carteira%20de%20motorista"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "carta de condução • [Portugal] • [Portugal] Documento oficial que habilita uma pessoa para conduzir determinado tipo de veículos na via pública. (Equivalentes no português do Brasil: carteira de habilitação, carteira de motorista.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_carta_de_condução.html",
+     "url": "https://dicionario.priberam.org/carta%20de%20condução"
+    },
+    "labelled": true
+   }
+  },
+  {
+   "br": "faixa de pedestres",
+   "pt": "passadeira",
+   "pos": "loc. nominal / nome feminino",
+   "status": "supported",
+   "br_side": {
+    "quote": "faixa de pedestres • [Brasil] • [Brasil] Sinalização colocada sobre os pavimentos, destinada à passagem ou atravessamento dos peões . (Equivalentes no português de Portugal: passagem de peões, passadeira.) = ZEBRA",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_faixa_de_pedestres.html",
+     "url": "https://dicionario.priberam.org/faixa%20de%20pedestres"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "2. [Portugal] Larga tira ou sinalização colocada sobre os pavimentos, destinada à passagem ou atravessamento dos peões . (Equivalente no português do Brasil: faixa de pedestres.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+     "url": "https://dicionario.priberam.org/passadeira"
+    },
+    "labelled": true
+   }
+  },
+  {
+   "br": "tela",
+   "pt": "ecrã",
+   "pos": "nome feminino / masculino",
+   "status": "partial",
+   "br_side": {
+    "quote": "7. [Brasil] Superfície, geralmente branca, na qual se projectam vistas fixas ou animadas. = ECRÃ",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_tela.html",
+     "url": "https://dicionario.priberam.org/tela"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "1. Superfície, geralmente branca, na qual se projectam vistas fixas ou animadas. = PANTALHA, TELA",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_ecrã.html",
+     "url": "https://dicionario.priberam.org/ecrã"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "usuário",
+   "pt": "utilizador",
+   "pos": "nome masculino",
+   "status": "partial",
+   "br_side": {
+    "quote": "3. [Brasil] Pessoa que faz uso do computador, de programas, sistemas ou serviços informáticos. = UTILIZADOR",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_usuário.html",
+     "url": "https://dicionario.priberam.org/usuário"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "2. [ Informática ] Pessoa que faz uso do computador, de programas, sistemas ou serviços informáticos. = USUÁRIO",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_utilizador.html",
+     "url": "https://dicionario.priberam.org/utilizador"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "café da manhã",
+   "pt": "pequeno-almoço",
+   "pos": "nome masculino",
+   "status": "partial",
+   "br_side": {
+    "quote": "1. [Brasil, Cabo Verde] A primeira refeição da manhã. = DEJEJUM, DESJEJUM",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_café_da_manhã.html",
+     "url": "https://dicionario.priberam.org/café%20da%20manhã"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "1. A primeira refeição da manhã. = DEJEJUM, DESJEJUM",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pequeno-almoço.html",
+     "url": "https://dicionario.priberam.org/pequeno-almoço"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "caminhão",
+   "pt": "camião",
+   "pos": "nome masculino",
+   "status": "supported",
+   "br_side": {
+    "quote": "[Brasil] Carro grande com motor próprio, de quatro ou mais rodas, destinado ao o transporte de mercadorias. (Equivalente no português de Portugal: camião.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_caminhão.html",
+     "url": "https://dicionario.priberam.org/caminhão"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "1. [Portugal] Carro grande com motor próprio, de quatro ou mais rodas, destinado ao o transporte de mercadorias. (Equivalente no português do Brasil: caminhão.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_camião.html",
+     "url": "https://dicionario.priberam.org/camião"
+    },
+    "labelled": true
+   }
+  }
+ ]
+}

@@ -40,6 +40,7 @@ uv pip install --prerelease=allow tugalex
 | [quickstart.md](quickstart.md) | Install, then each lookup with its real output |
 | [api.md](api.md) | Every public name with its signature, default and return value |
 | [advanced.md](advanced.md) | Recipes for homographs and the word list, the edge cases of the lookups, and the known defects |
+| [variants.md](variants.md) | The pt-BR and pt-PT vocabulary pairs and the false friends, with their sources |
 | [datasets.md](datasets.md) | The data files in the wheel, how to rebuild them, and the projects that use TugaLex |
 
 ## Pick a starting page
@@ -50,6 +51,7 @@ uv pip install --prerelease=allow tugalex
 | Look up a method or a default | [api.md](api.md) |
 | Read the pronunciation of a homograph | [advanced.md](advanced.md) |
 | Check a known defect | [advanced.md](advanced.md) |
+| Convert pt-BR words to pt-PT, or the reverse | [variants.md](variants.md) |
 | Rebuild a dataset | [datasets.md](datasets.md) |
 | Change the repository | [AGENTS.md](../AGENTS.md) |
 
