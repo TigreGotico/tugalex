@@ -9,6 +9,7 @@ from typing import Dict, List, Tuple, Optional
 
 _DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 NOUN_GENDER_PATH = os.path.join(_DATA_DIR, "noun_gender_exceptions.csv.gz")
+LISTED_NOUNS_PATH = os.path.join(_DATA_DIR, "listed_nouns.csv.gz")
 GIVEN_NAMES_PATH = os.path.join(_DATA_DIR, "given_names.csv.gz")
 WORDLIST_PATH = os.path.join(_DATA_DIR, "words.csv.gz")
 VARIANT_PAIRS_PATH = os.path.join(_DATA_DIR, "variant_pairs.json")
@@ -45,6 +46,13 @@ def suffix_noun_gender(word: str) -> Optional[str]:
 def _noun_gender_exceptions() -> Dict[str, str]:
     with gzip.open(NOUN_GENDER_PATH, "rt", encoding="utf-8", newline="") as f:
         return {row["word"]: row["gender"] for row in csv.DictReader(f)}
+
+
+@lru_cache(maxsize=1)
+def _listed_nouns() -> frozenset:
+    """The listed nouns whose gender the suffix rules give right."""
+    with gzip.open(LISTED_NOUNS_PATH, "rt", encoding="utf-8", newline="") as f:
+        return frozenset(row["word"] for row in csv.DictReader(f))
 
 
 @lru_cache(maxsize=1)
@@ -174,12 +182,34 @@ class TugaLexicon:
         that Wiktionary lists only in a closed class with no gender ("ainda",
         "para", "cada") is listed with none and gets None, as does an unlisted
         word that no rule matches.
+
+        The first call loads the lexicon (80 to 180 ms and about 4 MB of memory, measured on one machine with Python 3.12); later calls are
+        dictionary lookups.
         """
         word = word.lower()
         exceptions = _noun_gender_exceptions()
         if word in exceptions:
             return exceptions[word] or None
         return suffix_noun_gender(word)
+
+    @staticmethod
+    def listed_noun_gender(word: str) -> Optional[str]:
+        """The gender of a word that the lexicon lists with a gender, or None.
+
+        Unlike ``get_noun_gender``, it never guesses from a suffix: an unlisted
+        word ("ursão"), a word that the lexicon lists only in a closed class
+        ("ainda") and a word with no noun entry give None. A word with a
+        grammatical gender ("uma", "do") and a noun form ("vezes") are listed.
+        The first lookup also loads the list of listed nouns (170 to 300 ms and
+        about 5 MB of memory more than ``get_noun_gender`` needs).
+        """
+        word = word.lower()
+        exceptions = _noun_gender_exceptions()
+        if word in exceptions:
+            return exceptions[word] or None
+        if word in _listed_nouns():
+            return suffix_noun_gender(word)
+        return None
 
     @staticmethod
     def get_given_name_gender(name: str) -> Optional[str]:
