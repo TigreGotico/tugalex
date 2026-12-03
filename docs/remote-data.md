@@ -36,7 +36,7 @@ To change a pin, read the new commit from `https://huggingface.co/api/datasets/<
 
 ## The cache
 
-The cache path is `$XDG_CACHE_HOME/tugalex/<repo>/<commit>/<path>`. When `XDG_CACHE_HOME` is not set, the cache is under `~/.cache`. A download goes to a temporary file first and then replaces the target, so an interrupted download leaves no partial file. TugaLex checks the sha256 of a cached file each time it reads it, and downloads the file again when the check fails. A new pin uses a new path, so old copies stay until you delete them.
+The cache path is `$XDG_CACHE_HOME/tugalex/<repo>/<commit>/<path>`. When `XDG_CACHE_HOME` is not set, the cache is under `~/.cache`. A download goes to a temporary file with the process and thread number in its name, and then replaces the target, so an interrupted download leaves no partial file. TugaLex checks the sha256 of a cached file each time it reads it, and downloads the file again when the check fails. A new pin uses a new path, so old copies stay until you delete them.
 
 ## Offline mode
 
@@ -56,11 +56,11 @@ except RemoteDataError as error:
 
 ## Lookups
 
-All five lookups ignore letter case and accents: "evora" finds "Évora".
+The lookups try the exact spelling first. When the list has no such spelling, they ignore letter case and accents: "evora" finds "Évora", and "CALCAR" finds both "calcar" and "calçar".
 
-`toponym(word)` returns a dict with `toponym`, `type` (`cidade`, `país`, `região`, ...), `part_of` and `demonyms`, or `None`. It merges all rows of a place. A cross-reference row such as `= Vietnã (PB)` counts as the place `Vietnã`, without the variety tag. `gentilic(word)` returns the list of places that the gentílico names, or `None`. `is_toponym(word)` returns a boolean.
+`toponym(word)` returns a list with one dict for each place of that name, or `None`. A dict has `toponym`, `type` (`cidade`, `país`, `região`, ...), `part_of` and `demonyms`. A name can belong to several places: `Belém` is a city of Jordânia with `belemita`, a city of Palestina with `belenense` and `betlemita`, and a town of Lisboa with `belenense`. Each place keeps its own gentílicos. A cross-reference row such as `= Vietnã (PB)` is a place of its own with the name `Vietnã`, an empty `type` and an empty `part_of`. `gentilic(word)` returns the list of places that the gentílico names, or `None`. `is_toponym(word)` returns a boolean.
 
-`deverbal_nouns(verb)` returns the nouns of the Portal for a verb, in the Portal order, or an empty list. `source_verb(noun)` returns the verb, or `None`. When two verbs list one noun, the first verb in the file wins. The dictionaries are not complete: a missing word does not mean that the word is not a toponym or a deverbal noun.
+`deverbal_nouns(verb)` returns the nouns of the Portal for a verb, in the Portal order, or an empty list. `calcar` and `calçar` are two verbs with their own nouns. A folded match joins the nouns of every verb that has the folded spelling. `source_verb(noun)` returns the verb, or `None`. When two verbs list one noun, the first verb in the file wins. The dictionaries are not complete: a missing word does not mean that the word is not a toponym or a deverbal noun.
 
 Example rows from the pinned files: `Lisboa` has the gentílico `lisboeta`, `Porto` has `portuense`, `abalar` has `abalamento, abaladura, abaladela, abalada, abalo`, and `cantar` has `cantada, canto, cantoria`.
 

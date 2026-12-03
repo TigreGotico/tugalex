@@ -20,6 +20,11 @@ ROWS = [
     ("Lisboa", "cidade", "lisboano", "adjetivo", "Lisboa (Portugal)"),
     ("Lisboa", "cidade", "lisboeta", "nome", "Lisboa (Portugal)"),
     ("= Vietnã (PB)", "", "vietnamita", "adjetivo", ""),
+    ("Belém", "cidade", "belemita", "nome", "Jordânia"),
+    ("Belém", "cidade", "belenense", "nome", "Palestina"),
+    ("Belém", "cidade", "betlemita", "nome", "Palestina"),
+    ("Belém", "vila", "belenense", "nome", "Lisboa (Portugal)"),
+    ("Belem", "vila", "belemense", "nome", "Pará"),
 ]
 
 
@@ -35,6 +40,8 @@ DEVERBAL_ROWS = [
     ("abalar", ["abalamento", "abaladura", "abaladela", "abalada", "abalo"]),
     ("aclimar", ["aclimação"]),
     ("aclimatar", ["aclimatação", "aclimação"]),
+    ("calcar", ["calcadura", "calcada", "calcadela", "calcamento", "calcagem", "calcão"]),
+    ("calçar", ["calçadura", "calçamento"]),
 ]
 
 
@@ -66,6 +73,18 @@ def test_source_verb(cached_deverbal):
     assert TugaLexicon.source_verb("aclimatacao") == "aclimatar"
 
 
+def test_exact_verb_beats_folded_collision(cached_deverbal):
+    assert TugaLexicon.deverbal_nouns("calcar") == [
+        "calcadura", "calcada", "calcadela", "calcamento", "calcagem", "calcão"]
+    assert TugaLexicon.deverbal_nouns("calçar") == ["calçadura", "calçamento"]
+    assert TugaLexicon.source_verb("calçadura") == "calçar"
+
+
+def test_folded_verb_merges_colliding_verbs(cached_deverbal):
+    assert TugaLexicon.deverbal_nouns("CALCAR") == [
+        "calcadura", "calcada", "calcadela", "calcamento", "calcagem", "calcão", "calçadura", "calçamento"]
+
+
 def test_source_verb_first_listed_verb_wins(cached_deverbal):
     assert TugaLexicon.source_verb("aclimação") == "aclimar"
 
@@ -90,15 +109,15 @@ def cached(tmp_path, monkeypatch):
 
 
 def test_toponym_merges_rows_of_one_place(cached):
-    assert TugaLexicon.toponym("Évora") == {
+    assert TugaLexicon.toponym("Évora") == [{
         "toponym": "Évora", "type": "cidade", "part_of": "Évora (Portugal)",
         "demonyms": ["eborense"],
-    }
+    }]
 
 
 def test_toponym_ignores_case_and_accents(cached):
-    assert TugaLexicon.toponym("EVORA")["toponym"] == "Évora"
-    assert TugaLexicon.toponym("évora")["toponym"] == "Évora"
+    assert [p["toponym"] for p in TugaLexicon.toponym("EVORA")] == ["Évora"]
+    assert [p["toponym"] for p in TugaLexicon.toponym("évora")] == ["Évora"]
 
 
 def test_toponym_unknown_word(cached):
@@ -108,20 +127,36 @@ def test_toponym_unknown_word(cached):
 
 
 def test_cross_reference_row_names_the_place(cached):
-    assert TugaLexicon.toponym("Vietnã") == {
+    assert TugaLexicon.toponym("Vietnã") == [{
         "toponym": "Vietnã", "type": "", "part_of": "", "demonyms": ["vietnamita"],
-    }
+    }]
+
+
+def test_homonym_places_stay_apart(cached):
+    places = TugaLexicon.toponym("Belém")
+    assert [(p["part_of"], p["demonyms"]) for p in places] == [
+        ("Jordânia", ["belemita"]),
+        ("Palestina", ["belenense", "betlemita"]),
+        ("Lisboa (Portugal)", ["belenense"]),
+    ]
+
+
+def test_exact_spelling_beats_folded_match(cached):
+    assert [p["part_of"] for p in TugaLexicon.toponym("Belem")] == ["Pará"]
+    assert len(TugaLexicon.toponym("belem")) == 4
 
 
 def test_gentilic_gives_the_place(cached):
     assert [p["toponym"] for p in TugaLexicon.gentilic("Lisboeta")] == ["Lisboa"]
+    assert [p["part_of"] for p in TugaLexicon.gentilic("belenense")] == [
+        "Palestina", "Lisboa (Portugal)"]
     assert TugaLexicon.gentilic("eborense")[0]["part_of"] == "Évora (Portugal)"
     assert TugaLexicon.gentilic("mesa") is None
 
 
 def test_result_is_a_copy(cached):
-    TugaLexicon.toponym("Lisboa")["demonyms"].clear()
-    assert TugaLexicon.toponym("Lisboa")["demonyms"] == ["lisboano", "lisboeta"]
+    TugaLexicon.toponym("Lisboa")[0]["demonyms"].clear()
+    assert TugaLexicon.toponym("Lisboa")[0]["demonyms"] == ["lisboano", "lisboeta"]
 
 
 def test_offline_without_cache_names_url_and_cache_path(tmp_path, monkeypatch):
@@ -167,9 +202,14 @@ def test_pinned_dataset_download(tmp_path, monkeypatch):
     path = remote.fetch(remote.TOPONYMS)
     assert hashlib.sha256(path.read_bytes()).hexdigest() == remote.TOPONYMS.sha256
     assert len(path.read_text(encoding="utf-8").splitlines()) == 3114
-    assert "lisboeta" in TugaLexicon.toponym("Lisboa")["demonyms"]
-    assert TugaLexicon.toponym("Porto")["demonyms"] == ["portuense"]
-    assert TugaLexicon.toponym("Évora")["part_of"] == "Évora (Portugal)"
+    assert "lisboeta" in TugaLexicon.toponym("Lisboa")[0]["demonyms"]
+    assert TugaLexicon.toponym("Porto")[0]["demonyms"] == ["portuense"]
+    assert TugaLexicon.toponym("Évora")[0]["part_of"] == "Évora (Portugal)"
+    assert [(p["part_of"], p["demonyms"]) for p in TugaLexicon.toponym("Belém")] == [
+        ("Jordânia", ["belemita"]),
+        ("Palestina", ["belenense", "betlemita"]),
+        ("Lisboa (Portugal)", ["belenense"]),
+    ]
     assert [p["toponym"] for p in TugaLexicon.gentilic("lisboeta")] == ["Lisboa"]
 
 
@@ -185,5 +225,8 @@ def test_pinned_deverbal_download(tmp_path, monkeypatch):
         "abalamento", "abaladura", "abaladela", "abalada", "abalo"]
     assert TugaLexicon.deverbal_nouns("cantar") == ["cantada", "canto", "cantoria"]
     assert TugaLexicon.deverbal_nouns("falar") == ["falação", "fala"]
+    assert TugaLexicon.deverbal_nouns("calcar") == [
+        "calcadura", "calcada", "calcadela", "calcamento", "calcagem", "calcão"]
+    assert TugaLexicon.deverbal_nouns("calçar") == ["calçadura", "calçamento"]
     assert TugaLexicon.source_verb("canto") == "cantar"
     assert TugaLexicon.source_verb("aclimação") == "aclimar"

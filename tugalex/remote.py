@@ -1,7 +1,8 @@
 """On-demand download of large reference datasets from Hugging Face."""
 import hashlib
+import http.client
 import os
-import urllib.error
+import threading
 import urllib.request
 from pathlib import Path
 from typing import NamedTuple
@@ -56,17 +57,17 @@ def fetch(remote: RemoteFile) -> Path:
     try:
         with urllib.request.urlopen(remote.url, timeout=60) as response:
             data = response.read()
-    except (urllib.error.URLError, TimeoutError) as error:
+        if _sha256(data) != remote.sha256:
+            raise RemoteDataError(f"{remote.url} does not match the pinned sha256 {remote.sha256}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        partial = target.with_name(f"{target.name}.{os.getpid()}.{threading.get_ident()}.part")
+        partial.write_bytes(data)
+        os.replace(partial, target)
+    except (OSError, http.client.HTTPException) as error:
         raise RemoteDataError(
-            f"cannot download {remote.url} ({error}); copy the file to {target} "
-            "or fix the network"
+            f"cannot download {remote.url} to {target} ({error!r}); copy the file to "
+            "that path or fix the network"
         ) from error
-    if _sha256(data) != remote.sha256:
-        raise RemoteDataError(f"{remote.url} does not match the pinned sha256 {remote.sha256}")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    partial = target.with_name(f"{target.name}.{os.getpid()}.part")
-    partial.write_bytes(data)
-    os.replace(partial, target)
     return target
 
 
