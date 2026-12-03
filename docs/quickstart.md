@@ -8,7 +8,7 @@ verify: d=$(mktemp -d) && sed '/^```/d' docs/quickstart.md > $d/q.txt && python 
 see: `api.md`, `advanced.md`, `index.md`
 -->
 
-This page walks through the lookups of `TugaLexicon`. All data ships in the package as CSV and gzip CSV. TugaLex needs no network access, no model files and no API keys.
+This page walks through the lookups of `TugaLexicon`. All data ships in the package as CSV and gzip CSV. The lookups of this page need no network access, no model files and no API keys. Place names and deverbal nouns download on first use: see [remote-data.md](remote-data.md).
 
 ## Install
 

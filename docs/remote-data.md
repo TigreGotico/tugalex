@@ -1,0 +1,76 @@
+# Remote data
+
+<!-- agent-hint
+covers: the datasets that TugaLex downloads from Hugging Face on first use, their pins, the cache and the offline mode
+source: `tugalex/remote.py`, `tugalex/__init__.py`, `tests/test_toponyms.py`
+generated: no
+verify: for s in $(grep -o '[0-9a-f]\{40\}\|[0-9a-f]\{64\}' tugalex/remote.py); do grep -q $s docs/remote-data.md || exit 1; done
+see: `api.md`, `datasets.md`, `index.md`
+-->
+
+Large reference datasets do not ship in the wheel. TugaLex downloads each one from Hugging Face the first time a lookup needs it, checks it against a pinned sha256 and keeps it in a local cache. The wheel stays the same size when a dataset grows.
+
+## What downloads
+
+| Dataset | File | Rows | Read by |
+| --- | --- | --- | --- |
+| [TigreGotico/dicionario-de-toponimos-e-gentilicos](https://huggingface.co/datasets/TigreGotico/dicionario-de-toponimos-e-gentilicos) | `data/toponimos.jsonl` | 3,114 | `toponym`, `gentilic`, `is_toponym` |
+| [TigreGotico/dicionario-de-nomes-deverbais](https://huggingface.co/datasets/TigreGotico/dicionario-de-nomes-deverbais) | `data/deverbais.jsonl` | 6,219 | `deverbal_nouns`, `source_verb` |
+
+Both datasets hold lists of the Portal da Língua Portuguesa (ILTEC). The Portal calls its content "de livre acesso", which is not an open licence. Read the terms on each dataset card before you redistribute the data.
+
+Nothing downloads when you import TugaLex or create a `TugaLexicon`. The first call of a lookup method downloads its file. Later calls in the same process reuse the parsed list.
+
+## The pins
+
+`tugalex/remote.py` pins each file by the full commit sha of its dataset and by the sha256 of the file.
+
+| Dataset | Commit | sha256 |
+| --- | --- | --- |
+| toponyms and gentílicos | `b4fe3a8b4462b89af535bb3df8aae0b50c33a88d` | `e7a0de4f8815d5084aa9fb8c65a6b32784bce00a5be7551933865c370d68c54f` |
+| deverbal nouns | `95f67fb33fa55f68d8e251f4f7d35142ab616f91` | `16a3929090c582071f3e86a5e756f478229beec42f45ed464a2381ec11913411` |
+
+The URL has the form `https://huggingface.co/datasets/<repo>/resolve/<commit>/<path>`. A file that does not match its sha256 raises `RemoteDataError` and is not written to the cache.
+
+To change a pin, read the new commit from `https://huggingface.co/api/datasets/<repo>`, download the file at that commit, compute its sha256, and change the `RemoteFile` in `tugalex/remote.py`. Then update the table above and the row counts in the tests.
+
+## The cache
+
+The cache path is `$XDG_CACHE_HOME/tugalex/<repo>/<commit>/<path>`. When `XDG_CACHE_HOME` is not set, the cache is under `~/.cache`. A download goes to a temporary file with the process and thread number in its name, and then replaces the target, so an interrupted download leaves no partial file. TugaLex checks the sha256 of a cached file each time it reads it, and downloads the file again when the check fails. A new pin uses a new path, so old copies stay until you delete them.
+
+## Offline mode
+
+Set `TUGALEX_OFFLINE=1` to forbid every download. A lookup then uses the cache only. When the cache has no valid copy, the call raises `RemoteDataError`. The message names the URL and the cache path. To prepare an offline machine, download the file on a machine with a network and copy it to the cache path.
+
+A call without a network gives the same error. The message names the URL and the cache path.
+
+```python
+from tugalex import TugaLexicon
+from tugalex.remote import RemoteDataError
+
+try:
+    TugaLexicon.toponym("Lisboa")
+except RemoteDataError as error:
+    print(error)
+```
+
+## Lookups
+
+The lookups try the exact spelling first. When the list has no such spelling, they ignore letter case and accents: "evora" finds "Évora", and "CALCAR" finds both "calcar" and "calçar".
+
+`toponym(word)` returns a list with one dict for each place of that name, or `None`. A dict has `toponym`, `type` (`cidade`, `país`, `região`, ...), `part_of` and `demonyms`. A name can belong to several places: `Belém` is a city of Jordânia with `belemita`, a city of Palestina with `belenense` and `betlemita`, and a town of Lisboa with `belenense`. Each place keeps its own gentílicos. A cross-reference row such as `= Vietnã (PB)` is a place of its own with the name `Vietnã`, an empty `type` and an empty `part_of`. `gentilic(word)` returns the list of places that the gentílico names, or `None`. `is_toponym(word)` returns a boolean.
+
+`deverbal_nouns(verb)` returns the nouns of the Portal for a verb, in the Portal order, or an empty list. `calcar` and `calçar` are two verbs with their own nouns. A folded match joins the nouns of every verb that has the folded spelling. `source_verb(noun)` returns the verb, or `None`. When two verbs list one noun, the first verb in the file wins. The dictionaries are not complete: a missing word does not mean that the word is not a toponym or a deverbal noun.
+
+Example rows from the pinned files: `Lisboa` has the gentílico `lisboeta`, `Porto` has `portuense`, `abalar` has `abalamento, abaladura, abaladela, abalada, abalo`, and `cantar` has `cantada, canto, cantoria`.
+
+## Test
+
+The default test run uses small local files and no network. One test for each dataset downloads the pinned file and checks the sha256 and rows quoted from it:
+
+```bash
+TUGALEX_NETWORK=1 .venv/bin/python -m pytest tests/test_toponyms.py
+```
+
+---
+[← Datasets](datasets.md) · [Home](index.md)

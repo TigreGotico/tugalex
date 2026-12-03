@@ -3,9 +3,12 @@ import gzip
 import json
 import os
 import re
+import unicodedata
 from collections import defaultdict
 from functools import lru_cache
 from typing import Dict, List, Tuple, Optional
+
+from tugalex import remote
 
 _DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 NOUN_GENDER_PATH = os.path.join(_DATA_DIR, "noun_gender_exceptions.csv.gz")
@@ -59,6 +62,69 @@ def _listed_nouns() -> frozenset:
 def _given_names() -> Dict[str, str]:
     with gzip.open(GIVEN_NAMES_PATH, "rt", encoding="utf-8", newline="") as f:
         return {row["name"]: row["gender"] for row in csv.DictReader(f)}
+
+
+def _lookup_key(word: str) -> str:
+    """Case-folded word without accents."""
+    decomposed = unicodedata.normalize("NFD", word.strip().casefold())
+    return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
+class _Index:
+    """Items by exact key and by folded key; a lookup tries the exact key first."""
+
+    def __init__(self) -> None:
+        self.exact: Dict[str, list] = {}
+        self.folded: Dict[str, list] = {}
+
+    def add(self, key: str, item) -> None:
+        for table, k in ((self.exact, key), (self.folded, _lookup_key(key))):
+            items = table.setdefault(k, [])
+            if not any(item is other for other in items):
+                items.append(item)
+
+    def get(self, word: str) -> list:
+        return self.exact.get(word) or self.folded.get(_lookup_key(word), [])
+
+
+@lru_cache(maxsize=2)
+def _toponym_index(file: remote.RemoteFile) -> Tuple[_Index, _Index]:
+    """Places by name, and places by demonym. One place per name, type and part_of."""
+    by_name, by_demonym = _Index(), _Index()
+    places: Dict[Tuple[str, str, str], dict] = {}
+    with open(remote.fetch(file), encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            name = row["toponym"]
+            if name.startswith("= "):
+                name = re.sub(r"\s*\([^)]*\)$", "", name[2:])
+            ident = (name, row["type"], row["part_of"])
+            if ident not in places:
+                places[ident] = {"toponym": name, "type": row["type"],
+                                 "part_of": row["part_of"], "demonyms": []}
+                by_name.add(name, places[ident])
+            place = places[ident]
+            if row["demonym"] not in place["demonyms"]:
+                place["demonyms"].append(row["demonym"])
+            by_demonym.add(row["demonym"], place)
+    return by_name, by_demonym
+
+
+@lru_cache(maxsize=2)
+def _deverbal_index(file: remote.RemoteFile) -> Tuple[_Index, _Index]:
+    """Verb -> its nouns, and noun -> the verbs that list it, in file order."""
+    nouns_of, verbs_of = _Index(), _Index()
+    with open(remote.fetch(file), encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            nouns_of.add(row["verb"], row)
+            for noun in row["nouns"]:
+                verbs_of.add(noun, row)
+    return nouns_of, verbs_of
+
+
+def _toponym_row(place: dict) -> dict:
+    return dict(place, demonyms=list(place["demonyms"]))
 
 
 @lru_cache(maxsize=1)
@@ -222,3 +288,80 @@ class TugaLexicon:
         and accents, so "isabel" and "joão" are not found.
         """
         return _given_names().get(name)
+
+
+    @staticmethod
+    def toponym(word: str) -> Optional[List[dict]]:
+        """
+        Look up a place name in the Portal da Língua Portuguesa list of
+        toponyms and gentílicos (Hugging Face dataset
+        TigreGotico/dicionario-de-toponimos-e-gentilicos).
+
+        The list downloads on first use and stays in the cache (see
+        ``tugalex.remote``); it raises ``RemoteDataError`` when it cannot.
+        A name can belong to several places ("Belém" is a city of Palestina,
+        a city of Jordânia and a town of Lisboa), so the result is a list with
+        one dict for each place. The exact spelling is tried first; when the
+        list has no such name, the match ignores letter case and accents
+        ("evora" finds "Évora"). A cross-reference row ("= Vietnã (PB)") is a
+        place of its own with the name "Vietnã" and an empty ``type`` and
+        ``part_of``.
+
+        Returns:
+            Optional[List[dict]]: for each place ``toponym``, ``type``
+                ("cidade", "país", ...), ``part_of`` (the country or region,
+                as the Portal prints it) and ``demonyms`` (the gentílicos of
+                that place only); None when the list has no such name.
+        """
+        by_name, _ = _toponym_index(remote.TOPONYMS)
+        places = by_name.get(word)
+        return [_toponym_row(place) for place in places] or None
+
+    @staticmethod
+    def gentilic(word: str) -> Optional[List[dict]]:
+        """
+        The places that a gentílico names, each in the shape of the items of
+        :meth:`toponym`. The exact spelling is tried first, then the match
+        ignores letter case and accents. None when the list has no such
+        gentílico.
+        """
+        _, by_demonym = _toponym_index(remote.TOPONYMS)
+        places = by_demonym.get(word)
+        return [_toponym_row(place) for place in places] or None
+
+    @staticmethod
+    def is_toponym(word: str) -> bool:
+        """True when :meth:`toponym` finds the place."""
+        return TugaLexicon.toponym(word) is not None
+
+    @staticmethod
+    def deverbal_nouns(verb: str) -> List[str]:
+        """
+        The nouns that the Portal da Língua Portuguesa dictionary of deverbal
+        nouns (Hugging Face dataset TigreGotico/dicionario-de-nomes-deverbais)
+        derives from a verb, in the order of the Portal.
+
+        The list downloads on first use (see ``tugalex.remote``). The exact
+        spelling is tried first ("calcar" and "calçar" are two verbs). When
+        the list has no such verb, the match ignores letter case and accents
+        and joins the nouns of every verb with that folded spelling. The list
+        is empty when the verb is absent, and the dictionary is not complete.
+        """
+        nouns_of, _ = _deverbal_index(remote.DEVERBAIS)
+        nouns: List[str] = []
+        for row in nouns_of.get(verb):
+            nouns.extend(noun for noun in row["nouns"] if noun not in nouns)
+        return nouns
+
+    @staticmethod
+    def source_verb(noun: str) -> Optional[str]:
+        """
+        The verb that a deverbal noun comes from, or None when the dictionary
+        does not list the noun. When two verbs list the same noun ("aclimação"
+        under "aclimar" and "aclimatar"), the first one in the file wins. The
+        exact spelling is tried first, then the match ignores letter case and
+        accents.
+        """
+        _, verbs_of = _deverbal_index(remote.DEVERBAIS)
+        rows = verbs_of.get(noun)
+        return rows[0]["verb"] if rows else None
