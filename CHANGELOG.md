@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.1a1](https://github.com/TigreGotico/tugalex/tree/3.0.1a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.0.0a4...3.0.1a1)
+
+**Merged pull requests:**
+
+- fix: correct noun genders and add listed\_noun\_gender [\#130](https://github.com/TigreGotico/tugalex/pull/130) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.0.0a4](https://github.com/TigreGotico/tugalex/tree/3.0.0a4) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.0.0a3...3.0.0a4)
