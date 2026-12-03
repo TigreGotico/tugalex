@@ -8,7 +8,7 @@ verify: diff <(ls tugalex/data | LC_ALL=C sort) <(grep -o '^| `[A-Za-z_.]*` ' do
 see: `api.md`, `index.md`
 -->
 
-This page lists the datasets under `tugalex/data/`, says how to rebuild each one, and names the projects that read TugaLex. All data ships inside the wheel, and no call reads the network.
+This page lists the datasets under `tugalex/data/`, says how to rebuild each one, and names the projects that read TugaLex. The data of this page ships inside the wheel. Large datasets download on first use instead: see [remote-data.md](remote-data.md).
 
 ## Files in the wheel
 
@@ -101,4 +101,4 @@ TugaLex is one piece of the TigreGotico Portuguese NLP stack.
 - [text2spoken](https://github.com/TigreGotico/text2spoken) rewrites written text into the words that a person says when they read it aloud. Its Portuguese rules read the TugaLex word list and the noun and given-name genders.
 
 ---
-[← Variants](variants.md) · [Home](index.md)
+[← Variants](variants.md) · [Home](index.md) · [Remote data →](remote-data.md)

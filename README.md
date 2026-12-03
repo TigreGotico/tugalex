@@ -12,6 +12,8 @@ TugaLex is a lexicon library for Portuguese. It gives the word list of the Portu
 
 TugaLex has no pronunciation dictionary and no spelling conversion. For pronunciation, use [orthography2ipa](https://github.com/TigreGotico/orthography2ipa). For spelling conversion, use [desacordo_ortografico](https://github.com/TigreGotico/desacordo_ortografico).
 
+Place names, gentílicos and deverbal nouns download from Hugging Face on first use; see [`docs/remote-data.md`](docs/remote-data.md).
+
 ## Install
 
 ```bash

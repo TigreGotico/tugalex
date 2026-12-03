@@ -16,6 +16,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 
 | Path | Holds |
 |---|---|
+| `tugalex/remote.py` | The pinned download and cache of the Hugging Face datasets ([remote-data.md](docs/remote-data.md)) |
 | `tugalex/__init__.py` | `TugaLexicon`, the noun-gender suffix rules and the variant-pair functions ([api.md](docs/api.md)) |
 | `tugalex/data/` | The packaged datasets ([datasets.md](docs/datasets.md)) |
 | `scripts/` | The build scripts for the datasets and their override files |
@@ -38,7 +39,7 @@ Use uv, never pip. Each `verify` command calls `python`, so run `source .venv/bi
 
 1. The package has no third-party runtime dependency. `dependencies` in `pyproject.toml` stays empty ([README](README.md)).
 2. The word list, `get_noun_gender` and `get_given_name_gender` stay silent. The downstream workflow runs the desacordo_ortografico suite against the pull request, and a `DeprecationWarning` fails that job ([api.md](docs/api.md)).
-3. Every dataset ships inside the wheel under `tugalex/data/`, and no call reads the network ([datasets.md](docs/datasets.md)).
+3. A small dataset ships inside the wheel under `tugalex/data/` ([datasets.md](docs/datasets.md)). A large reference dataset downloads on demand from Hugging Face through `tugalex/remote.py`, pinned by commit and sha256 ([remote-data.md](docs/remote-data.md)). No other call reads the network, and the default test run uses no network.
 
 ## Before you push
 

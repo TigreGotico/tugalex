@@ -27,6 +27,9 @@ test = ["pytest"]
 Homepage = "https://github.com/TigreGotico/tugalex"
 Repository = "https://github.com/TigreGotico/tugalex"
 
+[tool.pytest.ini_options]
+markers = ["network: downloads from Hugging Face; runs only with TUGALEX_NETWORK=1"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["tugalex*"]

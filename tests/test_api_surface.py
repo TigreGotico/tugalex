@@ -11,7 +11,9 @@ DATA = Path(tugalex.__file__).parent / "data"
 
 def test_public_names_of_the_class():
     public = {name for name in dir(TugaLexicon) if not name.startswith("_")}
-    assert public == {"get_wordlist", "get_noun_gender", "get_given_name_gender"}
+    assert public == {"get_wordlist", "get_noun_gender", "get_given_name_gender",
+                      "toponym", "gentilic", "is_toponym", "deverbal_nouns",
+                      "source_verb"}
 
 
 def test_public_attributes_of_an_instance():

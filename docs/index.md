@@ -4,7 +4,7 @@
 covers: every documentation page in reading order, with what the reader gets from each
 source: `docs/`
 generated: no
-verify: diff <(ls docs/*.md | xargs -n1 basename | grep -v '^index.md$' | LC_ALL=C sort) <(grep -o '^| \[[^]]*\]([a-z_]*\.md)' docs/index.md | sed 's/.*(\(.*\))/\1/' | LC_ALL=C sort)
+verify: diff <(ls docs/*.md | xargs -n1 basename | grep -v '^index.md$' | LC_ALL=C sort) <(grep -o '^| \[[^]]*\]([a-z_-]*\.md)' docs/index.md | sed 's/.*(\(.*\))/\1/' | LC_ALL=C sort)
 see: `../README.md`, `../AGENTS.md`
 -->
 
@@ -42,6 +42,7 @@ uv pip install --prerelease=allow tugalex
 | [advanced.md](advanced.md) | Recipes for homographs and the word list, the edge cases of the lookups, and the known defects |
 | [variants.md](variants.md) | The pt-BR and pt-PT vocabulary pairs and the false friends, with their sources |
 | [datasets.md](datasets.md) | The data files in the wheel, how to rebuild them, and the projects that use TugaLex |
+| [remote-data.md](remote-data.md) | The datasets that download from Hugging Face on first use, their pins, the cache and offline mode |
 
 ## Pick a starting page
 
@@ -53,6 +54,7 @@ uv pip install --prerelease=allow tugalex
 | Check a known defect | [advanced.md](advanced.md) |
 | Convert pt-BR words to pt-PT, or the reverse | [variants.md](variants.md) |
 | Rebuild a dataset | [datasets.md](datasets.md) |
+| Look up a place name, a gentílico or a deverbal noun | [remote-data.md](remote-data.md) |
 | Change the repository | [AGENTS.md](../AGENTS.md) |
 
 Runnable scripts for each feature are in [examples/](../examples).

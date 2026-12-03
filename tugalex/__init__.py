@@ -3,9 +3,12 @@ import gzip
 import json
 import os
 import re
+import unicodedata
 from collections import defaultdict
 from functools import lru_cache
 from typing import Dict, List, Tuple, Optional
+
+from tugalex import remote
 
 _DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 NOUN_GENDER_PATH = os.path.join(_DATA_DIR, "noun_gender_exceptions.csv.gz")
@@ -51,6 +54,53 @@ def _noun_gender_exceptions() -> Dict[str, str]:
 def _given_names() -> Dict[str, str]:
     with gzip.open(GIVEN_NAMES_PATH, "rt", encoding="utf-8", newline="") as f:
         return {row["name"]: row["gender"] for row in csv.DictReader(f)}
+
+
+def _lookup_key(word: str) -> str:
+    """Case-folded word without accents."""
+    decomposed = unicodedata.normalize("NFD", word.strip().casefold())
+    return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
+@lru_cache(maxsize=2)
+def _toponym_index(file: remote.RemoteFile) -> Tuple[Dict[str, dict], Dict[str, List[str]]]:
+    """Places by lookup key, and demonym key -> keys of the places it names."""
+    places: Dict[str, dict] = {}
+    demonym_places: Dict[str, List[str]] = {}
+    with open(remote.fetch(file), encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            name = row["toponym"]
+            if name.startswith("= "):
+                name = re.sub(r"\s*\([^)]*\)$", "", name[2:])
+            key = _lookup_key(name)
+            place = places.setdefault(key, {"toponym": name, "type": "", "part_of": "", "demonyms": []})
+            place["type"] = place["type"] or row["type"]
+            place["part_of"] = place["part_of"] or row["part_of"]
+            if row["demonym"] not in place["demonyms"]:
+                place["demonyms"].append(row["demonym"])
+            keys = demonym_places.setdefault(_lookup_key(row["demonym"]), [])
+            if key not in keys:
+                keys.append(key)
+    return places, demonym_places
+
+
+@lru_cache(maxsize=2)
+def _deverbal_index(file: remote.RemoteFile) -> Tuple[Dict[str, List[str]], Dict[str, str]]:
+    """Verb key -> its nouns, and noun key -> the first verb that lists it."""
+    nouns_of: Dict[str, List[str]] = {}
+    verb_of: Dict[str, str] = {}
+    with open(remote.fetch(file), encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            nouns_of[_lookup_key(row["verb"])] = row["nouns"]
+            for noun in row["nouns"]:
+                verb_of.setdefault(_lookup_key(noun), row["verb"])
+    return nouns_of, verb_of
+
+
+def _toponym_row(place: dict) -> dict:
+    return dict(place, demonyms=list(place["demonyms"]))
 
 
 @lru_cache(maxsize=1)
@@ -192,3 +242,69 @@ class TugaLexicon:
         and accents, so "isabel" and "joão" are not found.
         """
         return _given_names().get(name)
+
+
+    @staticmethod
+    def toponym(word: str) -> Optional[dict]:
+        """
+        Look up a place name in the Portal da Língua Portuguesa list of
+        toponyms and gentílicos (Hugging Face dataset
+        TigreGotico/dicionario-de-toponimos-e-gentilicos).
+
+        The list downloads on first use and stays in the cache (see
+        ``tugalex.remote``); it raises ``RemoteDataError`` when it cannot.
+        Case and accents are ignored: "évora" finds "Évora". A cross-reference
+        row ("= Vietnã (PB)") counts as the place it names, without the
+        variety tag.
+
+        Returns:
+            Optional[dict]: ``toponym``, ``type`` ("cidade", "país", ...; empty
+                for a place with cross-reference rows only), ``part_of`` (the
+                country or region, as the Portal prints it) and ``demonyms``
+                (every gentílico of the place); None when the list has no
+                such place.
+        """
+        places, _ = _toponym_index(remote.TOPONYMS)
+        place = places.get(_lookup_key(word))
+        return _toponym_row(place) if place else None
+
+    @staticmethod
+    def gentilic(word: str) -> Optional[List[dict]]:
+        """
+        The places that a gentílico names, each in the shape of
+        :meth:`toponym`. Case and accents are ignored. None when the list has
+        no such gentílico.
+        """
+        places, demonym_places = _toponym_index(remote.TOPONYMS)
+        keys = demonym_places.get(_lookup_key(word))
+        return [_toponym_row(places[key]) for key in keys] if keys else None
+
+    @staticmethod
+    def is_toponym(word: str) -> bool:
+        """True when :meth:`toponym` finds the place."""
+        return TugaLexicon.toponym(word) is not None
+
+    @staticmethod
+    def deverbal_nouns(verb: str) -> List[str]:
+        """
+        The nouns that the Portal da Língua Portuguesa dictionary of deverbal
+        nouns (Hugging Face dataset TigreGotico/dicionario-de-nomes-deverbais)
+        derives from a verb, in the order of the Portal.
+
+        The list downloads on first use (see ``tugalex.remote``). Case and
+        accents are ignored. The list is empty when the verb is absent, and
+        the dictionary is not complete.
+        """
+        nouns_of, _ = _deverbal_index(remote.DEVERBAIS)
+        return list(nouns_of.get(_lookup_key(verb), []))
+
+    @staticmethod
+    def source_verb(noun: str) -> Optional[str]:
+        """
+        The verb that a deverbal noun comes from, or None when the dictionary
+        does not list the noun. When two verbs list the same noun ("aclimação"
+        under "aclimar" and "aclimatar"), the first one in the file wins. Case
+        and accents are ignored.
+        """
+        _, verb_of = _deverbal_index(remote.DEVERBAIS)
+        return verb_of.get(_lookup_key(noun))
