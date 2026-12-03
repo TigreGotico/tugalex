@@ -80,6 +80,7 @@ SOURCE_URL = "https://kaikki.org/dictionary/Portuguese/kaikki.org-dictionary-Por
 SOURCE_PAGE = "https://kaikki.org/dictionary/Portuguese/index.html"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = REPO_ROOT / "tugalex" / "data" / "noun_gender_exceptions.csv.gz"
+LISTED_OUTPUT = REPO_ROOT / "tugalex" / "data" / "listed_nouns.csv.gz"
 OVERRIDES = Path(__file__).resolve().parent / "noun_gender_overrides.csv"
 
 # Word classes whose words are not nouns unless they also have a noun entry.
@@ -285,11 +286,24 @@ def write(listed: dict[str, str], output: Path) -> None:
     print(f"wrote {output} ({output.stat().st_size} bytes): {len(listed)} exceptions {counts}")
 
 
+def write_listed(words: set[str], output: Path) -> None:
+    """The listed nouns whose gender the suffix rules give right, one word per row."""
+    with open(output, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, filename="") as fh:
+        text = io.TextIOWrapper(fh, encoding="utf-8", newline="")
+        writer = csv.writer(text, lineterminator="\n")
+        writer.writerow(["word"])
+        writer.writerows([w] for w in sorted(words))
+        text.flush()
+        text.detach()
+    print(f"wrote {output} ({output.stat().st_size} bytes): {len(words)} words")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--source", default=SOURCE_URL,
                         help="kaikki.org Portuguese JSONL dump, as a URL or a local path")
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--listed-output", type=Path, default=LISTED_OUTPUT)
     args = parser.parse_args()
     lexicon, date = build(args.source)
     print(f"source: {args.source} ({date})")
@@ -298,6 +312,7 @@ def main() -> None:
     print(f"{len(lexicon)} words in, {len(listed)} exceptions out, "
           f"{len(lexicon) - len(listed)} read correctly by the suffix rules")
     write(listed, args.output)
+    write_listed({w for w, g in lexicon.items() if g and w not in listed}, args.listed_output)
 
 
 if __name__ == "__main__":

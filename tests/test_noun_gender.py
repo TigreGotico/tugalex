@@ -148,3 +148,74 @@ def test_non_noun_rows_override_a_suffix_rule():
         non_nouns = [row["word"] for row in csv.DictReader(f) if not row["gender"]]
     assert "ainda" in non_nouns
     assert [w for w in non_nouns if suffix_noun_gender(w) is None] == []
+
+
+# Masculine nouns in -são (augmentatives, surnames, tools). The abstract -são
+# nouns (Latin -sio) stay feminine through the suffix rule. Gender: MorphoBr
+# (+M / +F) and Priberam ("nome masculino" / "nome feminino") agree on each.
+@pytest.mark.parametrize("word", [
+    "pisão", "pisões", "sansão", "sansões", "balsão", "balsões", "casão",
+    "casões", "salsão", "salsões", "fossão", "fossões", "lousão", "lousões",
+    "remessão", "remessões", "arremessão", "arremessões", "cortesões",
+])
+def test_masculine_sao_nouns(word):
+    assert TugaLexicon.get_noun_gender(word) == "m"
+
+
+@pytest.mark.parametrize("word", [
+    "decisão", "decisões", "divisão", "divisões", "invasão", "explosão",
+    "concussão", "concussões", "ostensão", "ostensões",
+])
+def test_abstract_sao_nouns_are_feminine(word):
+    assert TugaLexicon.get_noun_gender(word) == "f"
+
+
+# MorphoBr: martelada+N+F, cambadela+N+F; Priberam: "nome feminino" for both.
+# The English Wiktionary gives both "m" in error. "noventa" is "nome
+# masculino" in Priberam and +M in MorphoBr, so it stays "m".
+@pytest.mark.parametrize("word,gender", [
+    ("martelada", "f"), ("marteladas", "f"), ("cambadela", "f"),
+    ("cambadelas", "f"), ("noventa", "m"), ("noventas", "m"),
+])
+def test_ada_ela_nouns_and_numeral_noun(word, gender):
+    assert TugaLexicon.get_noun_gender(word) == gender
+
+
+# listed_noun_gender answers only for words that the lexicon lists with a
+# gender. "são" has a noun entry ("o são", a healthy person). "ursão" is not
+# in the lexicon: get_noun_gender guesses "f" from the suffix, and
+# listed_noun_gender gives None. "falava" is only a verb form.
+@pytest.mark.parametrize("word,gender", [
+    ("vez", "f"), ("vezes", "f"), ("casa", "f"), ("casas", "f"), ("nações", "f"),
+    ("pisão", "m"), ("Pisão", "m"), ("martelada", "f"), ("artista", "mf"),
+    ("são", "m"),
+])
+def test_listed_noun_gender(word, gender):
+    assert TugaLexicon.listed_noun_gender(word) == gender
+
+
+@pytest.mark.parametrize("word", ["ursão", "ursões", "falava", "zzk", "", "ainda", "para"])
+def test_listed_noun_gender_unlisted(word):
+    assert TugaLexicon.listed_noun_gender(word) is None
+
+
+def test_get_noun_gender_still_guesses_unlisted_words():
+    assert TugaLexicon.get_noun_gender("zzkão") is None
+    assert TugaLexicon.get_noun_gender("ursão") == "f"
+
+
+# Listed with the wrong gender by the English Wiktionary head template (an
+# error in the source). Priberam: "nome masculino" for "feminino" (the
+# grammatical gender, "o feminino"), "arroubo", "boizinho", "batateiro";
+# "nome feminino" for "sopeira" (the tureen), "lamela", "adimplência";
+# "nome de dois géneros" for "magrizela".
+@pytest.mark.parametrize("word,gender", [
+    ("feminino", "m"), ("arroubo", "m"), ("boizinho", "m"), ("batateiro", "m"),
+    ("pereiro", "m"), ("afiador", "m"), ("afiadores", "m"),
+    ("sopeira", "f"), ("sopeiras", "f"), ("lamela", "f"), ("adimplência", "f"),
+    ("sinarquia", "f"), ("magrizela", "mf"),
+    # Priberam agrees with the listed gender
+    ("marambaia", "m"), ("ruivina", "m"),
+])
+def test_wiktionary_gender_errors(word, gender):
+    assert TugaLexicon.get_noun_gender(word) == gender
