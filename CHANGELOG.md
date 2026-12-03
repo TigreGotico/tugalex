@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.0a1](https://github.com/TigreGotico/tugalex/tree/3.1.0a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.0.1a1...3.1.0a1)
+
+**Merged pull requests:**
+
+- feat: toponym, gentilic and deverbal-noun lookups from on-demand Hugging Face data [\#129](https://github.com/TigreGotico/tugalex/pull/129) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.0.1a1](https://github.com/TigreGotico/tugalex/tree/3.0.1a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.0.0a4...3.0.1a1)
