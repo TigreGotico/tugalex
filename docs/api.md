@@ -43,7 +43,7 @@ The grammatical gender of a Portuguese common noun, singular or plural, in any l
 
 It returns `"m"` or `"f"`, `"mf"` for a noun of both genders, or `None`. It returns `None` for a word that Wiktionary lists only in a closed class and with no gender, and when no rule applies and the word is not listed. A noun of both genders is a common-gender noun (`"o/a artista"`), a noun whose gender changes with its meaning (`"o rádio"`, the set; `"a rádio"`, the station), or a noun whose gender differs between Portugal and Brazil.
 
-The exceptions file `tugalex/data/noun_gender_exceptions.csv.gz` decides first. Then the suffix rules in `tugalex.NOUN_GENDER_SUFFIXES` apply, in order. The suffixes `-ção`, `-são`, `-dade`, `-tude`, `-gem`, `-eza` and `-ise` are feminine. The suffixes `-o` (not `-ão`), `-or` and `-ume` are masculine, and `-a` is feminine. Plural forms of each suffix match too. The exceptions file also lists the closed-class words. A determiner, pronoun, article or contraction has its own gender (`uma`, `da`: `"f"`; `um`, `do`: `"m"`). A word that Wiktionary lists only in a closed class and with no gender, such as an adverb or a preposition, has an empty gender. These words get `None`, and the suffix rules do not apply to them.
+The exceptions file `tugalex/data/noun_gender_exceptions.csv.gz` decides first. Then the suffix rules in `tugalex.NOUN_GENDER_SUFFIXES` apply, in order. The suffixes `-ção`, `-são` (the abstract nouns; masculine nouns in `-são` such as `pisão` are in the exceptions file), `-dade`, `-tude`, `-gem`, `-eza` and `-ise` are feminine. The suffixes `-o` (not `-ão`), `-or` and `-ume` are masculine, and `-a` is feminine. Plural forms of each suffix match too. The exceptions file also lists the closed-class words. A determiner, pronoun, article or contraction has its own gender (`uma`, `da`: `"f"`; `um`, `do`: `"m"`). A word that Wiktionary lists only in a closed class and with no gender, such as an adverb or a preposition, has an empty gender. These words get `None`, and the suffix rules do not apply to them.
 
 ```python
 >>> from tugalex import TugaLexicon
@@ -62,6 +62,21 @@ True
 ```
 
 `lei` and `dias` come from the exceptions file, `nações` from the suffix `-ção`. `ainda` is an adverb, so the exceptions file gives it no gender.
+
+### `TugaLexicon.listed_noun_gender(word) -> Optional[str]`
+
+The gender of a word that the lexicon lists with a gender, or `None`. It is a static method. It never guesses from a suffix, so it gives `None` for an unlisted word, for a word that the lexicon lists only in a closed class, and for a word with no noun entry. A word with a grammatical gender (`uma`, `do`) and a plural noun form (`vezes`) are listed. For a listed word it gives the same value as `get_noun_gender`.
+
+```python
+>>> TugaLexicon.listed_noun_gender("vezes")
+'f'
+>>> TugaLexicon.listed_noun_gender("ursão") is None
+True
+```
+
+`ursão` is not in the lexicon, so `get_noun_gender("ursão")` gives `"f"` from the suffix `-são`, and `listed_noun_gender` gives `None`.
+
+The first call of `get_noun_gender` loads the exceptions file. It takes 80 to 180 ms and about 4 MB of memory. The first call of `listed_noun_gender` also loads the list of listed nouns, which takes 170 to 300 ms and about 5 MB more. Both lists stay in memory for the process.
 
 ### `suffix_noun_gender(word) -> Optional[str]`
 

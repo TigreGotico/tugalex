@@ -16,7 +16,8 @@ This page lists the datasets under `tugalex/data/`, says how to rebuild each one
 | --- | --- |
 | `words.csv.gz` | The word forms of the regional pronunciation dictionary with the regions that list each one, and no pronunciations: 53,148 distinct words in six regions, with 53,144 to 53,147 words in each region. `get_wordlist` reads it. |
 | `heterophonic_homographs.csv` | 27 words pronounced differently depending on POS, 55 rows with the columns `word,pos,ipa`. |
-| `noun_gender_exceptions.csv.gz` | The nouns whose gender the suffix rules get wrong or do not cover, the nouns of both genders, and the closed-class words, some with an empty gender: 23,525 rows. |
+| `noun_gender_exceptions.csv.gz` | The nouns whose gender the suffix rules get wrong or do not cover, the nouns of both genders, and the closed-class words, some with an empty gender: 23,505 rows. |
+| `listed_nouns.csv.gz` | The listed nouns whose gender the suffix rules give right, one word per row: 52,133 rows. `TugaLexicon.listed_noun_gender` reads it. |
 | `given_names.csv.gz` | Given names with their gender: 10,387 rows. |
 | `variant_pairs.json` | 24 pt-BR and pt-PT vocabulary pairs, each side with its Priberam quote and source: 7 supported, 10 partial, 7 unlabelled. `variant_pairs` reads it. |
 | `false_friends.json` | 11 words with 17 senses whose meaning differs between pt-BR and pt-PT, each with its Priberam quote and source. `false_friends` reads it. |
@@ -52,7 +53,7 @@ Count the rows of a packaged file with the standard library:
 10387
 >>> with gzip.open(data / "noun_gender_exceptions.csv.gz", "rt", encoding="utf-8") as f:
 ...     len(list(csv.DictReader(f)))
-23525
+23505
 >>> with gzip.open(data / "words.csv.gz", "rt", encoding="utf-8") as f:
 ...     len(list(csv.DictReader(f)))
 53148
@@ -84,7 +85,7 @@ python scripts/build_given_names.py
 ```
 
 - `build_wordlist.py` reads a regional dictionary CSV and writes `words.csv.gz` with no timestamp, so the same input gives the same bytes. The shipped file is the output for the `tugalex/data/regional_dict.csv.gz` file of the tugalex 2.x releases.
-- `build_noun_gender.py` reads the noun genders of the English Wiktionary.
+- `build_noun_gender.py` reads the noun genders of the English Wiktionary and writes both noun files.
 - `build_given_names.py` reads Wikidata (CC0) and the IBGE 2010 census first names published by datasets-br/prenomes (ODC-PDDL-1.0).
 
 Two override files correct the sources: `scripts/noun_gender_overrides.csv` and `scripts/given_name_overrides.csv`. Each row of `scripts/given_name_overrides.csv` carries its evidence in the `reason` column.
