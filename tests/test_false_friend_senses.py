@@ -318,6 +318,10 @@ def test_rato_computing_sentences_give_mouse(sentence):
     "O programa de visitas ao arquivo histórico.",
     "Guardei a pasta no arquivo da empresa.",
     "O formato do arquivo da Torre do Tombo.",
+    "O arquivo fica no edifício anexo.",
+    "O arquivo municipal tem um anexo novo.",
+    "O arquivo foi salvo do incêndio.",
+    "O arquivo está a salvo.",
 ])
 def test_arquivo_archive_sentences_get_no_equivalent(sentence):
     assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT", context=_words(sentence)) is None
@@ -326,7 +330,7 @@ def test_arquivo_archive_sentences_get_no_equivalent(sentence):
 @pytest.mark.parametrize("sentence", [
     "Salve o arquivo no computador.",
     "Baixei o arquivo em PDF.",
-    "O arquivo em anexo está corrompido.",
+    "Vou anexar o arquivo ao e-mail.",
 ])
 def test_arquivo_computing_sentences_give_ficheiro(sentence):
     assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT", context=_words(sentence)) == "ficheiro"
