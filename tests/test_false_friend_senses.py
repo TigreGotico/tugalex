@@ -334,3 +334,31 @@ def test_arquivo_archive_sentences_get_no_equivalent(sentence):
 ])
 def test_arquivo_computing_sentences_give_ficheiro(sentence):
     assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT", context=_words(sentence)) == "ficheiro"
+
+
+@pytest.mark.parametrize("sentence, expected", [
+    ("", "ecrã"),
+    ("a tela do celular está quebrada", "ecrã"),
+    ("olhe para a tela do computador", "ecrã"),
+    ("a tela do pintor está no museu", None),
+    ("pintou uma tela a óleo", None),
+    ("comprei uma tela e um pincel", None),
+    ("uma tela de linho", None),
+    ("o quadro de avisos aparece na tela", "ecrã"),
+])
+def test_tela_pt_br_to_pt_pt(sentence, expected):
+    assert false_friend_equivalent("tela", "pt-BR", "pt-PT", context=_words(sentence)) == expected
+
+
+@pytest.mark.parametrize("sentence", ["", "a tela do pintor"])
+def test_tela_pt_pt_canvas_or_screen_has_no_equivalent(sentence):
+    assert false_friend_equivalent("tela", "pt-PT", "pt-BR", context=_words(sentence)) is None
+
+
+def test_tela_gender_pair_is_feminine_and_masculine_for_the_screen():
+    assert false_friend_gender("tela", "pt-BR", "pt-PT") == ("f", "m")
+
+
+def test_tela_gender_pair_is_none_for_the_painter_sense():
+    assert false_friend_gender("tela", "pt-BR", "pt-PT", context=_words("a tela do pintor")) == (None, None)
+

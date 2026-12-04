@@ -65,7 +65,7 @@ Each pair has a `br_side` and a `pt_side`. A side holds the Priberam `quote`, it
 ```python
 >>> from tugalex import false_friends
 >>> sorted(false_friends())
-['apelido', 'arquivo', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'ficheiro', 'grosso', 'legal', 'moça', 'passadeira', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato', 'rojão']
+['apelido', 'arquivo', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'ficheiro', 'grosso', 'legal', 'moça', 'passadeira', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato', 'rojão', 'tela']
 >>> [sense["note"] for sense in false_friends()["propina"]]
 ['pt-PT usage: tuition fee', 'pt-BR: bribe']
 ```
