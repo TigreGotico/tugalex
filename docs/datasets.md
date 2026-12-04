@@ -15,7 +15,6 @@ This page lists the datasets under `tugalex/data/`, says how to rebuild each one
 | File | Holds |
 | --- | --- |
 | `words.csv.gz` | The word forms of the regional pronunciation dictionary with the regions that list each one, and no pronunciations: 53,148 distinct words in six regions, with 53,144 to 53,147 words in each region. `get_wordlist` reads it. |
-| `heterophonic_homographs.csv` | 27 words pronounced differently depending on POS, 55 rows with the columns `word,pos,ipa`. |
 | `noun_gender_exceptions.csv.gz` | The nouns whose gender the suffix rules get wrong or do not cover, the nouns of both genders, and the closed-class words, some with an empty gender: 23,505 rows. |
 | `listed_nouns.csv.gz` | The listed nouns whose gender the suffix rules give right, one word per row: 52,133 rows. `TugaLexicon.listed_noun_gender` reads it. |
 | `given_names.csv.gz` | Given names with their gender: 10,387 rows. |
@@ -95,7 +94,7 @@ Two override files correct the sources: `scripts/noun_gender_overrides.csv` and 
 TugaLex is one piece of the TigreGotico Portuguese NLP stack.
 
 - [tugaphone](https://github.com/TigreGotico/tugaphone) phonemizes Portuguese text for each dialect. It runs the lect specs of [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) and the lexicons of `o2i-lexicons`. It depends on TugaLex, and its text normalisation reads the TugaLex noun and given-name genders.
-- [bifonia](https://github.com/TigreGotico/bifonia) picks the reading of a heterophonic homograph by meaning, including the same-POS pairs that the TugaLex homograph table cannot separate.
+- [bifonia](https://github.com/TigreGotico/bifonia) picks the reading of a heterophonic homograph by meaning.
 - [tugamorph](https://github.com/TigreGotico/tugamorph) is a rule-based morphological analyser for Portuguese.
 - [tugatagger](https://github.com/TigreGotico/tugatagger) wraps part-of-speech tagging for Portuguese.
 - [desacordo_ortografico](https://github.com/TigreGotico/desacordo_ortografico) detects and converts between Portuguese orthographies. It reads the TugaLex word list, and its spelling table holds the archaism and AO1990 spelling rows.

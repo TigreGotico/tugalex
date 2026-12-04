@@ -8,7 +8,7 @@ verify: grep -v '^verify:' AGENTS.md | grep -o '](\([^)#]*\)' | sed 's/](//' | g
 see: `docs/index.md`, `README.md`
 -->
 
-`tugalex` is a Python package with one class, `TugaLexicon`. It gives the Portuguese word list, the gender of common nouns and given names, and the pronunciation of 27 heterophonic homographs, from data that ships in the wheel.
+`tugalex` is a Python package with one class, `TugaLexicon`. It gives the Portuguese word list and the gender of common nouns and given names, from data that ships in the wheel.
 
 The documentation starts at [docs/index.md](docs/index.md).
 

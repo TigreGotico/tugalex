@@ -1,7 +1,7 @@
 # Quickstart
 
 <!-- agent-hint
-covers: how to install TugaLex and run each lookup: word list, noun gender, given-name gender and homographs
+covers: how to install TugaLex and run each lookup: word list, noun gender and given-name gender
 source: `tugalex/__init__.py:TugaLexicon`, `tugalex/data/`
 generated: no
 verify: d=$(mktemp -d) && sed '/^```/d' docs/quickstart.md > $d/q.txt && python -I -m doctest $d/q.txt
@@ -63,20 +63,9 @@ True
 53145
 ```
 
-## Part of speech decides a homograph
+## Homograph readings
 
-Portuguese has heterophonic homographs: the same spelling, a different sound for each grammatical role. TugaLex keys 27 of them by part of speech (POS). `homographs` maps each word to its POS and its IPA transcription.
-
-```python
->>> from tugalex import TugaLexicon
->>> lex = TugaLexicon()
->>> lex.homographs["acordo"]
-{'NOUN': 'ɐˈkoɾdu', 'VERB': 'ɐˈkɔɾdu'}
->>> len(lex.homographs)
-27
-```
-
-POS tags are uppercase Universal-Dependencies style: `NOUN`, `VERB`, `ADJ`, `ADP`, and so on.
+Homograph readings are in the bifonia package.
 
 ## Pronunciation and spelling
 
