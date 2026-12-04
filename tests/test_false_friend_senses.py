@@ -270,3 +270,16 @@ def test_rato_pt_pt_computing_is_mouse_with_a_cue():
     assert false_friend_equivalent("rato", "pt-PT", "pt-BR", context=["cliquei", "computador"]) == "mouse"
     assert false_friend_gender("rato", "pt-PT", "pt-BR", context=["cliquei", "computador"]) == ("m", "m")
     assert false_friend_equivalent("rato", "pt-BR", "pt-PT") is None
+
+
+def test_arquivo_default_is_the_archive_sense_without_equivalent():
+    defaults = [s for s in false_friends()["arquivo"] if s.get("default")]
+    assert [s["quote"] for s in defaults] == ["Lugar ou edifício onde se guardam documentos."]
+    assert "equivalent" not in defaults[0]
+
+
+def test_rato_default_is_the_rodent_sense_without_equivalent():
+    defaults = [s for s in false_friends()["rato"] if s.get("default")]
+    assert [s["quote"] for s in defaults] == [
+        "Pequeno mamífero roedor da família dos murídeos, de cauda comprida, encontrado em todo o mundo."]
+    assert "equivalent" not in defaults[0]

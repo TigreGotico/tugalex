@@ -421,12 +421,12 @@
     },
     {
      "region_label": "no regional label",
-     "quote": "Peixe marinho (Dasyatis pastinaca) da família dos dasiatídeos, semelhante à raia, de corpo grande e achatado, dorso acastanhado ou acinzentado e ventre esbranquiçado, cauda comprida dotada de um ou mais ferrões venenosos, encontrado em fundos costeiros arenosos ou lodosos do Atlântico, do Mar Mediterrâneo ou do Mar Negro.",
+     "quote": "Pequeno mamífero roedor da família dos murídeos, de cauda comprida, encontrado em todo o mundo.",
      "source": {
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
       "url": "https://dicionario.priberam.org/rato"
      },
-     "note": "a stingray in both lects; no equivalent",
+     "note": "rodent sense, shared by both lects; no equivalent",
      "lect": "both",
      "default": true
     }
@@ -730,6 +730,17 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
       "url": "https://dicionario.priberam.org/arquivo"
      }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "Lugar ou edifício onde se guardam documentos.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
+      "url": "https://dicionario.priberam.org/arquivo"
+     },
+     "note": "archive sense, shared by both lects; no equivalent",
+     "lect": "both",
+     "default": true
     }
    ]
   },
