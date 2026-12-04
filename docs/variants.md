@@ -76,6 +76,9 @@ Each sense can also carry these optional fields:
 - `default`: `true` on the one sense that is the frequent reading of the word in a lect. A lect has at most one default per word.
 - `cues`: lower-case words that select the sense when they occur in the context. `cues_source` is `editorial`, because the cues are chosen by hand.
 - `equivalent`: the word that a reader of the other variety uses for this sense, for example `{"pt-BR": "moça"}`. `equivalent_source` holds the `quote` that supports it, and the `papers` and `url` of its entry. A sense with no sourced equivalent has no `equivalent` key.
+- `equivalent_gender`: the gender of each `equivalent` word, keyed by the same lect. A multi-word equivalent takes the gender of its head noun, the first word.
+
+Each word also has `gender`, the gender of the headword as a noun: `m`, `f` or `mf`. `gender_source` names the gender table or the saved page that gives it. A word that is an adjective in its senses has no `gender`.
 
 `false_friend_equivalent(word, source, target, context=())` returns the equivalent for a converter. It picks the sense that the `source` lect covers. The first such sense whose cues occur in `context` is chosen. Without one, the default for `source` is chosen. The function returns its equivalent for `target`, or `None` when no sense applies or it has none. The word and the context words are compared in lower case.
 
@@ -89,7 +92,19 @@ Each sense can also carry these optional fields:
 True
 ```
 
-A converter calls `false_friend_equivalent` for each word in this list. It keeps the word when the function returns `None`.
+`false_friend_gender(word, source, target, context=())` returns the genders for the same sense. The first element is the `gender` of `word`. The second is the `equivalent_gender` of the equivalent for `target`. Each element is `m`, `f`, `mf` or `None`. The pair is `(None, None)` when the sense has no equivalent for `target`.
+
+```python
+>>> from tugalex import false_friend_gender
+>>> false_friend_gender("banheiro", "pt-BR", "pt-PT")
+('m', 'f')
+>>> false_friend_gender("camisola", "pt-PT", "pt-BR")
+('f', 'mf')
+>>> false_friend_gender("propina", "pt-PT", "pt-BR")
+(None, None)
+```
+
+A converter calls `false_friend_equivalent` for each word in this list. It keeps the word when the function returns `None`. It takes the gender pair from `false_friend_gender` to make the determiner and the adjective agree with the equivalent.
 
 ---
 [← Advanced](advanced.md) · [Home](index.md) · [Datasets →](datasets.md)

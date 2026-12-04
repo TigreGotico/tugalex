@@ -1,9 +1,10 @@
 """Lect, default, cue and equivalent fields of the false-friend senses."""
+import json
 from pathlib import Path
 
 import pytest
 
-from tugalex import false_friend_equivalent, false_friends
+from tugalex import FALSE_FRIENDS_PATH, false_friend_equivalent, false_friend_gender, false_friends
 
 PAPERS = Path.home() / "Vault" / "TigreGotico" / "Papers"
 LECTS = ("pt-PT", "pt-BR")
@@ -157,3 +158,72 @@ def test_legal_informal_equivalent_is_recorded_but_not_selected():
     assert senses["pt-BR"]["equivalent"] == {"pt-PT": "fixe"}
     assert "default" not in senses["pt-BR"]
     assert false_friend_equivalent("legal", "pt-BR", "pt-PT") is None
+
+
+# (word, target) pairs whose equivalent is an adjective or has no gender in any source.
+GENDER_ALLOW = {
+    ("legal", "pt-PT"): "fixe is an adjective",
+    ("grosso", "pt-PT"): "mal-educado is an adjective",
+    ("esquisito", "pt-PT"): "ermo is an adjective",
+    ("passadeira", "pt-PT"): "engomadeira has no gender in the table or the saved Priberam page",
+}
+ADJECTIVE_WORDS = {"legal", "grosso", "esquisito"}
+
+
+def _entries():
+    with open(FALSE_FRIENDS_PATH, encoding="utf-8") as f:
+        return {entry["word"]: entry for entry in json.load(f)["words"]}
+
+
+@pytest.mark.parametrize("item", _senses(), ids=_id)
+def test_equivalent_gender_keys_match_equivalent_keys(item):
+    word, sense = item
+    assert set(sense.get("equivalent_gender", {})) <= set(sense.get("equivalent", {})), word
+
+
+@pytest.mark.parametrize("item", _senses(), ids=_id)
+def test_equivalent_has_gender_or_is_allow_listed(item):
+    word, sense = item
+    for target in sense.get("equivalent", {}):
+        if (word, target) not in GENDER_ALLOW:
+            assert target in sense.get("equivalent_gender", {}), (word, target)
+
+
+@pytest.mark.parametrize("word", sorted(_entries()))
+def test_word_gender_is_a_noun_gender_with_its_source(word):
+    entry = _entries()[word]
+    if word in ADJECTIVE_WORDS:
+        assert "gender" not in entry, word
+        return
+    assert entry["gender"] in ("m", "f", "mf"), word
+    assert entry["gender_source"], word
+
+
+def test_banheiro_pt_br_toilet_is_masculine_and_casa_de_banho_feminine():
+    assert false_friend_gender("banheiro", "pt-BR", "pt-PT") == ("m", "f")
+
+
+def test_apelido_pt_br_nickname_is_masculine_and_alcunha_feminine():
+    assert false_friend_gender("apelido", "pt-BR", "pt-PT") == ("m", "f")
+
+
+def test_camisola_pt_pt_pullover_is_feminine_and_suéter_is_both_genders():
+    assert false_friend_gender("camisola", "pt-PT", "pt-BR") == ("f", "mf")
+
+
+def test_rapariga_pt_pt_young_woman_is_feminine_and_moça_is_feminine():
+    assert false_friend_gender("rapariga", "pt-PT", "pt-BR") == ("f", "f")
+
+
+def test_gender_follows_the_sense_that_the_equivalent_picks():
+    assert false_friend_gender("banheiro", "pt-PT", "pt-BR") == ("m", "mf")
+
+
+def test_gender_without_an_equivalent_is_none_pair():
+    assert false_friend_gender("propina", "pt-PT", "pt-BR") == (None, None)
+    assert false_friend_gender("rato", "pt-BR", "pt-PT") == (None, None)
+
+
+def test_gender_of_an_unknown_word_is_none_pair():
+    assert false_friend_gender("zzzzz", "pt-PT", "pt-BR") == (None, None)
+
