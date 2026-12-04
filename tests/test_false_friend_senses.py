@@ -100,3 +100,11 @@ def test_equivalent_by_source_lect(word, source, target, expected):
 
 def test_unknown_word_has_no_equivalent():
     assert false_friend_equivalent("mesa", "pt-PT", "pt-BR") is None
+
+
+def test_passadeira_pt_pt_crossing_is_faixa_de_pedestres():
+    assert false_friend_equivalent("passadeira", "pt-PT", "pt-BR") == "faixa de pedestres"
+
+
+def test_banheiro_pt_br_toilet_is_casa_de_banho():
+    assert false_friend_equivalent("banheiro", "pt-BR", "pt-PT") == "casa de banho"

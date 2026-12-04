@@ -247,6 +247,23 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
       "url": "https://dicionario.priberam.org/banheiro"
      }
+    },
+    {
+     "region_label": "BR",
+     "quote": "5. [Brasil] Compartimento dotado de equipamento sanitário que permite realizar as necessidades fisiológicas e a higiene pessoal. = CASA DE BANHO, CASINHA",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+      "url": "https://dicionario.priberam.org/banheiro"
+     },
+     "note": "pt-BR: toilet room; PT sense 3 is lifeguard",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {"pt-PT": "casa de banho"},
+     "equivalent_source": {
+      "quote": "CASA DE BANHO, CASINHA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+      "url": "https://dicionario.priberam.org/banheiro"
+     }
     }
    ]
   },
@@ -266,6 +283,23 @@
      "equivalent": {"pt-PT": "engomadeira"},
      "equivalent_source": {
       "quote": "ENGOMADEIRA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+      "url": "https://dicionario.priberam.org/passadeira"
+     }
+    },
+    {
+     "region_label": "PT",
+     "quote": "2. [Portugal] Larga tira ou sinalização colocada sobre os pavimentos, destinada à passagem ou atravessamento dos peões . (Equivalente no português do Brasil: faixa de pedestres.)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+      "url": "https://dicionario.priberam.org/passadeira"
+     },
+     "note": "pt-PT: pedestrian crossing; BR ironing woman is sense 14",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "faixa de pedestres"},
+     "equivalent_source": {
+      "quote": "Equivalente no português do Brasil: faixa de pedestres",
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
       "url": "https://dicionario.priberam.org/passadeira"
      }
