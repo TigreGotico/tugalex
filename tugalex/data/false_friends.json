@@ -601,6 +601,42 @@
      }
     }
    ]
+  },
+  {
+   "word": "rojão",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "Foguete.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html",
+      "url": "https://dicionario.priberam.org/rojão"
+     },
+     "note": "pt-BR: firework rocket",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {"pt-PT": "foguete"},
+     "equivalent_gender": {"pt-PT": "m"},
+     "equivalent_source": {
+      "quote": "Foguete.",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html",
+      "url": "https://dicionario.priberam.org/rojão"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "Pedaço de carne de porco frita, mas não reduzida a torresmo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html",
+      "url": "https://dicionario.priberam.org/rojão"
+     },
+     "note": "the dictionaries do not mark this sense as regional; pt-PT as the usual reading is an owner ruling, native speaker",
+     "lect": "pt-PT",
+     "default": true
+    }
+   ]
   }
  ]
 }

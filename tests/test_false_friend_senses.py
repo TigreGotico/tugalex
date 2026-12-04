@@ -227,3 +227,14 @@ def test_gender_without_an_equivalent_is_none_pair():
 def test_gender_of_an_unknown_word_is_none_pair():
     assert false_friend_gender("zzzzz", "pt-PT", "pt-BR") == (None, None)
 
+
+def test_rojao_pt_br_firework_is_foguete():
+    assert false_friend_equivalent("rojão", "pt-BR", "pt-PT") == "foguete"
+
+
+def test_rojao_pt_pt_fried_pork_has_no_equivalent():
+    assert false_friend_equivalent("rojão", "pt-PT", "pt-BR") is None
+
+
+def test_rojao_gender_pair_is_masculine_and_masculine():
+    assert false_friend_gender("rojão", "pt-BR", "pt-PT") == ("m", "m")
