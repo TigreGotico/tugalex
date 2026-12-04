@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.0a1](https://github.com/TigreGotico/tugalex/tree/3.2.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.1.0a1...3.2.0a1)
+
+**Merged pull requests:**
+
+- feat: false-friend senses carry the equivalent of the other variety [\#134](https://github.com/TigreGotico/tugalex/pull/134) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.1.0a1](https://github.com/TigreGotico/tugalex/tree/3.1.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.0.1a1...3.1.0a1)
