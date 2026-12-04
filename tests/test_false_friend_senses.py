@@ -131,7 +131,6 @@ def test_apelido_defaults(source, target, expected):
 
 @pytest.mark.parametrize("word, source, target, expected", [
     ("puto", "pt-PT", "pt-BR", "garoto"),
-    ("banheiro", "pt-PT", "pt-BR", "salva-vidas"),
     ("passadeira", "pt-PT", "pt-BR", "faixa de pedestres"),
     ("bicha", "pt-PT", "pt-BR", "fila"),
     ("peixe", "pt-BR", "pt-PT", None),
@@ -151,6 +150,11 @@ def test_passadeira_pt_pt_crossing_is_faixa_de_pedestres():
 
 def test_banheiro_pt_br_toilet_is_casa_de_banho():
     assert false_friend_equivalent("banheiro", "pt-BR", "pt-PT") == "casa de banho"
+
+
+def test_banheiro_pt_pt_lifeguard_needs_a_beach_cue():
+    assert false_friend_equivalent("banheiro", "pt-PT", "pt-BR") is None
+    assert false_friend_equivalent("banheiro", "pt-PT", "pt-BR", context=["praia"]) == "salva-vidas"
 
 
 def test_legal_informal_equivalent_is_recorded_but_not_selected():
@@ -216,7 +220,7 @@ def test_rapariga_pt_pt_young_woman_is_feminine_and_moça_is_feminine():
 
 
 def test_gender_follows_the_sense_that_the_equivalent_picks():
-    assert false_friend_gender("banheiro", "pt-PT", "pt-BR") == ("m", "mf")
+    assert false_friend_gender("banheiro", "pt-PT", "pt-BR", context=["praia"]) == ("m", "mf")
 
 
 def test_gender_without_an_equivalent_is_none_pair():

@@ -295,9 +295,10 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
       "url": "https://dicionario.priberam.org/banheiro"
      },
-     "note": "pt-PT: lifeguard; BR sense 5 is the toilet room",
+     "note": "pt-PT: lifeguard; BR sense 5 is the toilet room. dated in pt-PT; not the usual reading there (owner ruling, native speaker)",
      "lect": "pt-PT",
-     "default": true,
+     "cues": ["praia", "mar", "nadador", "salvamento", "afogar", "afogado", "banhista"],
+     "cues_source": "editorial",
      "equivalent": {"pt-BR": "salva-vidas"},
      "equivalent_gender": {"pt-BR": "mf"},
      "equivalent_source": {
