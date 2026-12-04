@@ -1,5 +1,6 @@
 """Lect, default, cue and equivalent fields of the false-friend senses."""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -283,3 +284,49 @@ def test_rato_default_is_the_rodent_sense_without_equivalent():
     assert [s["quote"] for s in defaults] == [
         "Pequeno mamífero roedor da família dos murídeos, de cauda comprida, encontrado em todo o mundo."]
     assert "equivalent" not in defaults[0]
+
+
+def _words(sentence):
+    return re.findall(r"\w+", sentence.lower())
+
+
+@pytest.mark.parametrize("sentence", [
+    "O rato escondeu-se debaixo do tapete.",
+    "O rato roeu o fio do monitor.",
+    "O gato apanhou o rato junto ao botão da porta.",
+    "O rato correu para o portátil velho na cave.",
+    "O rato andou por cima do teclado.",
+    "Vi um rato no ecrã da televisão.",
+])
+def test_rato_animal_sentences_get_no_equivalent(sentence):
+    assert false_friend_equivalent("rato", "pt-PT", "pt-BR", context=_words(sentence)) is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "Cliquei com o rato.",
+    "O rato do computador avariou.",
+    "Mova o cursor com o rato.",
+])
+def test_rato_computing_sentences_give_mouse(sentence):
+    assert false_friend_equivalent("rato", "pt-PT", "pt-BR", context=_words(sentence)) == "mouse"
+
+
+@pytest.mark.parametrize("sentence", [
+    "O arquivo municipal vai fechar.",
+    "Abrir o arquivo da paróquia ao público.",
+    "O sistema de arquivo nacional.",
+    "O programa de visitas ao arquivo histórico.",
+    "Guardei a pasta no arquivo da empresa.",
+    "O formato do arquivo da Torre do Tombo.",
+])
+def test_arquivo_archive_sentences_get_no_equivalent(sentence):
+    assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT", context=_words(sentence)) is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "Salve o arquivo no computador.",
+    "Baixei o arquivo em PDF.",
+    "O arquivo em anexo está corrompido.",
+])
+def test_arquivo_computing_sentences_give_ficheiro(sentence):
+    assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT", context=_words(sentence)) == "ficheiro"
