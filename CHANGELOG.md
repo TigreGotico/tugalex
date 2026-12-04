@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.4.0a1](https://github.com/TigreGotico/tugalex/tree/3.4.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.3.0a1...3.4.0a1)
+
+**Merged pull requests:**
+
+- feat: goleiro and bilheteria pairs; arquivo, ficheiro and rato false friends [\#138](https://github.com/TigreGotico/tugalex/pull/138) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.3.0a1](https://github.com/TigreGotico/tugalex/tree/3.3.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.2.0a1...3.3.0a1)
