@@ -195,10 +195,11 @@ def false_friend_equivalent(word: str, source: str, target: str,
     The first of them whose ``cues`` occur in ``context`` is chosen. Without such a
     sense, the one that is the ``default`` for ``source`` is chosen. Returns its
     ``equivalent`` for ``target``, or None when no sense applies or it has none.
+    The word and the context words are compared in lower case.
     """
-    senses = [sense for sense in _false_friends().get(word, [])
+    senses = [sense for sense in _false_friends().get(word.lower(), [])
               if sense["lect"] in (source, "both")]
-    context_words = set(context)
+    context_words = {item.lower() for item in context}
     for sense in senses:
         if context_words.intersection(sense.get("cues", ())):
             return sense.get("equivalent", {}).get(target)
