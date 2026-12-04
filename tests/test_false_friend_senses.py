@@ -246,3 +246,27 @@ def test_rojao_pt_br_food_context_selects_the_dish_with_no_equivalent():
 
 def test_rojao_gender_pair_is_masculine_and_masculine():
     assert false_friend_gender("rojão", "pt-BR", "pt-PT") == ("m", "m")
+
+
+def test_arquivo_pt_br_computing_is_ficheiro_only_with_a_cue():
+    assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT") is None
+    assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT", context=["salvar", "computador"]) == "ficheiro"
+    assert false_friend_equivalent("arquivo", "pt-PT", "pt-BR") is None
+
+
+def test_arquivo_gender_is_masculine_for_both_words_when_a_cue_selects_the_sense():
+    assert false_friend_gender("arquivo", "pt-BR", "pt-PT", context=["salvar", "computador"]) == ("m", "m")
+    assert false_friend_gender("arquivo", "pt-BR", "pt-PT") == (None, None)
+
+
+def test_ficheiro_pt_pt_computing_is_arquivo_by_default():
+    assert false_friend_equivalent("ficheiro", "pt-PT", "pt-BR") == "arquivo"
+    assert false_friend_gender("ficheiro", "pt-PT", "pt-BR") == ("m", "m")
+    assert false_friend_equivalent("ficheiro", "pt-BR", "pt-PT") is None
+
+
+def test_rato_pt_pt_computing_is_mouse_with_a_cue():
+    assert false_friend_equivalent("rato", "pt-PT", "pt-BR") is None
+    assert false_friend_equivalent("rato", "pt-PT", "pt-BR", context=["cliquei", "computador"]) == "mouse"
+    assert false_friend_gender("rato", "pt-PT", "pt-BR", context=["cliquei", "computador"]) == ("m", "m")
+    assert false_friend_equivalent("rato", "pt-BR", "pt-PT") is None

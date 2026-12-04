@@ -145,7 +145,7 @@ These module functions read `tugalex/data/variant_pairs.json` and `tugalex/data/
 >>> pt_to_br_map()["comboio"]
 ['trem']
 >>> sorted(false_friends())[:3]
-['apelido', 'banheiro', 'bicha']
+['apelido', 'arquivo', 'banheiro']
 ```
 
 ## Module constants

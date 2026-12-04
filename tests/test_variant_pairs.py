@@ -39,6 +39,13 @@ def test_sorvete_gelado_is_unlabelled_and_off_by_default():
     assert br_to_pt_map(ALL)["sorvete"] == ["gelado"]
 
 
+@pytest.mark.parametrize("br, pt", [("suco", "sumo"), ("xícara", "chávena")])
+def test_unlabelled_pairs_are_off_by_default(br, pt):
+    assert _pair(br, pt)["status"] == "unlabelled"
+    assert br not in br_to_pt_map()
+    assert br_to_pt_map(ALL)[br] == [pt]
+
+
 def test_maps():
     assert br_to_pt_map()["ônibus"] == ["autocarro"]
     assert pt_to_br_map()["autocarro"] == ["ônibus"]
@@ -52,9 +59,9 @@ def test_rapariga_is_a_false_friend():
 
 
 def test_false_friend_words():
-    assert len(false_friends()) == 18
-    assert sum(len(v) for v in false_friends().values()) == 35
-    assert {"moça", "puto", "bicha", "propina", "camisola", "banheiro"} <= set(false_friends())
+    assert len(false_friends()) == 20
+    assert sum(len(v) for v in false_friends().values()) == 39
+    assert {"moça", "puto", "bicha", "propina", "camisola", "banheiro", "arquivo", "ficheiro"} <= set(false_friends())
 
 
 @pytest.mark.parametrize("pair", variant_pairs(ALL), ids=lambda p: f"{p['br']}-{p['pt']}")

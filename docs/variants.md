@@ -8,7 +8,7 @@ verify: d=$(mktemp -d) && sed '/^```/d' docs/variants.md > $d/v.txt && python -I
 see: `api.md`, `datasets.md`, `index.md`
 -->
 
-TugaLex lists 24 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 18 words whose meaning differs between the two, for example `rapariga`. Each entry quotes the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
+TugaLex lists 24 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 20 words whose meaning differs between the two, for example `rapariga`. Each entry quotes the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
 
 ## Look up a pair
 
@@ -65,7 +65,7 @@ Each pair has a `br_side` and a `pt_side`. A side holds the Priberam `quote`, it
 ```python
 >>> from tugalex import false_friends
 >>> sorted(false_friends())
-['apelido', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'grosso', 'legal', 'moça', 'passadeira', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato', 'rojão']
+['apelido', 'arquivo', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'ficheiro', 'grosso', 'legal', 'moça', 'passadeira', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato', 'rojão']
 >>> [sense["note"] for sense in false_friends()["propina"]]
 ['pt-PT usage: tuition fee', 'pt-BR: bribe']
 ```
