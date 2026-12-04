@@ -65,12 +65,31 @@ Each pair has a `br_side` and a `pt_side`. A side holds the Priberam `quote`, it
 ```python
 >>> from tugalex import false_friends
 >>> sorted(false_friends())
-['banheiro', 'bicha', 'camisola', 'cueca', 'moça', 'passadeira', 'peixe', 'propina', 'puto', 'rapariga', 'rato']
+['apelido', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'grosso', 'legal', 'moça', 'passadeira', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato']
 >>> [sense["note"] for sense in false_friends()["propina"]]
 ['pt-PT usage: tuition fee', 'pt-BR: bribe']
 ```
 
-A converter that writes Brazilian output avoids a word from this list unless it knows the sense.
+Each sense can also carry these optional fields:
+
+- `lect`: `pt-PT`, `pt-BR` or `both`. The variety in which the sense is current.
+- `default`: `true` on the one sense that is the frequent reading of the word in a lect. A lect has at most one default per word.
+- `cues`: lower-case words that select the sense when they occur in the context. `cues_source` is `editorial`, because the cues are chosen by hand.
+- `equivalent`: the word that a reader of the other variety uses for this sense, for example `{"pt-BR": "moça"}`. `equivalent_source` holds the `quote` that supports it, and the `papers` and `url` of its entry. A sense with no sourced equivalent has no `equivalent` key.
+
+`false_friend_equivalent(word, source, target, context=())` returns the equivalent for a converter. It picks the sense that the `source` lect covers. The first such sense whose cues occur in `context` is chosen. Without one, the default for `source` is chosen. The function returns its equivalent for `target`, or `None` when no sense applies or it has none. The word and the context words are compared in lower case.
+
+```python
+>>> from tugalex import false_friend_equivalent
+>>> false_friend_equivalent("rapariga", "pt-PT", "pt-BR")
+'moça'
+>>> false_friend_equivalent("cueca", "pt-PT", "pt-BR", context=["futebol"])
+'caneta'
+>>> false_friend_equivalent("cueca", "pt-PT", "pt-BR") is None
+True
+```
+
+A converter calls `false_friend_equivalent` for each word in this list. It keeps the word when the function returns `None`.
 
 ---
 [← Advanced](advanced.md) · [Home](index.md) · [Datasets →](datasets.md)

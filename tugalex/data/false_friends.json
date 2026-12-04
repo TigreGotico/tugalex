@@ -11,7 +11,15 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rapariga.html",
       "url": "https://dicionario.priberam.org/rapariga"
      },
-     "note": "pt-PT: girl/young woman"
+     "note": "pt-PT: girl/young woman",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "moça"},
+     "equivalent_source": {
+      "quote": "JOVEM, MOÇA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rapariga.html",
+      "url": "https://dicionario.priberam.org/rapariga"
+     }
     },
     {
      "region_label": "BR regional",
@@ -20,7 +28,8 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rapariga.html",
       "url": "https://dicionario.priberam.org/rapariga"
      },
-     "note": "pt-BR regional: prostitute; avoid in pt-BR output"
+     "note": "pt-BR regional: prostitute; avoid in pt-BR output",
+     "lect": "pt-BR"
     }
    ]
   },
@@ -34,7 +43,8 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_moça.html",
       "url": "https://dicionario.priberam.org/moça"
      },
-     "note": "general sense 1 is young woman; BR vulgar senses 4 and 5"
+     "note": "general sense 1 is young woman; BR vulgar senses 4 and 5",
+     "lect": "pt-BR"
     }
    ]
   },
@@ -48,7 +58,15 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_puto.html",
       "url": "https://dicionario.priberam.org/puto"
      },
-     "note": "pt-PT: boy/kid"
+     "note": "pt-PT: boy/kid",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "garoto"},
+     "equivalent_source": {
+      "quote": "GAROTO, MENINO, MIÚDO, RAPAZ",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_puto.html",
+      "url": "https://dicionario.priberam.org/puto"
+     }
     },
     {
      "region_label": "BR",
@@ -57,7 +75,8 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_puto.html",
       "url": "https://dicionario.priberam.org/puto"
      },
-     "note": "pt-BR: derogatory"
+     "note": "pt-BR: derogatory",
+     "lect": "pt-BR"
     }
    ]
   },
@@ -71,7 +90,17 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html",
       "url": "https://dicionario.priberam.org/bicha"
      },
-     "note": "pt-PT: queue"
+     "note": "pt-PT: queue",
+     "lect": "pt-PT",
+     "default": true,
+     "cues": ["fila", "espera", "esperar", "supermercado", "caixa", "trânsito"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "fila"},
+     "equivalent_source": {
+      "quote": "FILA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html",
+      "url": "https://dicionario.priberam.org/bicha"
+     }
     },
     {
      "region_label": "no regional label",
@@ -80,7 +109,8 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html",
       "url": "https://dicionario.priberam.org/bicha"
      },
-     "note": "derogatory; pt-BR does not use bicha for a queue (fila)"
+     "note": "derogatory; pt-BR does not use bicha for a queue (fila)",
+     "lect": "both"
     }
    ]
   },
@@ -94,7 +124,11 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_propina.html",
       "url": "https://dicionario.priberam.org/propina"
      },
-     "note": "pt-PT usage: tuition fee"
+     "note": "pt-PT usage: tuition fee",
+     "lect": "pt-PT",
+     "default": true,
+     "cues": ["universidade", "faculdade", "curso", "estudante", "pagar"],
+     "cues_source": "editorial"
     },
     {
      "region_label": "BR",
@@ -103,7 +137,17 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_propina.html",
       "url": "https://dicionario.priberam.org/propina"
      },
-     "note": "pt-BR: bribe"
+     "note": "pt-BR: bribe",
+     "lect": "pt-BR",
+     "default": true,
+     "cues": ["corrupção", "suborno", "político", "polícia", "pagar"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-PT": "suborno"},
+     "equivalent_source": {
+      "quote": "SUBORNO",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_propina.html",
+      "url": "https://dicionario.priberam.org/propina"
+     }
     }
    ]
   },
@@ -117,7 +161,15 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_camisola.html",
       "url": "https://dicionario.priberam.org/camisola"
      },
-     "note": "pt-PT usage: sweater/jersey"
+     "note": "pt-PT usage: sweater/jersey",
+     "equivalent": {"pt-BR": "suéter"},
+     "equivalent_source": {
+      "quote": "Casaco fechado, ger. de lã, que se veste pela cabeça; PULÔVER; CAMISOLA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_suéter.txt",
+      "url": "https://www.aulete.com.br/suéter"
+     },
+     "lect": "pt-PT",
+     "default": true
     },
     {
      "region_label": "BR",
@@ -126,7 +178,17 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_camisola.html",
       "url": "https://dicionario.priberam.org/camisola"
      },
-     "note": "pt-BR: nightdress"
+     "note": "pt-BR: nightdress",
+     "default": true,
+     "equivalent": {"pt-PT": "camisa de dormir"},
+     "equivalent_source": {
+      "quote": "CAMISA DE DORMIR",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_camisa.txt",
+      "url": "https://dicionario.priberam.org/camisa"
+     },
+     "lect": "pt-BR",
+     "cues": ["dormir", "cama", "noite", "seda"],
+     "cues_source": "editorial"
     }
    ]
   },
@@ -140,7 +202,9 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_cueca.html",
       "url": "https://dicionario.priberam.org/cueca"
      },
-     "note": "plural cuecas = underpants"
+     "note": "plural cuecas = underpants",
+     "lect": "both",
+     "default": true
     },
     {
      "region_label": "PT",
@@ -149,7 +213,34 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_cueca.html",
       "url": "https://dicionario.priberam.org/cueca"
      },
-     "note": "pt-PT football move; pt-BR equivalent caneta"
+     "note": "pt-PT football move; pt-BR equivalent caneta",
+     "lect": "pt-PT",
+     "cues": ["futebol", "bola", "jogador", "jogo", "drible"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "caneta"},
+     "equivalent_source": {
+      "quote": "Equivalente no português do Brasil: caneta",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_cueca.html",
+      "url": "https://dicionario.priberam.org/cueca"
+     }
+    },
+    {
+     "region_label": "PT",
+     "quote": "Lus. Peça íntima do vestuário feminino, o mesmo que calcinha (2)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_cueca.txt",
+      "url": "https://www.aulete.com.br/cueca"
+     },
+     "note": "pt-PT women's underwear; pt-BR calcinha",
+     "lect": "pt-PT",
+     "cues": ["mulher", "senhora", "feminina", "renda", "sutiã", "soutien"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "calcinha"},
+     "equivalent_source": {
+      "quote": "Lus. Peça íntima do vestuário feminino, o mesmo que calcinha (2)",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_cueca.txt",
+      "url": "https://www.aulete.com.br/cueca"
+     }
     }
    ]
   },
@@ -163,7 +254,8 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_peixe.html",
       "url": "https://dicionario.priberam.org/peixe"
      },
-     "note": "pt-BR figurative; sense 3 \"[Informal] Mulher vistosa.\" has no regional label"
+     "note": "pt-BR figurative; sense 3 \"[Informal] Mulher vistosa.\" has no regional label",
+     "lect": "pt-BR"
     }
    ]
   },
@@ -177,7 +269,32 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
       "url": "https://dicionario.priberam.org/banheiro"
      },
-     "note": "pt-PT: lifeguard; BR sense 5 is the toilet room"
+     "note": "pt-PT: lifeguard; BR sense 5 is the toilet room",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "salva-vidas"},
+     "equivalent_source": {
+      "quote": "NADADOR-SALVADOR, SALVA-VIDAS",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+      "url": "https://dicionario.priberam.org/banheiro"
+     }
+    },
+    {
+     "region_label": "BR",
+     "quote": "5. [Brasil] Compartimento dotado de equipamento sanitário que permite realizar as necessidades fisiológicas e a higiene pessoal. = CASA DE BANHO, CASINHA",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+      "url": "https://dicionario.priberam.org/banheiro"
+     },
+     "note": "pt-BR: toilet room; PT sense 3 is lifeguard",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {"pt-PT": "casa de banho"},
+     "equivalent_source": {
+      "quote": "CASA DE BANHO, CASINHA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+      "url": "https://dicionario.priberam.org/banheiro"
+     }
     }
    ]
   },
@@ -191,7 +308,33 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
       "url": "https://dicionario.priberam.org/passadeira"
      },
-     "note": "pt-BR: ironing woman; PT sense 2 is pedestrian crossing"
+     "note": "pt-BR: ironing woman; PT sense 2 is pedestrian crossing",
+     "lect": "pt-BR",
+     "cues": ["roupa", "passar", "ferro", "lavadeira", "empregada"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-PT": "engomadeira"},
+     "equivalent_source": {
+      "quote": "ENGOMADEIRA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+      "url": "https://dicionario.priberam.org/passadeira"
+     }
+    },
+    {
+     "region_label": "PT",
+     "quote": "2. [Portugal] Larga tira ou sinalização colocada sobre os pavimentos, destinada à passagem ou atravessamento dos peões . (Equivalente no português do Brasil: faixa de pedestres.)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+      "url": "https://dicionario.priberam.org/passadeira"
+     },
+     "note": "pt-PT: pedestrian crossing; BR ironing woman is sense 14",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "faixa de pedestres"},
+     "equivalent_source": {
+      "quote": "Equivalente no português do Brasil: faixa de pedestres",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+      "url": "https://dicionario.priberam.org/passadeira"
+     }
     }
    ]
   },
@@ -205,7 +348,214 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
       "url": "https://dicionario.priberam.org/rato"
      },
-     "note": "pt-BR slang: police officer"
+     "note": "pt-BR slang: police officer",
+     "lect": "pt-BR"
+    }
+   ]
+  },
+  {
+   "word": "legal",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "2. Conforme com a lei, ou por ela prescrito.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_legal.txt",
+      "url": "https://dicionario.priberam.org/legal"
+     },
+     "note": "lawful; shared sense, default in both lects",
+     "lect": "both",
+     "default": true
+    },
+    {
+     "region_label": "BR",
+     "quote": "4. [Brasil, Informal] Que denota qualidades positivas (ex.: óculos legais; filme legal; garota legal, sugestão legal ). [Equivalentes no português de Portugal: fixe, giro.]",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_legal.txt",
+      "url": "https://dicionario.priberam.org/legal"
+     },
+     "note": "pt-BR informal: good, nice; not the default",
+     "lect": "pt-BR",
+     "equivalent": {"pt-PT": "fixe"},
+     "equivalent_source": {
+      "quote": "Equivalentes no português de Portugal: fixe, giro.",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_legal.txt",
+      "url": "https://dicionario.priberam.org/legal"
+     }
+    }
+   ]
+  },
+  {
+   "word": "broche",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "Jóia ou adorno com um alfinete para prender como enfeite na roupa",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_broche.txt",
+      "url": "https://dicionario.priberam.org/broche"
+     },
+     "note": "jewel/pin; shared sense, default in both lects",
+     "lect": "both",
+     "default": true
+    },
+    {
+     "region_label": "PT",
+     "quote": "5. [Portugal, Calão] Prática sexual que consiste em estimular o pénis com a boca ou com a língua. [Equivalente no português do Brasil: boquete.]",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_broche.txt",
+      "url": "https://dicionario.priberam.org/broche"
+     },
+     "note": "pt-PT vulgar: fellatio; no cues, never selected by context",
+     "lect": "pt-PT",
+     "equivalent": {"pt-BR": "boquete"},
+     "equivalent_source": {
+      "quote": "Equivalente no português do Brasil: boquete.",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_broche.txt",
+      "url": "https://dicionario.priberam.org/broche"
+     }
+    }
+   ]
+  },
+  {
+   "word": "apelido",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "1. [Portugal] Nome de família. = SOBRENOME",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_apelido.txt",
+      "url": "https://dicionario.priberam.org/apelido"
+     },
+     "note": "pt-PT: family name",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "sobrenome"},
+     "equivalent_source": {
+      "quote": "Nome de família; SOBRENOME",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_apelido.txt",
+      "url": "https://www.aulete.com.br/apelido"
+     }
+    },
+    {
+     "region_label": "BR",
+     "quote": "coloq Alcunha dada a alguém, a uma cidade ou povo",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/michaelis_apelido.txt",
+      "url": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/apelido"
+     },
+     "note": "pt-BR: nickname",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {"pt-PT": "alcunha"},
+     "equivalent_source": {
+      "quote": "coloq Alcunha dada a alguém, a uma cidade ou povo",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/michaelis_apelido.txt",
+      "url": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/apelido"
+     }
+    }
+   ]
+  },
+  {
+   "word": "pica",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "Injecção .",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_pica.txt",
+      "url": "https://dicionario.priberam.org/pica"
+     },
+     "note": "pt-PT informal: injection",
+     "lect": "pt-PT"
+    },
+    {
+     "region_label": "BR",
+     "quote": "9. [Brasil, Calão] Órgão sexual masculino. = PÉNIS",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_pica.txt",
+      "url": "https://dicionario.priberam.org/pica"
+     },
+     "note": "pt-BR vulgar: penis",
+     "lect": "pt-BR",
+     "equivalent": {"pt-PT": "pénis"},
+     "equivalent_source": {
+      "quote": "PÉNIS",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_pica.txt",
+      "url": "https://dicionario.priberam.org/pica"
+     }
+    },
+    {
+     "region_label": "PT",
+     "quote": "12. [Portugal, Informal] Pessoa que verifica a validade de bilhetes em transportes colectivos",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_pica.txt",
+      "url": "https://dicionario.priberam.org/pica"
+     },
+     "note": "pt-PT informal: ticket inspector; no sourced pt-BR word in the entry text",
+     "lect": "pt-PT"
+    }
+   ]
+  },
+  {
+   "word": "grosso",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "14. [Portugal, Informal] Que ingeriu demasiada bebida alcoólica",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_grosso.txt",
+      "url": "https://dicionario.priberam.org/grosso"
+     },
+     "note": "pt-PT informal: drunk",
+     "lect": "pt-PT"
+    },
+    {
+     "region_label": "BR",
+     "quote": "Bras. Pop. Mal-educado, rude, grosseiro",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_grosso.txt",
+      "url": "https://www.aulete.com.br/grosso"
+     },
+     "note": "pt-BR popular: rude",
+     "lect": "pt-BR",
+     "equivalent": {"pt-PT": "mal-educado"},
+     "equivalent_source": {
+      "quote": "Bras. Pop. Mal-educado, rude, grosseiro",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_grosso.txt",
+      "url": "https://www.aulete.com.br/grosso"
+     }
+    }
+   ]
+  },
+  {
+   "word": "esquisito",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "Bras. Feio (de mau aspecto ou mal vestido)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_esquisito.txt",
+      "url": "https://www.aulete.com.br/esquisito"
+     },
+     "note": "pt-BR: ugly",
+     "lect": "pt-BR"
+    },
+    {
+     "region_label": "BR",
+     "quote": "7. [Brasil] Lugar deserto. = ERMO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_esquisito.txt",
+      "url": "https://dicionario.priberam.org/esquisito"
+     },
+     "note": "pt-BR: deserted place",
+     "lect": "pt-BR",
+     "equivalent": {"pt-PT": "ermo"},
+     "equivalent_source": {
+      "quote": "ERMO",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_esquisito.txt",
+      "url": "https://dicionario.priberam.org/esquisito"
+     }
     }
    ]
   }

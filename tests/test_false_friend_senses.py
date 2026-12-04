@@ -1,0 +1,159 @@
+"""Lect, default, cue and equivalent fields of the false-friend senses."""
+from pathlib import Path
+
+import pytest
+
+from tugalex import false_friend_equivalent, false_friends
+
+PAPERS = Path.home() / "Vault" / "TigreGotico" / "Papers"
+LECTS = ("pt-PT", "pt-BR")
+
+
+def _senses():
+    return [(word, sense) for word, senses in false_friends().items() for sense in senses]
+
+
+def _id(item):
+    word, sense = item
+    return f"{word}-{sense['region_label']}"
+
+
+@pytest.mark.parametrize("item", _senses(), ids=_id)
+def test_sense_lect_is_known(item):
+    word, sense = item
+    assert sense["lect"] in ("pt-PT", "pt-BR", "both"), word
+
+
+@pytest.mark.parametrize("word", sorted(false_friends()))
+@pytest.mark.parametrize("lect", LECTS)
+def test_at_most_one_default_per_lect(word, lect):
+    defaults = [s for s in false_friends()[word]
+                if s.get("default") and s["lect"] in (lect, "both")]
+    assert len(defaults) <= 1
+
+
+@pytest.mark.parametrize("item", _senses(), ids=_id)
+def test_equivalent_keys_are_lects_and_have_a_source(item):
+    word, sense = item
+    assert set(sense.get("equivalent", {})) <= set(LECTS), word
+    assert bool(sense.get("equivalent")) == ("equivalent_source" in sense), word
+
+
+@pytest.mark.parametrize("item", _senses(), ids=_id)
+def test_cues_are_lower_case_and_marked_editorial(item):
+    word, sense = item
+    cues = sense.get("cues", [])
+    assert all(cue == cue.lower() and cue.strip() for cue in cues), word
+    assert ("cues_source" in sense) == bool(cues), word
+    assert sense.get("cues_source", "editorial") == "editorial", word
+
+
+@pytest.mark.parametrize("item", _senses(), ids=_id)
+def test_equivalent_quote_is_in_saved_page(item):
+    word, sense = item
+    if not sense.get("equivalent"):
+        pytest.skip("no equivalent")
+    if not PAPERS.exists():
+        pytest.skip("Papers library not present")
+    source = sense["equivalent_source"]
+    text = (PAPERS / source["papers"]).read_text(encoding="utf-8")
+    assert source["quote"] in text, word
+
+
+def test_rapariga_pt_pt_young_woman_is_moca():
+    assert false_friend_equivalent("rapariga", "pt-PT", "pt-BR") == "moça"
+
+
+def test_rapariga_pt_br_is_not_translated():
+    assert false_friend_equivalent("rapariga", "pt-BR", "pt-PT") is None
+
+
+def test_propina_pt_br_bribe_is_suborno():
+    assert false_friend_equivalent("propina", "pt-BR", "pt-PT") == "suborno"
+
+
+def test_propina_pt_pt_tuition_has_no_sourced_equivalent():
+    assert false_friend_equivalent("propina", "pt-PT", "pt-BR") is None
+
+
+def test_cueca_football_cue_selects_the_football_sense():
+    assert false_friend_equivalent("cueca", "pt-PT", "pt-BR", context=["futebol"]) == "caneta"
+    assert false_friend_equivalent("cueca", "pt-PT", "pt-BR") is None
+
+
+def test_camisola_pt_pt_pullover_is_suéter():
+    assert false_friend_equivalent("camisola", "pt-PT", "pt-BR") == "suéter"
+    assert false_friend_equivalent("camisola", "pt-PT", "pt-BR", context=["futebol"]) == "suéter"
+
+
+def test_camisola_pt_br_nightdress_is_camisa_de_dormir():
+    assert false_friend_equivalent("camisola", "pt-BR", "pt-PT") == "camisa de dormir"
+    assert false_friend_equivalent("camisola", "pt-BR", "pt-PT", context=["dormir"]) == "camisa de dormir"
+
+
+def test_cueca_without_a_cue_takes_the_default_and_not_the_football_sense():
+    assert false_friend_equivalent("cueca", "pt-PT", "pt-BR") is None
+
+
+def test_cueca_women_underwear_cue_selects_calcinha():
+    assert false_friend_equivalent("cueca", "pt-PT", "pt-BR", context=["mulher"]) == "calcinha"
+
+
+def test_word_and_context_are_compared_in_lower_case():
+    assert false_friend_equivalent("Rapariga", "pt-PT", "pt-BR") == "moça"
+    assert false_friend_equivalent("cueca", "pt-PT", "pt-BR", context=["FUTEBOL"]) == "caneta"
+
+
+def test_passadeira_pt_br_ironing_needs_a_cue():
+    assert false_friend_equivalent("passadeira", "pt-BR", "pt-PT") is None
+    assert false_friend_equivalent("passadeira", "pt-BR", "pt-PT", context=["roupa"]) == "engomadeira"
+
+
+@pytest.mark.parametrize("word, source, target", [
+    ("legal", "pt-BR", "pt-PT"),
+    ("broche", "pt-PT", "pt-BR"),
+    ("pica", "pt-BR", "pt-PT"),
+    ("grosso", "pt-BR", "pt-PT"),
+    ("esquisito", "pt-BR", "pt-PT"),
+])
+def test_new_word_without_a_default_is_kept(word, source, target):
+    assert false_friend_equivalent(word, source, target) is None
+
+
+@pytest.mark.parametrize("source, target, expected", [
+    ("pt-PT", "pt-BR", "sobrenome"),
+    ("pt-BR", "pt-PT", "alcunha"),
+])
+def test_apelido_defaults(source, target, expected):
+    assert false_friend_equivalent("apelido", source, target) == expected
+
+
+@pytest.mark.parametrize("word, source, target, expected", [
+    ("puto", "pt-PT", "pt-BR", "garoto"),
+    ("banheiro", "pt-PT", "pt-BR", "salva-vidas"),
+    ("passadeira", "pt-PT", "pt-BR", "faixa de pedestres"),
+    ("bicha", "pt-PT", "pt-BR", "fila"),
+    ("peixe", "pt-BR", "pt-PT", None),
+    ("moça", "pt-BR", "pt-PT", None),
+])
+def test_equivalent_by_source_lect(word, source, target, expected):
+    assert false_friend_equivalent(word, source, target) == expected
+
+
+def test_unknown_word_has_no_equivalent():
+    assert false_friend_equivalent("mesa", "pt-PT", "pt-BR") is None
+
+
+def test_passadeira_pt_pt_crossing_is_faixa_de_pedestres():
+    assert false_friend_equivalent("passadeira", "pt-PT", "pt-BR") == "faixa de pedestres"
+
+
+def test_banheiro_pt_br_toilet_is_casa_de_banho():
+    assert false_friend_equivalent("banheiro", "pt-BR", "pt-PT") == "casa de banho"
+
+
+def test_legal_informal_equivalent_is_recorded_but_not_selected():
+    senses = {sense["lect"]: sense for sense in false_friends()["legal"]}
+    assert senses["pt-BR"]["equivalent"] == {"pt-PT": "fixe"}
+    assert "default" not in senses["pt-BR"]
+    assert false_friend_equivalent("legal", "pt-BR", "pt-PT") is None

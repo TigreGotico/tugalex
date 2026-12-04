@@ -6,7 +6,7 @@ import re
 import unicodedata
 from collections import defaultdict
 from functools import lru_cache
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, Iterable, List, Tuple, Optional
 
 from tugalex import remote
 
@@ -185,6 +185,28 @@ def false_friends() -> Dict[str, List[dict]]:
     are shared: do not edit them.
     """
     return _false_friends()
+
+
+def false_friend_equivalent(word: str, source: str, target: str,
+                            context: Iterable[str] = ()) -> Optional[str]:
+    """The word that a ``target`` reader uses for the sense of ``word`` that a ``source`` reader means.
+
+    The senses that cover ``source`` have a ``lect`` equal to ``source`` or ``both``.
+    The first of them whose ``cues`` occur in ``context`` is chosen. Without such a
+    sense, the one that is the ``default`` for ``source`` is chosen. Returns its
+    ``equivalent`` for ``target``, or None when no sense applies or it has none.
+    The word and the context words are compared in lower case.
+    """
+    senses = [sense for sense in _false_friends().get(word.lower(), [])
+              if sense["lect"] in (source, "both")]
+    context_words = {item.lower() for item in context}
+    for sense in senses:
+        if context_words.intersection(sense.get("cues", ())):
+            return sense.get("equivalent", {}).get(target)
+    for sense in senses:
+        if sense.get("default"):
+            return sense.get("equivalent", {}).get(target)
+    return None
 
 
 class TugaLexicon:
