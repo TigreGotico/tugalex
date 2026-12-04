@@ -145,9 +145,9 @@ def _variant_pairs() -> List[dict]:
 
 
 @lru_cache(maxsize=1)
-def _false_friends() -> Dict[str, List[dict]]:
+def _false_friend_entries() -> Dict[str, dict]:
     with open(FALSE_FRIENDS_PATH, encoding="utf-8") as f:
-        return {entry["word"]: entry["senses"] for entry in json.load(f)["words"]}
+        return {entry["word"]: entry for entry in json.load(f)["words"]}
 
 
 def variant_pairs(status: Tuple[str, ...] = ("supported", "partial")) -> List[dict]:
@@ -184,7 +184,28 @@ def false_friends() -> Dict[str, List[dict]]:
     keys are the set of words to avoid in a vocabulary conversion. The senses
     are shared: do not edit them.
     """
-    return _false_friends()
+    return {word: entry["senses"] for word, entry in _false_friend_entries().items()}
+
+
+def _false_friend_sense(word: str, source: str, context: Iterable[str]) -> Optional[dict]:
+    """The sense of ``word`` that a ``source`` reader means, or None.
+
+    The cue rule comes first. Then a default whose ``lect`` is ``source`` wins
+    over a default whose ``lect`` is ``both``.
+    """
+    senses = [sense for sense in _false_friend_entries().get(word.lower(), {}).get("senses", [])
+              if sense["lect"] in (source, "both")]
+    context_words = {item.lower() for item in context}
+    for sense in senses:
+        if context_words.intersection(sense.get("cues", ())):
+            return sense
+    for sense in senses:
+        if sense.get("default") and sense["lect"] == source:
+            return sense
+    for sense in senses:
+        if sense.get("default"):
+            return sense
+    return None
 
 
 def false_friend_equivalent(word: str, source: str, target: str,
@@ -193,20 +214,28 @@ def false_friend_equivalent(word: str, source: str, target: str,
 
     The senses that cover ``source`` have a ``lect`` equal to ``source`` or ``both``.
     The first of them whose ``cues`` occur in ``context`` is chosen. Without such a
-    sense, the one that is the ``default`` for ``source`` is chosen. Returns its
+    sense, the ``default`` for ``source`` is chosen; a default whose ``lect`` is
+    ``source`` wins over one whose ``lect`` is ``both``. Returns its
     ``equivalent`` for ``target``, or None when no sense applies or it has none.
     The word and the context words are compared in lower case.
     """
-    senses = [sense for sense in _false_friends().get(word.lower(), [])
-              if sense["lect"] in (source, "both")]
-    context_words = {item.lower() for item in context}
-    for sense in senses:
-        if context_words.intersection(sense.get("cues", ())):
-            return sense.get("equivalent", {}).get(target)
-    for sense in senses:
-        if sense.get("default"):
-            return sense.get("equivalent", {}).get(target)
-    return None
+    sense = _false_friend_sense(word, source, context)
+    return None if sense is None else sense.get("equivalent", {}).get(target)
+
+
+def false_friend_gender(word: str, source: str, target: str,
+                        context: Iterable[str] = ()) -> Tuple[Optional[str], Optional[str]]:
+    """The gender of ``word`` and of its ``target`` equivalent, for the sense that ``false_friend_equivalent`` picks.
+
+    Each element is "m", "f", "mf" or None. A word that is an adjective in its
+    senses has no gender. The pair is (None, None) when the sense has no
+    equivalent for ``target``.
+    """
+    sense = _false_friend_sense(word, source, context)
+    if sense is None or target not in sense.get("equivalent", {}):
+        return None, None
+    entry = _false_friend_entries()[word.lower()]
+    return entry.get("gender"), sense.get("equivalent_gender", {}).get(target)
 
 
 class TugaLexicon:
