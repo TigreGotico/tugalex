@@ -609,6 +609,19 @@
    "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html: nome masculino",
    "senses": [
     {
+     "region_label": "no regional label",
+     "quote": "Pedaço de carne de porco frita, mas não reduzida a torresmo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html",
+      "url": "https://dicionario.priberam.org/rojão"
+     },
+     "note": "the dish is Portuguese; Brazil uses the same word for it (owner ruling, native speaker)",
+     "lect": "both",
+     "default": true,
+     "cues": ["comer", "comi", "comeu", "porco", "carne", "prato", "almoço", "jantar", "minhota", "restaurante", "receita", "fritos"],
+     "cues_source": "editorial"
+    },
+    {
      "region_label": "BR",
      "quote": "Foguete.",
      "source": {
@@ -625,17 +638,6 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html",
       "url": "https://dicionario.priberam.org/rojão"
      }
-    },
-    {
-     "region_label": "no regional label",
-     "quote": "Pedaço de carne de porco frita, mas não reduzida a torresmo.",
-     "source": {
-      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html",
-      "url": "https://dicionario.priberam.org/rojão"
-     },
-     "note": "the dictionaries do not mark this sense as regional; pt-PT as the usual reading is an owner ruling, native speaker",
-     "lect": "pt-PT",
-     "default": true
     }
    ]
   }

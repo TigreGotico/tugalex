@@ -80,7 +80,7 @@ Each sense can also carry these optional fields:
 
 Each word also has `gender`, the gender of the headword as a noun: `m`, `f` or `mf`. `gender_source` names the gender table or the saved page that gives it. A word that is an adjective in its senses has no `gender`.
 
-`false_friend_equivalent(word, source, target, context=())` returns the equivalent for a converter. It picks the sense that the `source` lect covers. The first such sense whose cues occur in `context` is chosen. Without one, the default for `source` is chosen. The function returns its equivalent for `target`, or `None` when no sense applies or it has none. The word and the context words are compared in lower case.
+`false_friend_equivalent(word, source, target, context=())` returns the equivalent for a converter. It picks the sense that the `source` lect covers. The first such sense whose cues occur in `context` is chosen. Without one, the default for `source` is chosen. A default whose `lect` is `source` wins over a default whose `lect` is `both`. The function returns its equivalent for `target`, or `None` when no sense applies or it has none. The word and the context words are compared in lower case.
 
 ```python
 >>> from tugalex import false_friend_equivalent

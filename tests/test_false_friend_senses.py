@@ -26,10 +26,9 @@ def test_sense_lect_is_known(item):
 
 
 @pytest.mark.parametrize("word", sorted(false_friends()))
-@pytest.mark.parametrize("lect", LECTS)
+@pytest.mark.parametrize("lect", LECTS + ("both",))
 def test_at_most_one_default_per_lect(word, lect):
-    defaults = [s for s in false_friends()[word]
-                if s.get("default") and s["lect"] in (lect, "both")]
+    defaults = [s for s in false_friends()[word] if s.get("default") and s["lect"] == lect]
     assert len(defaults) <= 1
 
 
@@ -238,6 +237,11 @@ def test_rojao_pt_br_firework_is_foguete():
 
 def test_rojao_pt_pt_fried_pork_has_no_equivalent():
     assert false_friend_equivalent("rojão", "pt-PT", "pt-BR") is None
+    assert false_friend_equivalent("rojão", "pt-PT", "pt-BR", context=["comi", "almoço"]) is None
+
+
+def test_rojao_pt_br_food_context_selects_the_dish_with_no_equivalent():
+    assert false_friend_equivalent("rojão", "pt-BR", "pt-PT", context=["comi", "almoço"]) is None
 
 
 def test_rojao_gender_pair_is_masculine_and_masculine():
