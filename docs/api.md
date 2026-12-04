@@ -16,7 +16,7 @@ This page lists the public names of `tugalex`. The package has one class, `TugaL
 
 ## `TugaLexicon()`
 
-The constructor takes no arguments. It loads the homograph table. The word list and the gender lists load on first use, and the module caches them for every instance.
+The constructor takes no arguments. The word list and the gender lists load on first use, and the module caches them for every instance.
 
 ## Word list
 
@@ -107,21 +107,6 @@ True
 ```
 
 The list is `tugalex/data/given_names.csv.gz`. `scripts/build_given_names.py` regenerates it from Wikidata and the IBGE 2010 census first names, and `scripts/given_name_overrides.csv` corrects the names whose Wikidata items mislead.
-
-## Homographs
-
-### `homographs: Dict[str, Dict[str, str]]`
-
-The POS-dependent pronunciations of the 27 heterophonic homographs, shaped as `{word: {POS: ipa}}`. The table has 55 rows, and it is the same for every region. `homographs_path` is the path of the CSV that it comes from, `tugalex/data/heterophonic_homographs.csv`.
-
-```python
->>> from tugalex import TugaLexicon
->>> lex = TugaLexicon()
->>> lex.homographs["para"]
-{'ADP': 'ˈpɐɾɐ', 'VERB': 'ˈpaɾɐ'}
->>> len(lex.homographs), sum(len(tags) for tags in lex.homographs.values())
-(27, 55)
-```
 
 ## Variant pairs and false friends
 

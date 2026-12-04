@@ -241,30 +241,13 @@ def false_friend_gender(word: str, source: str, target: str,
 class TugaLexicon:
     """
     A lexicon of Portuguese: the word list of the regional pronunciation
-    dictionary of the Portal da Língua Portuguesa, the gender of common nouns
-    and given names, and the pronunciations of the heterophonic homographs.
+    dictionary of the Portal da Língua Portuguesa and the gender of common nouns
+    and given names.
 
     The word list covers six regions: ``lbx`` (Lisbon, Portugal), ``rjx``
     (Rio de Janeiro, Brazil), ``spx`` (São Paulo, Brazil), ``lda`` (Luanda,
     Angola), ``mpx`` (Maputo, Mozambique) and ``dli`` (Dili, Timor-Leste).
     """
-
-    def __init__(self) -> None:
-        """Load the homograph table."""
-        self.homographs_path: str = os.path.join(_DATA_DIR, "heterophonic_homographs.csv")
-        self.homographs: Dict[str, Dict[str, str]] = self._load_homographs(self.homographs_path)
-
-    @staticmethod
-    def _load_homographs(path: str) -> Dict[str, Dict[str, str]]:
-        """Read ``word,pos,ipa`` rows into word -> POS -> IPA; quotes are dropped."""
-        data = {}
-        with open(path, encoding="utf-8") as f:
-            for line in f.read().split("\n")[1:]:
-                parts = line.replace('"', "").split(",", 2)
-                if len(parts) == 3:
-                    word, pos, ipa = (part.strip() for part in parts)
-                    data.setdefault(word, {})[pos] = ipa
-        return data
 
     def get_wordlist(self, region: str = "lbx") -> List[str]:
         """

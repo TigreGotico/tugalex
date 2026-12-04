@@ -1,4 +1,4 @@
-"""tugalex holds the word list, the gender lookups and the homograph table, and nothing else."""
+"""tugalex holds the word list, the gender lookups and the variant data, and nothing else."""
 from pathlib import Path
 
 import pytest
@@ -18,7 +18,7 @@ def test_public_names_of_the_class():
 
 def test_public_attributes_of_an_instance():
     public = {name for name in vars(TugaLexicon()) if not name.startswith("_")}
-    assert public == {"homographs", "homographs_path"}
+    assert public == set()
 
 
 def test_public_names_of_the_module():
@@ -40,6 +40,6 @@ def test_constructor_takes_no_dictionary_path():
 
 def test_packaged_data_files():
     assert sorted(p.name for p in DATA.iterdir() if p.is_file()) == [
-        "false_friends.json", "given_names.csv.gz", "heterophonic_homographs.csv",
+        "false_friends.json", "given_names.csv.gz",
         "listed_nouns.csv.gz", "noun_gender_exceptions.csv.gz", "variant_pairs.json", "words.csv.gz",
     ]

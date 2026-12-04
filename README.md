@@ -37,8 +37,6 @@ True
 >>> lex = TugaLexicon()
 >>> len(lex.get_wordlist("lbx"))
 53147
->>> lex.homographs["acordo"]
-{'NOUN': 'ɐˈkoɾdu', 'VERB': 'ɐˈkɔɾdu'}
 ```
 
 `"mf"` marks a noun or a name of both genders. `None` marks a word that the lists and the rules do not cover.
