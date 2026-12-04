@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.5.0a1](https://github.com/TigreGotico/tugalex/tree/3.5.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.4.0a1...3.5.0a1)
+
+**Merged pull requests:**
+
+- feat: tela is a false friend \(screen in pt-BR, canvas in both\) [\#141](https://github.com/TigreGotico/tugalex/pull/141) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.4.0a1](https://github.com/TigreGotico/tugalex/tree/3.4.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.3.0a1...3.4.0a1)
