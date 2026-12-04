@@ -766,12 +766,12 @@
    "senses": [
     {
      "region_label": "BR",
-     "quote": "Superfície, geralmente branca, na qual se projectam vistas fixas ou animadas. = ECRÃ",
+     "quote": "Superfície fluorescente sobre a qual se forma a imagem nos tubos catódicos (televisão, informática, etc.). = ECRÃ",
      "source": {
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_tela.html",
       "url": "https://dicionario.priberam.org/tela"
      },
-     "note": "pt-BR screen sense; pt-PT says ecrã. Chosen without a cue",
+     "note": "pt-BR device screen sense; pt-PT says ecrã. Chosen without a cue. The projection screen (Superfície, geralmente branca, na qual se projectam vistas fixas ou animadas. = ECRÃ) is the same equivalent and is not stored",
      "lect": "pt-BR",
      "default": true,
      "equivalent": {"pt-PT": "ecrã"},
@@ -791,7 +791,7 @@
      },
      "note": "painting sense (Pintura): the canvas a painter uses; both lects; no equivalent",
      "lect": "both",
-     "cues": ["pintor", "pintora", "pintura", "pintar", "pintou", "pintada", "óleo", "pincel", "cavalete", "aguarela", "aquarela", "acrílico", "moldura"],
+     "cues": ["pintor", "pintora", "pintores", "pintoras", "pintura", "pinturas", "pintar", "pintou", "pintaram", "pintava", "pintada", "pintadas", "pintado", "pintados", "óleo", "óleos", "pincel", "pincéis", "cavalete", "cavaletes", "aguarela", "aguarelas", "aquarela", "aquarelas", "acrílico"],
      "cues_source": "editorial"
     },
     {

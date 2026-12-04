@@ -362,3 +362,12 @@ def test_tela_gender_pair_is_feminine_and_masculine_for_the_screen():
 def test_tela_gender_pair_is_none_for_the_painter_sense():
     assert false_friend_gender("tela", "pt-BR", "pt-PT", context=_words("a tela do pintor")) == (None, None)
 
+
+
+@pytest.mark.parametrize("sentence, expected", [
+    ("a moldura da tela é fina", "ecrã"),
+    ("as telas dos pintores", None),
+    ("telas a óleo e aguarelas", None),
+])
+def test_tela_cue_forms_pt_br_to_pt_pt(sentence, expected):
+    assert false_friend_equivalent("tela", "pt-BR", "pt-PT", context=_words(sentence)) == expected
