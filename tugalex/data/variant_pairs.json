@@ -528,6 +528,50 @@
     },
     "labelled": true
    }
+  },
+  {
+   "br": "goleiro",
+   "pt": "guarda-redes",
+   "pos": "nome masculino / nome de dois géneros",
+   "status": "partial",
+   "br_side": {
+    "quote": "[Brasil] Jogador que, em alguns desportos (andebol, futebol, hóquei, etc.), tem por missão impedir a entrada da bola na baliza.",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_goleiro.html",
+     "url": "https://dicionario.priberam.org/goleiro"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "[No português do Brasil, é mais usado goleiro.]",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_guarda-redes.html",
+     "url": "https://dicionario.priberam.org/guarda-redes"
+    },
+    "labelled": false
+   }
+  },
+  {
+   "br": "bilheteria",
+   "pt": "bilheteira",
+   "pos": "nome feminino",
+   "status": "supported",
+   "br_side": {
+    "quote": "[Brasil] Local onde se vendem bilhetes. (Equivalente no português de Portugal: bilheteira.)",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_bilheteria.html",
+     "url": "https://dicionario.priberam.org/bilheteria"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "[Portugal] Compartimento ou lugar onde se vendem bilhetes para transportes",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_bilheteira.html",
+     "url": "https://dicionario.priberam.org/bilheteira"
+    },
+    "labelled": true
+   }
   }
  ]
 }

@@ -1,5 +1,6 @@
 """Lect, default, cue and equivalent fields of the false-friend senses."""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -246,3 +247,90 @@ def test_rojao_pt_br_food_context_selects_the_dish_with_no_equivalent():
 
 def test_rojao_gender_pair_is_masculine_and_masculine():
     assert false_friend_gender("rojão", "pt-BR", "pt-PT") == ("m", "m")
+
+
+def test_arquivo_pt_br_computing_is_ficheiro_only_with_a_cue():
+    assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT") is None
+    assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT", context=["salvar", "computador"]) == "ficheiro"
+    assert false_friend_equivalent("arquivo", "pt-PT", "pt-BR") is None
+
+
+def test_arquivo_gender_is_masculine_for_both_words_when_a_cue_selects_the_sense():
+    assert false_friend_gender("arquivo", "pt-BR", "pt-PT", context=["salvar", "computador"]) == ("m", "m")
+    assert false_friend_gender("arquivo", "pt-BR", "pt-PT") == (None, None)
+
+
+def test_ficheiro_pt_pt_computing_is_arquivo_by_default():
+    assert false_friend_equivalent("ficheiro", "pt-PT", "pt-BR") == "arquivo"
+    assert false_friend_gender("ficheiro", "pt-PT", "pt-BR") == ("m", "m")
+    assert false_friend_equivalent("ficheiro", "pt-BR", "pt-PT") is None
+
+
+def test_rato_pt_pt_computing_is_mouse_with_a_cue():
+    assert false_friend_equivalent("rato", "pt-PT", "pt-BR") is None
+    assert false_friend_equivalent("rato", "pt-PT", "pt-BR", context=["cliquei", "computador"]) == "mouse"
+    assert false_friend_gender("rato", "pt-PT", "pt-BR", context=["cliquei", "computador"]) == ("m", "m")
+    assert false_friend_equivalent("rato", "pt-BR", "pt-PT") is None
+
+
+def test_arquivo_default_is_the_archive_sense_without_equivalent():
+    defaults = [s for s in false_friends()["arquivo"] if s.get("default")]
+    assert [s["quote"] for s in defaults] == ["Lugar ou edifício onde se guardam documentos."]
+    assert "equivalent" not in defaults[0]
+
+
+def test_rato_default_is_the_rodent_sense_without_equivalent():
+    defaults = [s for s in false_friends()["rato"] if s.get("default")]
+    assert [s["quote"] for s in defaults] == [
+        "Pequeno mamífero roedor da família dos murídeos, de cauda comprida, encontrado em todo o mundo."]
+    assert "equivalent" not in defaults[0]
+
+
+def _words(sentence):
+    return re.findall(r"\w+", sentence.lower())
+
+
+@pytest.mark.parametrize("sentence", [
+    "O rato escondeu-se debaixo do tapete.",
+    "O rato roeu o fio do monitor.",
+    "O gato apanhou o rato junto ao botão da porta.",
+    "O rato correu para o portátil velho na cave.",
+    "O rato andou por cima do teclado.",
+    "Vi um rato no ecrã da televisão.",
+])
+def test_rato_animal_sentences_get_no_equivalent(sentence):
+    assert false_friend_equivalent("rato", "pt-PT", "pt-BR", context=_words(sentence)) is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "Cliquei com o rato.",
+    "O rato do computador avariou.",
+    "Mova o cursor com o rato.",
+])
+def test_rato_computing_sentences_give_mouse(sentence):
+    assert false_friend_equivalent("rato", "pt-PT", "pt-BR", context=_words(sentence)) == "mouse"
+
+
+@pytest.mark.parametrize("sentence", [
+    "O arquivo municipal vai fechar.",
+    "Abrir o arquivo da paróquia ao público.",
+    "O sistema de arquivo nacional.",
+    "O programa de visitas ao arquivo histórico.",
+    "Guardei a pasta no arquivo da empresa.",
+    "O formato do arquivo da Torre do Tombo.",
+    "O arquivo fica no edifício anexo.",
+    "O arquivo municipal tem um anexo novo.",
+    "O arquivo foi salvo do incêndio.",
+    "O arquivo está a salvo.",
+])
+def test_arquivo_archive_sentences_get_no_equivalent(sentence):
+    assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT", context=_words(sentence)) is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "Salve o arquivo no computador.",
+    "Baixei o arquivo em PDF.",
+    "Vou anexar o arquivo ao e-mail.",
+])
+def test_arquivo_computing_sentences_give_ficheiro(sentence):
+    assert false_friend_equivalent("arquivo", "pt-BR", "pt-PT", context=_words(sentence)) == "ficheiro"

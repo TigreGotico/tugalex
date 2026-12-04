@@ -384,6 +384,46 @@
      },
      "note": "pt-BR slang: police officer",
      "lect": "pt-BR"
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "Dispositivo que se liga ao computador e que serve para transmitir ordens por botões e alterar a posição do cursor sobre o monitor do computador. (Equivalente no português do Brasil: mouse.)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
+      "url": "https://dicionario.priberam.org/rato"
+     },
+     "note": "pt-PT computing sense (Priberam marks it [Informática]); pt-BR says mouse",
+     "lect": "pt-PT",
+     "cues": [
+      "computador",
+      "clicar",
+      "clique",
+      "cliques",
+      "cliquei",
+      "clica",
+      "clicou",
+      "cursor",
+      "usb"
+     ],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "mouse"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "Dispositivo que se liga ao computador e que serve para transmitir ordens por botões e alterar a posição do cursor sobre o monitor do computador. (Equivalente no português do Brasil: mouse.)",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
+      "url": "https://dicionario.priberam.org/rato"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "Pequeno mamífero roedor da família dos murídeos, de cauda comprida, encontrado em todo o mundo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
+      "url": "https://dicionario.priberam.org/rato"
+     },
+     "note": "rodent sense, shared by both lects; no equivalent",
+     "lect": "both",
+     "default": true
     }
    ]
   },
@@ -637,6 +677,84 @@
       "quote": "Foguete.",
       "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html",
       "url": "https://dicionario.priberam.org/rojão"
+     }
+    }
+   ]
+  },
+  {
+   "word": "arquivo",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "Conjunto de dados gravados no suporte físico de um sistema informático. (Equivalente no português de Portugal: ficheiro.)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
+      "url": "https://dicionario.priberam.org/arquivo"
+     },
+     "note": "pt-BR computing sense: data stored on a computer; the cues select it, without a cue no equivalent is returned",
+     "lect": "pt-BR",
+     "cues": [
+      "computador",
+      "salvar",
+      "salve",
+      "salvei",
+      "baixar",
+      "baixei",
+      "download",
+      "upload",
+      "anexar",
+      "pdf",
+      "zip",
+      "backup",
+      "disco",
+      "clicar",
+      "clique"
+     ],
+     "cues_source": "editorial",
+     "equivalent": {"pt-PT": "ficheiro"},
+     "equivalent_gender": {"pt-PT": "m"},
+     "equivalent_source": {
+      "quote": "Conjunto de dados gravados no suporte físico de um sistema informático. (Equivalente no português de Portugal: ficheiro.)",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
+      "url": "https://dicionario.priberam.org/arquivo"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "Lugar ou edifício onde se guardam documentos.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
+      "url": "https://dicionario.priberam.org/arquivo"
+     },
+     "note": "archive sense, shared by both lects; no equivalent",
+     "lect": "both",
+     "default": true
+    }
+   ]
+  },
+  {
+   "word": "ficheiro",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_ficheiro.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "Conjunto de dados gravados no suporte físico de um sistema informático. (Equivalente no português do Brasil: arquivo.)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_ficheiro.html",
+      "url": "https://dicionario.priberam.org/ficheiro"
+     },
+     "note": "pt-PT computing sense; Michaelis lists the pt-BR use as colloquial (coloq) in its computing sense",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "arquivo"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "Conjunto de dados gravados no suporte físico de um sistema informático. (Equivalente no português do Brasil: arquivo.)",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_ficheiro.html",
+      "url": "https://dicionario.priberam.org/ficheiro"
      }
     }
    ]
