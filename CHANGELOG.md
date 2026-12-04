@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.5.0a2](https://github.com/TigreGotico/tugalex/tree/3.5.0a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.5.0a1...3.5.0a2)
+
+**Merged pull requests:**
+
+- refactor: remove the homograph table, bifonia owns homograph readings [\#142](https://github.com/TigreGotico/tugalex/pull/142) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.5.0a1](https://github.com/TigreGotico/tugalex/tree/3.5.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.4.0a1...3.5.0a1)
