@@ -7,7 +7,6 @@ and runs only with TUGALEX_NETWORK=1.
 import hashlib
 import json
 import os
-from pathlib import Path
 
 import pytest
 
@@ -95,29 +94,70 @@ def test_deverbal_nouns_is_a_copy(cached_deverbal):
     assert len(TugaLexicon.deverbal_nouns("abalar")) == 5
 
 
-ADDITIONS_FIXTURE = Path(__file__).parent / "data" / "adicoes.jsonl"
+ADDITION_ROWS = [("Serafão", "aldeia", "serafonense", "Braga (Portugal)", "Fafe")]
+
+
+def _additions_jsonl(rows):
+    return "".join(
+        json.dumps({"toponym": t, "type": k, "demonym": d, "demonym_pos": "nome",
+                    "part_of": o, "municipality": m, "continuation": False,
+                    "source_url": URL}, ensure_ascii=False) + "\n"
+        for t, k, d, o, m in rows
+    ).encode("utf-8")
+
+
+def _cache_dataset(tmp_path, monkeypatch, portal_rows, addition_rows):
+    """Caches fixture copies of both toponym files and points the pins at them."""
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    monkeypatch.delenv("TUGALEX_OFFLINE", raising=False)
+    for setting, path, data in (
+        ("TOPONYMS", "data/t.jsonl", _jsonl(portal_rows)),
+        ("TOPONYM_ADDITIONS", "data/a.jsonl", _additions_jsonl(addition_rows)),
+    ):
+        fixture = remote.RemoteFile("test/toponyms", "0" * 40, path,
+                                    hashlib.sha256(data).hexdigest())
+        monkeypatch.setattr(remote, setting, fixture)
+        target = remote.cache_path(fixture)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
 
 
 @pytest.fixture
 def cached(tmp_path, monkeypatch):
-    data = _jsonl(ROWS)
-    fixture = remote.RemoteFile("test/toponyms", "0" * 40, "data/t.jsonl",
-                                hashlib.sha256(data).hexdigest())
-    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
-    monkeypatch.delenv("TUGALEX_OFFLINE", raising=False)
-    monkeypatch.setattr(remote, "TOPONYMS", fixture)
-    target = remote.cache_path(fixture)
-    target.parent.mkdir(parents=True)
-    target.write_bytes(data)
-    additions = remote.cache_path(remote.TOPONYM_ADDITIONS)
-    additions.parent.mkdir(parents=True)
-    additions.write_bytes(ADDITIONS_FIXTURE.read_bytes())
-    return fixture
+    _cache_dataset(tmp_path, monkeypatch, ROWS, ADDITION_ROWS)
+    return remote.TOPONYMS
 
 
-def test_additions_fixture_is_the_pinned_file():
-    assert hashlib.sha256(ADDITIONS_FIXTURE.read_bytes()).hexdigest() == (
-        remote.TOPONYM_ADDITIONS.sha256)
+def test_additions_fill_an_empty_municipality(tmp_path, monkeypatch):
+    _cache_dataset(
+        tmp_path, monkeypatch,
+        [("Vilarinho", "aldeia", "vilarinhense", "nome", "Braga (Portugal)")],
+        [("Vilarinho", "aldeia", "vilarinhense", "Braga (Portugal)", "Fafe"),
+         ("Vilarinho", "aldeia", "vilarinhense", "Braga (Portugal)", "Vizela")],
+    )
+    assert TugaLexicon.toponym("Vilarinho") == [{
+        "toponym": "Vilarinho", "type": "aldeia", "part_of": "Braga (Portugal)",
+        "municipality": "Fafe", "demonyms": ["vilarinhense"],
+    }]
+
+
+def test_municipio_row_merges_into_the_cidade_of_the_same_name(tmp_path, monkeypatch):
+    _cache_dataset(
+        tmp_path, monkeypatch,
+        [("Vitória", "cidade", "vitoriense", "nome", "Espírito Santo (Brasil)"),
+         ("São Luís", "cidade", "são-luisense", "nome", "Maranhão (Brasil)")],
+        [("Vitória", "município", "capixaba", "Espírito Santo (Brasil)", ""),
+         ("São Luís", "município", "ludovicense", "Maranhão (Brasil)", ""),
+         ("Caém", "município", "caenense", "Bahia (Brasil)", "")],
+    )
+    assert TugaLexicon.toponym("Vitória") == [{
+        "toponym": "Vitória", "type": "cidade", "part_of": "Espírito Santo (Brasil)",
+        "municipality": "", "demonyms": ["vitoriense", "capixaba"],
+    }]
+    assert [p["demonyms"] for p in TugaLexicon.toponym("São Luís")] == [
+        ["são-luisense", "ludovicense"]]
+    assert [p["type"] for p in TugaLexicon.toponym("Caém")] == ["município"]
+    assert [p["toponym"] for p in TugaLexicon.gentilic("capixaba")] == ["Vitória"]
 
 
 def test_toponym_merges_rows_of_one_place(cached):
@@ -250,6 +290,9 @@ def test_pinned_dataset_download(tmp_path, monkeypatch):
         ("Jordânia", ["belemita"]),
         ("Palestina", ["belenense", "betlemita"]),
         ("Lisboa (Portugal)", ["belenense"]),
+        ("Alagoas (Brasil)", ["belenense"]),
+        ("Paraíba (Brasil)", ["belenense"]),
+        ("Pará (Brasil)", ["belenense"]),
     ]
     assert [p["toponym"] for p in TugaLexicon.gentilic("lisboeta")] == ["Lisboa"]
     assert [p["demonyms"] for p in TugaLexicon.toponym("Fafe")] == [["fafense"]]
@@ -262,8 +305,18 @@ def test_pinned_additions_download(tmp_path, monkeypatch):
     monkeypatch.delenv("TUGALEX_OFFLINE", raising=False)
     path = remote.fetch(remote.TOPONYM_ADDITIONS)
     assert hashlib.sha256(path.read_bytes()).hexdigest() == remote.TOPONYM_ADDITIONS.sha256
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 5241
     assert TugaLexicon.toponym("Serafão")[0]["municipality"] == "Fafe"
+    assert TugaLexicon.toponym("Serafão")[0]["demonyms"] == ["serafonense"]
     assert [p["toponym"] for p in TugaLexicon.gentilic("serafonense")] == ["Serafão"]
+    assert TugaLexicon.toponym("Acrelândia") == [{
+        "toponym": "Acrelândia", "type": "município", "part_of": "Acre (Brasil)",
+        "municipality": "", "demonyms": ["acrelandense"],
+    }]
+    vitoria = TugaLexicon.toponym("Vitória")
+    assert [(p["type"], p["part_of"]) for p in vitoria] == [
+        ("cidade", "Espírito Santo (Brasil)")]
+    assert vitoria[0]["demonyms"] == ["vitoriense", "capixaba"]
 
 
 @pytest.mark.network
