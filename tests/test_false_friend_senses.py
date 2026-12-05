@@ -422,3 +422,22 @@ def test_verb_words_have_pos_verb_and_no_gender():
         assert "gender" not in entry and "gender_source" not in entry, word
         assert all("equivalent_gender" not in sense for sense in entry["senses"]), word
     assert {word for word, entry in entries.items() if "pos" in entry} == VERB_WORDS
+
+
+@pytest.mark.parametrize("sentence", [
+    "Conseguiram salvar os documentos do incêndio.",
+    "Na enchente, a prioridade foi salvar documentos e remédios.",
+    "O ministro tentou salvar a pasta.",
+    "Ela correu para salvar a pasta com os exames do filho.",
+])
+def test_salvar_rescue_with_a_document_or_folder_stays(sentence):
+    assert false_friend_equivalent("salvar", "pt-BR", "pt-PT", context=_words(sentence)) is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "Vou salvar a foto em jpg.",
+    "Pode salvar tudo na nuvem.",
+    "Quero salvar o relatório em docx.",
+])
+def test_salvar_with_a_file_type_gives_gravar(sentence):
+    assert false_friend_equivalent("salvar", "pt-BR", "pt-PT", context=_words(sentence)) == "gravar"
