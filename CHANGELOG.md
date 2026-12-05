@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.10.2a3](https://github.com/TigreGotico/tugalex/tree/3.10.2a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.10.2a2...3.10.2a3)
+
+**Merged pull requests:**
+
+- refactor: simplify the code [\#162](https://github.com/TigreGotico/tugalex/pull/162) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.10.2a2](https://github.com/TigreGotico/tugalex/tree/3.10.2a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.10.2a1...3.10.2a2)
@@ -401,10 +409,6 @@
 ## [2.3.0a1](https://github.com/TigreGotico/tugalex/tree/2.3.0a1) (2026-11-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/2.2.2a3...2.3.0a1)
-
-**Merged pull requests:**
-
-- feat: deprecate the regional dictionary and its phoneme API [\#50](https://github.com/TigreGotico/tugalex/pull/50) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [2.2.2a3](https://github.com/TigreGotico/tugalex/tree/2.2.2a3) (2026-11-04)
 
