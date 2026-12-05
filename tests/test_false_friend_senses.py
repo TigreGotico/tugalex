@@ -476,3 +476,38 @@ def test_suco_gastrico_cue_selects_the_physiology_sense():
 def test_suco_pt_pt_has_no_equivalent_and_sumo_is_not_an_entry():
     assert false_friend_equivalent("suco", "pt-PT", "pt-BR") is None
     assert false_friend_equivalent("sumo", "pt-PT", "pt-BR") is None
+
+
+RULING = ("yes for all, in pt-PT lixeira is usually the outside place where garbage ends, "
+          "sometimes in open air, it' not the one we have inside the home.")
+
+
+def test_every_ruling_quote_is_the_owner_sentence():
+    from tugalex import variant_pairs
+    quotes = [pair["ruling"]["quote"] for pair in variant_pairs(("ruled",))]
+    quotes += [sense["equivalent_source"]["ruling"]["quote"]
+               for senses in false_friends().values() for sense in senses
+               if "ruling" in sense.get("equivalent_source", {})]
+    assert len(quotes) == 3
+    assert set(quotes) == {RULING}
+
+
+@pytest.mark.parametrize("context", [
+    ["a", "lixeira", "municipal", "fica", "fora", "da", "cidade"],
+    ["a", "lixeira", "a", "céu", "aberto"],
+    ["as", "lixeiras", "clandestinas"],
+    ["esvaziar", "a", "lixeira", "do", "computador"],
+    ["arraste", "o", "arquivo", "para", "a", "lixeira"],
+    ["a", "lixeira", "do", "windows"],
+])
+def test_lixeira_dump_and_computing_senses_stay(context):
+    assert false_friend_equivalent("lixeira", "pt-BR", "pt-PT", context) is None
+
+
+def test_lixeira_kitchen_bin_still_converts():
+    assert false_friend_equivalent("lixeira", "pt-BR", "pt-PT", ["a", "lixeira", "da", "cozinha"]) == "caixote do lixo"
+
+
+@pytest.mark.parametrize("cue", ["entérico", "biliar", "estômago"])
+def test_suco_more_physiology_cues(cue):
+    assert false_friend_equivalent("suco", "pt-BR", "pt-PT", ["o", "suco", cue]) is None

@@ -878,9 +878,23 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
       "url": "https://dicionario.priberam.org/lixeira"
      },
-     "note": "pt-PT: the outdoor dump, per the owner ruling",
-     "lect": "pt-PT",
-     "default": true
+     "note": "the outdoor dump, in both variants; the only sense in pt-PT, per the owner ruling. No equivalent.",
+     "lect": "both",
+     "default": true,
+     "cues": ["municipal", "municipais", "céu", "clandestina", "clandestinas", "ilegal", "ilegais", "entulho", "aterro"],
+     "cues_source": "editorial"
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "2. Recipiente, pequeno ou médio, de vários formatos, no qual se coloca o lixo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
+      "url": "https://dicionario.priberam.org/lixeira"
+     },
+     "note": "pt-BR computing use of the bin sense: the place for deleted files. No saved source gives the pt-PT interface term, so the word stays.",
+     "lect": "pt-BR",
+     "cues": ["computador", "arquivo", "arquivos", "esvaziar", "esvazie", "restaurar", "restaure", "windows", "desktop", "e-mail", "email"],
+     "cues_source": "editorial"
     }
    ]
   },
@@ -928,7 +942,10 @@
       "pancreático",
       "pancreáticos",
       "digestivo",
-      "digestivos"
+      "digestivos",
+      "entérico",
+      "biliar",
+      "estômago"
      ],
      "cues_source": "editorial"
     }
