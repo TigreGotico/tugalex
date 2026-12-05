@@ -139,10 +139,6 @@ def _deverbal_index(file: remote.RemoteFile) -> Tuple[_Index, _Index]:
     return nouns_of, verbs_of
 
 
-def _toponym_row(place: dict) -> dict:
-    return dict(place, demonyms=list(place["demonyms"]))
-
-
 @lru_cache(maxsize=1)
 def _wordlists() -> Dict[str, List[str]]:
     """Region code -> sorted word forms, read from words.csv.gz."""
@@ -373,7 +369,7 @@ class TugaLexicon:
         """
         by_name, _ = _toponym_index((remote.TOPONYMS, remote.TOPONYM_ADDITIONS))
         places = by_name.get(word)
-        return [_toponym_row(place) for place in places] or None
+        return [dict(place, demonyms=list(place["demonyms"])) for place in places] or None
 
     @staticmethod
     def gentilic(word: str) -> Optional[List[dict]]:
@@ -385,7 +381,7 @@ class TugaLexicon:
         """
         _, by_demonym = _toponym_index((remote.TOPONYMS, remote.TOPONYM_ADDITIONS))
         places = by_demonym.get(word)
-        return [_toponym_row(place) for place in places] or None
+        return [dict(place, demonyms=list(place["demonyms"])) for place in places] or None
 
     @staticmethod
     def is_toponym(word: str) -> bool:

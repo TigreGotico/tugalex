@@ -55,7 +55,7 @@ def cache_path(remote: RemoteFile) -> Path:
 def fetch(remote: RemoteFile) -> Path:
     """Path of the verified local copy; downloads it on first use."""
     target = cache_path(remote)
-    if target.is_file() and _sha256(target.read_bytes()) == remote.sha256:
+    if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest() == remote.sha256:
         return target
     if os.environ.get("TUGALEX_OFFLINE") == "1":
         raise RemoteDataError(
@@ -64,7 +64,7 @@ def fetch(remote: RemoteFile) -> Path:
     try:
         with urllib.request.urlopen(remote.url, timeout=60) as response:
             data = response.read()
-        if _sha256(data) != remote.sha256:
+        if hashlib.sha256(data).hexdigest() != remote.sha256:
             raise RemoteDataError(f"{remote.url} does not match the pinned sha256 {remote.sha256}")
         target.parent.mkdir(parents=True, exist_ok=True)
         partial = target.with_name(f"{target.name}.{os.getpid()}.{threading.get_ident()}.part")
@@ -76,7 +76,3 @@ def fetch(remote: RemoteFile) -> Path:
             "that path or fix the network"
         ) from error
     return target
-
-
-def _sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
