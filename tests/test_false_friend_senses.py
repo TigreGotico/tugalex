@@ -1,4 +1,5 @@
 """Lect, default, cue and equivalent fields of the false-friend senses."""
+import html
 import json
 import re
 from pathlib import Path
@@ -54,11 +55,22 @@ def test_equivalent_quote_is_in_saved_page(item):
     word, sense = item
     if not sense.get("equivalent"):
         pytest.skip("no equivalent")
+    source = sense["equivalent_source"]
+    if "ruling" in source:
+        assert source["ruling"]["quote"].strip(), word
+        return
     if not PAPERS.exists():
         pytest.skip("Papers library not present")
-    source = sense["equivalent_source"]
-    text = (PAPERS / source["papers"]).read_text(encoding="utf-8")
+    text = _page_text(PAPERS / source["papers"])
     assert source["quote"] in text, word
+
+
+def _page_text(path):
+    """The text a reader sees: tags removed from an HTML page, whitespace collapsed."""
+    raw = path.read_text(encoding="utf-8")
+    if path.suffix == ".html":
+        raw = html.unescape(re.sub(r"<[^>]+>", " ", raw))
+    return re.sub(r"\s+", " ", raw)
 
 
 def test_rapariga_pt_pt_young_woman_is_moca():
@@ -441,3 +453,26 @@ def test_salvar_rescue_with_a_document_or_folder_stays(sentence):
 ])
 def test_salvar_with_a_file_type_gives_gravar(sentence):
     assert false_friend_equivalent("salvar", "pt-BR", "pt-PT", context=_words(sentence)) == "gravar"
+
+
+def test_lixeira_pt_br_waste_bin_is_caixote_do_lixo():
+    assert false_friend_equivalent("lixeira", "pt-BR", "pt-PT") == "caixote do lixo"
+    assert false_friend_gender("lixeira", "pt-BR", "pt-PT", ()) == ("f", "m")
+
+
+def test_lixeira_pt_pt_outdoor_dump_has_no_equivalent():
+    assert false_friend_equivalent("lixeira", "pt-PT", "pt-BR") is None
+
+
+def test_suco_pt_br_juice_is_sumo():
+    assert false_friend_equivalent("suco", "pt-BR", "pt-PT") == "sumo"
+    assert false_friend_gender("suco", "pt-BR", "pt-PT") == ("m", "m")
+
+
+def test_suco_gastrico_cue_selects_the_physiology_sense():
+    assert false_friend_equivalent("suco", "pt-BR", "pt-PT", ["o", "suco", "gástrico"]) is None
+
+
+def test_suco_pt_pt_has_no_equivalent_and_sumo_is_not_an_entry():
+    assert false_friend_equivalent("suco", "pt-PT", "pt-BR") is None
+    assert false_friend_equivalent("sumo", "pt-PT", "pt-BR") is None

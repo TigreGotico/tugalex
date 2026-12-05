@@ -150,18 +150,19 @@ def _false_friend_entries() -> Dict[str, dict]:
         return {entry["word"]: entry for entry in json.load(f)["words"]}
 
 
-def variant_pairs(status: Tuple[str, ...] = ("supported", "partial")) -> List[dict]:
+def variant_pairs(status: Tuple[str, ...] = ("supported", "partial", "ruled")) -> List[dict]:
     """The pt-BR/pt-PT vocabulary pairs whose status is in ``status``.
 
     Status is "supported" (the Priberam entry of each side carries its regional
-    label), "partial" (one side does) or "unlabelled" (neither does). Each entry
-    has ``br``, ``pt``, ``pos``, ``status``, and ``br_side`` and ``pt_side`` with
-    ``quote``, ``source`` and ``labelled``. The entries are shared: do not edit them.
+    label), "partial" (one side does), "unlabelled" (neither does) or "ruled" (a
+    native ruling admits the pair, see its ``ruling``). Each entry has ``br``,
+    ``pt``, ``pos``, ``status``, and ``br_side`` and ``pt_side`` with ``quote``,
+    ``source`` and ``labelled``. The entries are shared: do not edit them.
     """
     return [pair for pair in _variant_pairs() if pair["status"] in status]
 
 
-def br_to_pt_map(status: Tuple[str, ...] = ("supported", "partial")) -> Dict[str, List[str]]:
+def br_to_pt_map(status: Tuple[str, ...] = ("supported", "partial", "ruled")) -> Dict[str, List[str]]:
     """Brazilian word -> its European forms, in file order. A word can have several."""
     mapping: Dict[str, List[str]] = {}
     for pair in variant_pairs(status):
@@ -169,11 +170,16 @@ def br_to_pt_map(status: Tuple[str, ...] = ("supported", "partial")) -> Dict[str
     return mapping
 
 
-def pt_to_br_map(status: Tuple[str, ...] = ("supported", "partial")) -> Dict[str, List[str]]:
-    """European word -> its Brazilian forms, in file order. A word can have several."""
+def pt_to_br_map(status: Tuple[str, ...] = ("supported", "partial", "ruled")) -> Dict[str, List[str]]:
+    """European word -> its Brazilian forms, in file order. A word can have several.
+
+    A pair with ``direction`` "br-to-pt" is left out: its European form is not
+    safe to convert back.
+    """
     mapping: Dict[str, List[str]] = {}
     for pair in variant_pairs(status):
-        mapping.setdefault(pair["pt"], []).append(pair["br"])
+        if pair.get("direction") != "br-to-pt":
+            mapping.setdefault(pair["pt"], []).append(pair["br"])
     return mapping
 
 
