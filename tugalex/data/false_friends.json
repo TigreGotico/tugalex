@@ -842,6 +842,114 @@
      "default": true
     }
    ]
+  },
+  {
+   "word": "lixeira",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "2. Recipiente, pequeno ou médio, de vários formatos, no qual se coloca o lixo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
+      "url": "https://dicionario.priberam.org/lixeira"
+     },
+     "note": "pt-BR: the waste bin, indoors too",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {
+      "pt-PT": "caixote do lixo"
+     },
+     "equivalent_gender": {
+      "pt-PT": "m"
+     },
+     "equivalent_source": {
+      "ruling": {
+       "by": "repository owner, native pt-PT speaker",
+       "quote": "yes for all, in pt-PT lixeira is usually the outside place where garbage ends, sometimes in open air, it' not the one we have inside the home."
+      }
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "1. Lugar onde se deposita o lixo (ex.: lixeira municipal ). = MONTUREIRA, MONTURO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
+      "url": "https://dicionario.priberam.org/lixeira"
+     },
+     "note": "the outdoor dump, in both variants; the only sense in pt-PT, per the owner ruling. No equivalent.",
+     "lect": "both",
+     "default": true,
+     "cues": ["municipal", "municipais", "céu", "clandestina", "clandestinas", "ilegal", "ilegais", "entulho", "aterro"],
+     "cues_source": "editorial"
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "2. Recipiente, pequeno ou médio, de vários formatos, no qual se coloca o lixo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
+      "url": "https://dicionario.priberam.org/lixeira"
+     },
+     "note": "pt-BR computing use of the bin sense: the place for deleted files. No saved source gives the pt-PT interface term, so the word stays.",
+     "lect": "pt-BR",
+     "cues": ["computador", "arquivo", "arquivos", "esvaziar", "esvazie", "restaurar", "restaure", "windows", "desktop", "e-mail", "email"],
+     "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "suco",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_suco.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "3. Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUMO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_suco.html",
+      "url": "https://dicionario.priberam.org/suco"
+     },
+     "note": "pt-BR: the drink, fruit or vegetable juice. No dictionary gives a regional mark; the owner of this table, a native pt-PT speaker, rules that pt-PT uses sumo for the drink.",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {
+      "pt-PT": "sumo"
+     },
+     "equivalent_gender": {
+      "pt-PT": "m"
+     },
+     "equivalent_source": {
+      "quote": "Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUMO",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_suco.html",
+      "url": "https://dicionario.priberam.org/suco"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "suco gástrico • [ Fisiologia ] • [ Fisiologia ] Líquido segregado pelo estômago.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_suco.html",
+      "url": "https://dicionario.priberam.org/suco"
+     },
+     "note": "physiology term, the same in both variants; no equivalent",
+     "lect": "both",
+     "cues": [
+      "gástrico",
+      "gástricos",
+      "intestinal",
+      "intestinais",
+      "pancreático",
+      "pancreáticos",
+      "digestivo",
+      "digestivos",
+      "entérico",
+      "biliar",
+      "estômago"
+     ],
+     "cues_source": "editorial"
+    }
+   ]
   }
  ]
 }

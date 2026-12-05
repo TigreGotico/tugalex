@@ -115,7 +115,12 @@
    "br": "sorvete",
    "pt": "gelado",
    "pos": "nome masculino",
-   "status": "unlabelled",
+   "status": "ruled",
+   "direction": "br-to-pt",
+   "ruling": {
+    "by": "repository owner, native pt-PT speaker",
+    "quote": "yes for all, in pt-PT lixeira is usually the outside place where garbage ends, sometimes in open air, it' not the one we have inside the home."
+   },
    "br_side": {
     "quote": "1. Creme congelado, doce e aromatizado, feito geralmente de água, leite ou sumo de frutas. = GELADO",
     "source": {
@@ -129,28 +134,6 @@
     "source": {
      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_gelado.html",
      "url": "https://dicionario.priberam.org/gelado"
-    },
-    "labelled": false
-   }
-  },
-  {
-   "br": "suco",
-   "pt": "sumo",
-   "pos": "nome masculino",
-   "status": "unlabelled",
-   "br_side": {
-    "quote": "3. Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUMO",
-    "source": {
-     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_suco.html",
-     "url": "https://dicionario.priberam.org/suco"
-    },
-    "labelled": false
-   },
-   "pt_side": {
-    "quote": "1. Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUCO",
-    "source": {
-     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_sumo.html",
-     "url": "https://dicionario.priberam.org/sumo"
     },
     "labelled": false
    }
@@ -181,7 +164,11 @@
    "br": "xícara",
    "pt": "chávena",
    "pos": "nome feminino",
-   "status": "unlabelled",
+   "status": "ruled",
+   "ruling": {
+    "by": "repository owner, native pt-PT speaker",
+    "quote": "yes for all, in pt-PT lixeira is usually the outside place where garbage ends, sometimes in open air, it' not the one we have inside the home."
+   },
    "br_side": {
     "quote": "1. Pequeno recipiente para tomar chá ou outra bebida",
     "source": {
