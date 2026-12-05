@@ -22,7 +22,7 @@ Large reference datasets do not ship in the wheel. TugaLex downloads each one fr
 
 `data/adicoes.jsonl` holds 5,311 rows for places that the Portal list lacks. The rows are not places. A place has one row for each part of speech of its gentílico.
 
-The rows give 5,237 municípios of Brazil from the IBGE. They give 72 rows from the Dicionário Priberam da Língua Portuguesa, and 2 rows for aldeias of Portugal from the dataset owner. The 72 Priberam rows are 50 concelhos of Portugal and 22 rows for places of Angola, Cabo Verde, Moçambique and Timor-Leste.
+The file has 5,237 rows for municípios of Brazil from the IBGE, 72 rows from the Dicionário Priberam da Língua Portuguesa, and 2 rows for aldeias of Portugal from the dataset owner. The 72 Priberam rows are 50 rows for concelhos of Portugal and 22 rows for places of Angola, Cabo Verde, Moçambique and Timor-Leste.
 
 These additions are not Portal content. Each row names its source in the `source` field. The Portal calls its content "de livre acesso", which is not an open licence. Read the terms on each dataset card before you redistribute the data.
 
