@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.10.1a1](https://github.com/TigreGotico/tugalex/tree/3.10.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.10.0a1...3.10.1a1)
+
+**Merged pull requests:**
+
+- fix: one gender for nouns whose usual sense has one [\#155](https://github.com/TigreGotico/tugalex/pull/155) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.10.0a1](https://github.com/TigreGotico/tugalex/tree/3.10.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.9.0a1...3.10.0a1)
@@ -393,10 +401,6 @@
 ## [2.2.2a2](https://github.com/TigreGotico/tugalex/tree/2.2.2a2) (2026-11-02)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/2.2.2a1...2.2.2a2)
-
-**Merged pull requests:**
-
-- chore: require Python 3.11, the oldest version not past end of life [\#42](https://github.com/TigreGotico/tugalex/pull/42) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.2.2a1](https://github.com/TigreGotico/tugalex/tree/2.2.2a1) (2026-11-02)
 
