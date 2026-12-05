@@ -15,9 +15,10 @@ Large reference datasets do not ship in the wheel. TugaLex downloads each one fr
 | Dataset | File | Rows | Read by |
 | --- | --- | --- | --- |
 | [TigreGotico/dicionario-de-toponimos-e-gentilicos](https://huggingface.co/datasets/TigreGotico/dicionario-de-toponimos-e-gentilicos) | `data/toponimos.jsonl` | 3,114 | `toponym`, `gentilic`, `is_toponym` |
+| [TigreGotico/dicionario-de-toponimos-e-gentilicos](https://huggingface.co/datasets/TigreGotico/dicionario-de-toponimos-e-gentilicos) | `data/adicoes.jsonl` | grows | `toponym`, `gentilic`, `is_toponym` |
 | [TigreGotico/dicionario-de-nomes-deverbais](https://huggingface.co/datasets/TigreGotico/dicionario-de-nomes-deverbais) | `data/deverbais.jsonl` | 6,219 | `deverbal_nouns`, `source_verb` |
 
-Both datasets hold lists of the Portal da Língua Portuguesa (ILTEC). The Portal calls its content "de livre acesso", which is not an open licence. Read the terms on each dataset card before you redistribute the data.
+`data/toponimos.jsonl` and `data/deverbais.jsonl` hold lists of the Portal da Língua Portuguesa (ILTEC). `data/adicoes.jsonl` holds places that the Portal list lacks. These additions are not Portal content, and each row names its source in the `source` field. The Portal calls its content "de livre acesso", which is not an open licence. Read the terms on each dataset card before you redistribute the data.
 
 Nothing downloads when you import TugaLex or create a `TugaLexicon`. The first call of a lookup method downloads its file. Later calls in the same process reuse the parsed list.
 
@@ -27,7 +28,8 @@ Nothing downloads when you import TugaLex or create a `TugaLexicon`. The first c
 
 | Dataset | Commit | sha256 |
 | --- | --- | --- |
-| toponyms and gentílicos | `b4fe3a8b4462b89af535bb3df8aae0b50c33a88d` | `e7a0de4f8815d5084aa9fb8c65a6b32784bce00a5be7551933865c370d68c54f` |
+| toponyms and gentílicos, Portal list | `2596b1d6098e89137de0fd631fe9fb6dccaea30c` | `e7a0de4f8815d5084aa9fb8c65a6b32784bce00a5be7551933865c370d68c54f` |
+| toponyms and gentílicos, additions | `2596b1d6098e89137de0fd631fe9fb6dccaea30c` | `979d89271650706c3b4e523befc434548ca688f3cdd863307ec06281eeab600d` |
 | deverbal nouns | `95f67fb33fa55f68d8e251f4f7d35142ab616f91` | `16a3929090c582071f3e86a5e756f478229beec42f45ed464a2381ec11913411` |
 
 The URL has the form `https://huggingface.co/datasets/<repo>/resolve/<commit>/<path>`. A file that does not match its sha256 raises `RemoteDataError` and is not written to the cache.
@@ -58,7 +60,7 @@ except RemoteDataError as error:
 
 The lookups try the exact spelling first. When the list has no such spelling, they ignore letter case and accents: "evora" finds "Évora", and "CALCAR" finds both "calcar" and "calçar".
 
-`toponym(word)` returns a list with one dict for each place of that name, or `None`. A dict has `toponym`, `type` (`cidade`, `país`, `região`, ...), `part_of` and `demonyms`. A name can belong to several places: `Belém` is a city of Jordânia with `belemita`, a city of Palestina with `belenense` and `betlemita`, and a town of Lisboa with `belenense`. Each place keeps its own gentílicos. A cross-reference row such as `= Vietnã (PB)` is a place of its own with the name `Vietnã`, an empty `type` and an empty `part_of`. `gentilic(word)` returns the list of places that the gentílico names, or `None`. `is_toponym(word)` returns a boolean.
+`toponym(word)` returns a list with one dict for each place of that name, or `None`. A dict has `toponym`, `type` (`cidade`, `país`, `região`, ...), `part_of`, `municipality` and `demonyms`. `municipality` is the município that holds a place from the additions file, such as `Fafe` for `Serafão`. It is an empty string for every place from the Portal list. A name can belong to several places: `Belém` is a city of Jordânia with `belemita`, a city of Palestina with `belenense` and `betlemita`, and a town of Lisboa with `belenense`. Each place keeps its own gentílicos. A cross-reference row such as `= Vietnã (PB)` is a place of its own with the name `Vietnã`, an empty `type`, an empty `part_of` and an empty `municipality`. `gentilic(word)` returns the list of places that the gentílico names, or `None`. `is_toponym(word)` returns a boolean.
 
 `deverbal_nouns(verb)` returns the nouns of the Portal for a verb, in the Portal order, or an empty list. `calcar` and `calçar` are two verbs with their own nouns. A folded match joins the nouns of every verb that has the folded spelling. `source_verb(noun)` returns the verb, or `None`. When two verbs list one noun, the first verb in the file wins. The dictionaries are not complete: a missing word does not mean that the word is not a toponym or a deverbal noun.
 
