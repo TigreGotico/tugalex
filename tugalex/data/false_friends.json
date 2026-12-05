@@ -807,6 +807,41 @@
      "cues_source": "editorial"
     }
    ]
+  },
+  {
+   "word": "salvar",
+   "pos": "verb",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "Inform Armazenar dados digitalizados para serem disponibilizados quando houver necessidade; gravar.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/salvar-gravar/michaelis_salvar.txt",
+      "url": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/salvar"
+     },
+     "note": "pt-BR computing sense: store data on a digital medium. No dictionary gives a regional mark for this sense. The pt-BR lect comes from two Brazilian dictionaries that list the sense (Michaelis, Aulete), from the Ciberdúvidas answer and from corpus counts, not from a dictionary mark. guardar is the second pt-PT equivalent, less common than gravar.",
+     "lect": "pt-BR",
+     "cues": ["arquivo", "arquivos", "documento", "documentos", "planilha", "planilhas", "alterações", "pdf", "backup", "rascunho", "download", "senha", "senhas", "configurações", "pasta"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-PT": "gravar"},
+     "equivalent_source": {
+      "quote": "GRAVAR, GUARDAR",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/salvar-gravar/priberam_salvar.txt",
+      "url": "https://dicionario.priberam.org/salvar"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "Tirar ou livrar de um perigo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/salvar-gravar/priberam_salvar.txt",
+      "url": "https://dicionario.priberam.org/salvar"
+     },
+     "note": "rescue sense, shared by both lects; no equivalent",
+     "lect": "both",
+     "default": true
+    }
+   ]
   }
  ]
 }

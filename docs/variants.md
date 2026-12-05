@@ -8,7 +8,7 @@ verify: d=$(mktemp -d) && sed '/^```/d' docs/variants.md > $d/v.txt && python -I
 see: `api.md`, `datasets.md`, `index.md`
 -->
 
-TugaLex lists 26 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 20 words whose meaning differs between the two, for example `rapariga`. Each entry quotes the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
+TugaLex lists 26 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 22 words whose meaning differs between the two, for example `rapariga`. Each entry quotes its dictionary source, mostly the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
 
 ## Look up a pair
 
@@ -65,7 +65,7 @@ Each pair has a `br_side` and a `pt_side`. A side holds the Priberam `quote`, it
 ```python
 >>> from tugalex import false_friends
 >>> sorted(false_friends())
-['apelido', 'arquivo', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'ficheiro', 'grosso', 'legal', 'moça', 'passadeira', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato', 'rojão', 'tela']
+['apelido', 'arquivo', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'ficheiro', 'grosso', 'legal', 'moça', 'passadeira', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato', 'rojão', 'salvar', 'tela']
 >>> [sense["note"] for sense in false_friends()["propina"]]
 ['pt-PT usage: tuition fee', 'pt-BR: bribe']
 ```
@@ -78,7 +78,7 @@ Each sense can also carry these optional fields:
 - `equivalent`: the word that a reader of the other variety uses for this sense, for example `{"pt-BR": "moça"}`. `equivalent_source` holds the `quote` that supports it, and the `papers` and `url` of its entry. A sense with no sourced equivalent has no `equivalent` key.
 - `equivalent_gender`: the gender of each `equivalent` word, keyed by the same lect. A multi-word equivalent takes the gender of its head noun, the first word.
 
-Each word also has `gender`, the gender of the headword as a noun: `m`, `f` or `mf`. `gender_source` names the gender table or the saved page that gives it. A word that is an adjective in its senses has no `gender`.
+Each word also has `gender`, the gender of the headword as a noun: `m`, `f` or `mf`. `gender_source` names the gender table or the saved page that gives it. A word that is an adjective in its senses has no `gender`. A verb has no `gender` either. Its entry has `pos` set to `verb`, and no other entry has a `pos`.
 
 `false_friend_equivalent(word, source, target, context=())` returns the equivalent for a converter. It picks the sense that the `source` lect covers. The first such sense whose cues occur in `context` is chosen. Without one, the default for `source` is chosen. A default whose `lect` is `source` wins over a default whose `lect` is `both`. The function returns its equivalent for `target`, or `None` when no sense applies or it has none. The word and the context words are compared in lower case.
 
@@ -89,6 +89,10 @@ Each word also has `gender`, the gender of the headword as a noun: `m`, `f` or `
 >>> false_friend_equivalent("cueca", "pt-PT", "pt-BR", context=["futebol"])
 'caneta'
 >>> false_friend_equivalent("cueca", "pt-PT", "pt-BR") is None
+True
+>>> false_friend_equivalent("salvar", "pt-BR", "pt-PT", context=["arquivo"])
+'gravar'
+>>> false_friend_equivalent("salvar", "pt-BR", "pt-PT") is None
 True
 ```
 
