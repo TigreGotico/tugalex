@@ -253,28 +253,6 @@
    }
   },
   {
-   "br": "fila",
-   "pt": "bicha",
-   "pos": "nome feminino",
-   "status": "partial",
-   "br_side": {
-    "quote": "2. Organização alinhada de pessoas, geralmente por ordem de chegada, onde há grande afluência (ex.: pôs-se na fila para entrar no museu ). = BICHA",
-    "source": {
-     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_fila.html",
-     "url": "https://dicionario.priberam.org/fila"
-    },
-    "labelled": false
-   },
-   "pt_side": {
-    "quote": "3. [Portugal, Informal] Fileira de pessoas, umas atrás das outras (ex.: bicha da caixa do supermercado ). = FILA",
-    "source": {
-     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html",
-     "url": "https://dicionario.priberam.org/bicha"
-    },
-    "labelled": true
-   }
-  },
-  {
    "br": "moça",
    "pt": "rapariga",
    "pos": "nome feminino",

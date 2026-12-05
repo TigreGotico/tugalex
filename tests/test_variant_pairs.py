@@ -12,11 +12,11 @@ def _pair(br, pt):
 
 def test_counts_per_status():
     counts = {s: len(variant_pairs((s,))) for s in ALL}
-    assert counts == {"supported": 8, "partial": 11, "ruled": 2, "unlabelled": 4}
+    assert counts == {"supported": 8, "partial": 10, "ruled": 2, "unlabelled": 4}
 
 
 def test_default_status_drops_unlabelled():
-    assert len(variant_pairs()) == 21
+    assert len(variant_pairs()) == 20
 
 
 def test_onibus_autocarro_is_supported():
@@ -117,3 +117,8 @@ def test_every_false_friend_sense_has_quote_and_source():
     for word, senses in false_friends().items():
         for sense in senses:
             assert sense["quote"].strip() and sense["source"]["papers"] and sense["source"]["url"], word
+
+
+def test_fila_is_not_converted_to_bicha():
+    assert "fila" not in br_to_pt_map()
+    assert "bicha" not in pt_to_br_map()
