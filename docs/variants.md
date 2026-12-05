@@ -8,7 +8,7 @@ verify: d=$(mktemp -d) && sed '/^```/d' docs/variants.md > $d/v.txt && python -I
 see: `api.md`, `datasets.md`, `index.md`
 -->
 
-TugaLex lists 25 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 24 words whose meaning differs between the two, for example `rapariga`. Each entry quotes its dictionary source, mostly the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
+TugaLex lists 24 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 24 words whose meaning differs between the two, for example `rapariga`. Each entry quotes its dictionary source, mostly the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
 
 ## Look up a pair
 
@@ -29,7 +29,7 @@ The status says how many sides of a pair carry a regional label in the Priberam 
 | Status | Meaning | Pairs |
 | --- | --- | ---: |
 | `supported` | The entry of each side carries its label, `[Brasil]` or `[Portugal]` | 8 |
-| `partial` | The entry of one side carries its label | 11 |
+| `partial` | The entry of one side carries its label | 10 |
 | `ruled` | A native pt-PT ruling admits the pair. Neither entry carries a label; see [Ruled pairs](#ruled-pairs) | 2 |
 | `unlabelled` | Neither entry carries a label | 4 |
 
@@ -38,7 +38,7 @@ The status says how many sides of a pair carry a regional label in the Priberam 
 ```python
 >>> from tugalex import variant_pairs
 >>> len(variant_pairs()), len(variant_pairs(("unlabelled",)))
-(21, 4)
+(20, 4)
 >>> br_to_pt_map()["sorvete"]
 ['gelado']
 >>> br_to_pt_map(("unlabelled",))["açougue"]

@@ -124,7 +124,7 @@ These module functions read `tugalex/data/variant_pairs.json` and `tugalex/data/
 ```python
 >>> from tugalex import br_to_pt_map, false_friends, pt_to_br_map, variant_pairs
 >>> len(variant_pairs()), len(variant_pairs(("unlabelled",)))
-(21, 4)
+(20, 4)
 >>> br_to_pt_map()["ônibus"]
 ['autocarro']
 >>> pt_to_br_map()["comboio"]

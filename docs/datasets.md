@@ -18,7 +18,7 @@ This page lists the datasets under `tugalex/data/`, says how to rebuild each one
 | `noun_gender_exceptions.csv.gz` | The nouns whose gender the suffix rules get wrong or do not cover, the nouns of both genders, and the closed-class words, some with an empty gender: 23,474 rows. |
 | `listed_nouns.csv.gz` | The listed nouns whose gender the suffix rules give right, one word per row: 52,133 rows. `TugaLexicon.listed_noun_gender` reads it. |
 | `given_names.csv.gz` | Given names with their gender: 10,387 rows. |
-| `variant_pairs.json` | 25 pt-BR and pt-PT vocabulary pairs, each side with its Priberam quote and source: 8 supported, 11 partial, 2 ruled, 4 unlabelled. `variant_pairs` reads it. |
+| `variant_pairs.json` | 24 pt-BR and pt-PT vocabulary pairs, each side with its Priberam quote and source: 8 supported, 10 partial, 2 ruled, 4 unlabelled. `variant_pairs` reads it. |
 | `false_friends.json` | 24 words with 50 senses whose meaning differs between pt-BR and pt-PT, each with its Priberam quote and source, and with the lect, default, cue and equivalent fields. `false_friends` and `false_friend_equivalent` read it. |
 
 ## Gender values
