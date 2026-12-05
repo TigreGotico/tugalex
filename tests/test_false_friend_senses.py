@@ -170,8 +170,10 @@ GENDER_ALLOW = {
     ("grosso", "pt-PT"): "mal-educado is an adjective",
     ("esquisito", "pt-PT"): "ermo is an adjective",
     ("passadeira", "pt-PT"): "engomadeira has no gender in the table or the saved Priberam page",
+    ("salvar", "pt-PT"): "gravar is a verb",
 }
 ADJECTIVE_WORDS = {"legal", "grosso", "esquisito"}
+VERB_WORDS = {"salvar"}
 
 
 def _entries():
@@ -196,7 +198,7 @@ def test_equivalent_has_gender_or_is_allow_listed(item):
 @pytest.mark.parametrize("word", sorted(_entries()))
 def test_word_gender_is_a_noun_gender_with_its_source(word):
     entry = _entries()[word]
-    if word in ADJECTIVE_WORDS:
+    if word in ADJECTIVE_WORDS | VERB_WORDS:
         assert "gender" not in entry, word
         return
     assert entry["gender"] in ("m", "f", "mf"), word
@@ -371,3 +373,71 @@ def test_tela_gender_pair_is_none_for_the_painter_sense():
 ])
 def test_tela_cue_forms_pt_br_to_pt_pt(sentence, expected):
     assert false_friend_equivalent("tela", "pt-BR", "pt-PT", context=_words(sentence)) == expected
+
+
+SALVAR_COMPUTING = [
+    "Vou salvar o arquivo.",
+    "Não esqueça de salvar as alterações.",
+    "Clique para salvar o documento em pdf.",
+    "Preciso salvar a planilha antes de sair.",
+    "Quero salvar a senha no navegador.",
+]
+SALVAR_RESCUE = [
+    "O bombeiro conseguiu salvar a criança.",
+    "Só um milagre pode salvar o time.",
+    "Eles querem salvar o planeta.",
+    "O médico tentou salvar o paciente.",
+    "Vamos salvar o jogo no último minuto.",
+]
+
+
+@pytest.mark.parametrize("sentence", SALVAR_COMPUTING)
+def test_salvar_pt_br_computing_gives_gravar(sentence):
+    assert false_friend_equivalent("salvar", "pt-BR", "pt-PT", context=_words(sentence)) == "gravar"
+
+
+@pytest.mark.parametrize("sentence", SALVAR_RESCUE)
+def test_salvar_pt_br_rescue_and_football_have_no_equivalent(sentence):
+    assert false_friend_equivalent("salvar", "pt-BR", "pt-PT", context=_words(sentence)) is None
+
+
+def test_salvar_without_context_has_no_equivalent():
+    assert false_friend_equivalent("salvar", "pt-BR", "pt-PT") is None
+
+
+@pytest.mark.parametrize("sentence", SALVAR_COMPUTING + SALVAR_RESCUE)
+def test_salvar_pt_pt_to_pt_br_has_no_equivalent(sentence):
+    assert false_friend_equivalent("salvar", "pt-PT", "pt-BR", context=_words(sentence)) is None
+
+
+def test_salvar_computing_gender_pair_is_none_because_the_verb_has_no_gender():
+    assert false_friend_gender("salvar", "pt-BR", "pt-PT", context=_words(SALVAR_COMPUTING[0])) == (None, None)
+
+
+def test_verb_words_have_pos_verb_and_no_gender():
+    entries = _entries()
+    for word in VERB_WORDS:
+        entry = entries[word]
+        assert entry["pos"] == "verb", word
+        assert "gender" not in entry and "gender_source" not in entry, word
+        assert all("equivalent_gender" not in sense for sense in entry["senses"]), word
+    assert {word for word, entry in entries.items() if "pos" in entry} == VERB_WORDS
+
+
+@pytest.mark.parametrize("sentence", [
+    "Conseguiram salvar os documentos do incêndio.",
+    "Na enchente, a prioridade foi salvar documentos e remédios.",
+    "O ministro tentou salvar a pasta.",
+    "Ela correu para salvar a pasta com os exames do filho.",
+])
+def test_salvar_rescue_with_a_document_or_folder_stays(sentence):
+    assert false_friend_equivalent("salvar", "pt-BR", "pt-PT", context=_words(sentence)) is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "Vou salvar a foto em jpg.",
+    "Pode salvar tudo na nuvem.",
+    "Quero salvar o relatório em docx.",
+])
+def test_salvar_with_a_file_type_gives_gravar(sentence):
+    assert false_friend_equivalent("salvar", "pt-BR", "pt-PT", context=_words(sentence)) == "gravar"
