@@ -12,7 +12,7 @@ TugaLex gives a Portuguese program the word list of a region and the gender of a
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/gender-rows-dark.svg">
-  <img alt="Rows of each gender value in the two gender lists. Noun exceptions: 14,295 masculine, 3,685 feminine, 5,369 both genders, 176 none. Given names: 5,010 masculine, 4,694 feminine, 683 both genders." src="img/gender-rows.svg">
+  <img alt="Rows of each gender value in the two gender lists. Noun exceptions: 14,319 masculine, 3,663 feminine, 5,316 both genders, 176 none. Given names: 5,010 masculine, 4,694 feminine, 683 both genders." src="img/gender-rows.svg">
 </picture>
 
 `docs/img/plot_gender_rows.py` makes this figure from `tugalex/data/noun_gender_exceptions.csv.gz` and `tugalex/data/given_names.csv.gz`.

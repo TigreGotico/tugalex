@@ -32,17 +32,5 @@ Each region has its own word list. A set difference shows the words that only on
 - **The word list is a copy.** `get_wordlist` returns a new list on each call, so a change to the list does not change the next result.
 - **A given name matches exactly.** `get_given_name_gender("isabel")` is `None`, because the list writes the name as `Isabel`. `get_noun_gender` lowercases the word first.
 
-## Known defects
-
-| Defect | Effect | Status |
-| --- | --- | --- |
-| `get_noun_gender` returns `mf` for `coração`, `moto` and `visão`. Priberam gives `coração` (the organ) as «nome masculino». | A caller that reads the gender from this value has no single gender for these nouns. | Open: [tugaphone#592](https://github.com/TigreGotico/tugaphone/issues/592) covers numerals that take the wrong gender before nouns that TugaLex lists as `mf`. |
-
-```python
->>> from tugalex import TugaLexicon
->>> [TugaLexicon.get_noun_gender(w) for w in ("coração", "moto", "visão")]
-['mf', 'mf', 'mf']
-```
-
 ---
 [← API reference](api.md) · [Home](index.md) · [Variants →](variants.md)
