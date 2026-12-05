@@ -1,8 +1,21 @@
 # Changelog
 
+## [3.8.0a1](https://github.com/TigreGotico/tugalex/tree/3.8.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.7.0a1...3.8.0a1)
+
+**Merged pull requests:**
+
+- feat: Brazilian município demonyms from the pinned additions file [\#148](https://github.com/TigreGotico/tugalex/pull/148) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: owner-ruled vocabulary pairs \(sorvete, suco, xícara, lixeira\) [\#147](https://github.com/TigreGotico/tugalex/pull/147) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.7.0a1](https://github.com/TigreGotico/tugalex/tree/3.7.0a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.5.0a2...3.7.0a1)
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.6.0a1...3.7.0a1)
+
+## [3.6.0a1](https://github.com/TigreGotico/tugalex/tree/3.6.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.5.0a2...3.6.0a1)
 
 **Merged pull requests:**
 
