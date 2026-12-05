@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.6.0a1](https://github.com/TigreGotico/tugalex/tree/3.6.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.5.0a2...3.6.0a1)
+
+**Merged pull requests:**
+
+- feat: toponym lookups read the additions file of the dataset [\#146](https://github.com/TigreGotico/tugalex/pull/146) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: false friend salvar \(computing sense, pt-BR\) with pt-PT gravar [\#145](https://github.com/TigreGotico/tugalex/pull/145) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.5.0a2](https://github.com/TigreGotico/tugalex/tree/3.5.0a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.5.0a1...3.5.0a2)
