@@ -1,8 +1,8 @@
 # Changelog
 
-## [3.6.0a1](https://github.com/TigreGotico/tugalex/tree/3.6.0a1) (2026-12-05)
+## [3.7.0a1](https://github.com/TigreGotico/tugalex/tree/3.7.0a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.5.0a2...3.6.0a1)
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.5.0a2...3.7.0a1)
 
 **Merged pull requests:**
 
