@@ -37,7 +37,7 @@ uv pip install --prerelease=allow tugalex
 | --- | --- |
 | [quickstart.md](quickstart.md) | Install, then each lookup with its real output |
 | [api.md](api.md) | Every public name with its signature, default and return value |
-| [advanced.md](advanced.md) | Recipes for the word list, the edge cases of the lookups, and the known defects |
+| [advanced.md](advanced.md) | Recipes for the word list and the edge cases of the lookups |
 | [variants.md](variants.md) | The pt-BR and pt-PT vocabulary pairs and the false friends, with their sources |
 | [datasets.md](datasets.md) | The data files in the wheel, how to rebuild them, and the projects that use TugaLex |
 | [remote-data.md](remote-data.md) | The datasets that download from Hugging Face on first use, their pins, the cache and offline mode |
@@ -48,10 +48,10 @@ uv pip install --prerelease=allow tugalex
 | --- | --- |
 | Get the gender of a noun or a name | [quickstart.md](quickstart.md) |
 | Look up a method or a default | [api.md](api.md) |
-| Check a known defect | [advanced.md](advanced.md) |
+| Check the edge cases of a lookup | [advanced.md](advanced.md) |
 | Convert pt-BR words to pt-PT, or the reverse | [variants.md](variants.md) |
 | Rebuild a dataset | [datasets.md](datasets.md) |
 | Look up a place name, a gentílico or a deverbal noun | [remote-data.md](remote-data.md) |
 | Change the repository | [AGENTS.md](../AGENTS.md) |
 
-Runnable scripts for each feature are in [examples/](../examples).
+Runnable scripts are in [examples/](../examples).

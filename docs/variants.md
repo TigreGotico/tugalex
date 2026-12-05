@@ -8,7 +8,7 @@ verify: d=$(mktemp -d) && sed '/^```/d' docs/variants.md > $d/v.txt && python -I
 see: `api.md`, `datasets.md`, `index.md`
 -->
 
-TugaLex lists 24 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 24 words whose meaning differs between the two, for example `rapariga`. Each entry quotes its dictionary source, mostly the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
+TugaLex lists 24 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 24 words whose meaning differs between the two, for example `rapariga`. Each side of a pair quotes its entry in the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
 
 ## Look up a pair
 
@@ -30,13 +30,13 @@ The status says how many sides of a pair carry a regional label in the Priberam 
 | --- | --- | ---: |
 | `supported` | The entry of each side carries its label, `[Brasil]` or `[Portugal]` | 8 |
 | `partial` | The entry of one side carries its label | 10 |
-| `ruled` | A native pt-PT ruling admits the pair. Neither entry carries a label; see [Ruled pairs](#ruled-pairs) | 2 |
+| `ruled` | A native pt-PT ruling admits the pair. Neither entry carries a label. See [Ruled pairs](#ruled-pairs) | 2 |
 | `unlabelled` | Neither entry carries a label | 4 |
 
 `variant_pairs`, `br_to_pt_map` and `pt_to_br_map` return the `supported`, `partial` and `ruled` pairs by default. Pass `status` to change that.
 
 ```python
->>> from tugalex import variant_pairs
+>>> from tugalex import br_to_pt_map, variant_pairs
 >>> len(variant_pairs()), len(variant_pairs(("unlabelled",)))
 (20, 4)
 >>> br_to_pt_map()["sorvete"]
@@ -47,7 +47,9 @@ The status says how many sides of a pair carry a regional label in the Priberam 
 
 ## Ruled pairs
 
-A ruled pair has a `ruling` object with the fields `by` and `quote`. `quote` is the statement of the native speaker, copied as it was given. The status `ruled` is set only on a pair that has a `ruling`. A pair with `"direction": "br-to-pt"` converts only from pt-BR to pt-PT. `pt_to_br_map` leaves such a pair out, so a pt-PT word does not map back to its pt-BR form.
+A ruled pair has a `ruling` object with the fields `by` and `quote`. `quote` is the statement of the native speaker, copied as it was given. The status `ruled` is set only on a pair that has a `ruling`.
+
+A pair with `"direction": "br-to-pt"` converts only from pt-BR to pt-PT. `pt_to_br_map` leaves such a pair out. A pt-PT word therefore does not map back to its pt-BR form.
 
 ```python
 >>> from tugalex import pt_to_br_map
@@ -62,11 +64,12 @@ False
 Each pair has a `br_side` and a `pt_side`. A side holds the Priberam `quote`, its `source` and a `labelled` flag. The source names the saved page in the papers library and the Priberam URL.
 
 ```python
+>>> from tugalex import variant_pairs
 >>> pair = variant_pairs()[0]
 >>> pair["br"], pair["pt"], pair["status"]
 ('ônibus', 'autocarro', 'supported')
->>> pair["pt_side"]["source"]["url"]
-'https://dicionario.priberam.org/autocarro'
+>>> pair["pt_side"]["source"]["url"].rsplit("/", 1)[-1]
+'autocarro'
 ```
 
 ## False friends
@@ -81,17 +84,22 @@ Each pair has a `br_side` and a `pt_side`. A side holds the Priberam `quote`, it
 ['pt-PT usage: tuition fee', 'pt-BR: bribe']
 ```
 
-Each sense can also carry these optional fields:
+Each sense can also carry these optional fields.
 
-- `lect`: `pt-PT`, `pt-BR` or `both`. The variety in which the sense is current.
-- `default`: `true` on the one sense that is the frequent reading of the word in a lect. A lect has at most one default per word.
-- `cues`: lower-case words that select the sense when they occur in the context. `cues_source` is `editorial`, because the cues are chosen by hand.
-- `equivalent`: the word that a reader of the other variety uses for this sense, for example `{"pt-BR": "moça"}`. `equivalent_source` holds the `quote` that supports it, and the `papers` and `url` of its entry. When no dictionary gives the equivalent, `equivalent_source` holds a `ruling` object instead, with `by` and `quote`, as on a ruled pair. A sense with no sourced equivalent has no `equivalent` key.
-- `equivalent_gender`: the gender of each `equivalent` word, keyed by the same lect. A multi-word equivalent takes the gender of its head noun, the first word.
+| Field | Meaning |
+| --- | --- |
+| `lect` | `pt-PT`, `pt-BR` or `both`. The variety in which the sense is current. |
+| `default` | `true` on the one sense that is the frequent reading of the word in a lect. A lect has at most one default per word. |
+| `cues` | Lower-case words that select the sense when they occur in the context. `cues_source` is `editorial`, because a person chose the cues. |
+| `equivalent` | The word that a reader of the other variety uses for this sense, for example `{"pt-BR": "moça"}`. A sense with no sourced equivalent has no `equivalent` key. |
+| `equivalent_source` | The `quote` that supports the equivalent, with the `papers` and `url` of its entry. When no dictionary gives the equivalent, this field holds a `ruling` object with `by` and `quote`, as on a ruled pair. |
+| `equivalent_gender` | The gender of each `equivalent` word, keyed by the same lect. A multi-word equivalent takes the gender of its head noun, the first word. |
 
 Each word also has `gender`, the gender of the headword as a noun: `m`, `f` or `mf`. `gender_source` names the gender table or the saved page that gives it. A word that is an adjective in its senses has no `gender`. A verb has no `gender` either. Its entry has `pos` set to `verb`, and no other entry has a `pos`.
 
-`false_friend_equivalent(word, source, target, context=())` returns the equivalent for a converter. It picks the sense that the `source` lect covers. The first such sense whose cues occur in `context` is chosen. Without one, the default for `source` is chosen. A default whose `lect` is `source` wins over a default whose `lect` is `both`. The function returns its equivalent for `target`, or `None` when no sense applies or it has none. The word and the context words are compared in lower case.
+`false_friend_equivalent(word, source, target, context=())` returns the equivalent for a converter. It picks the sense that the `source` lect covers.
+
+The first such sense whose cues occur in `context` is chosen. Without one, the default for `source` is chosen. A default whose `lect` is `source` wins over a default whose `lect` is `both`. The function returns the equivalent for `target`, or `None` when no sense applies or the sense has none. The word and the context words are compared in lower case.
 
 ```python
 >>> from tugalex import false_friend_equivalent
@@ -119,7 +127,7 @@ True
 (None, None)
 ```
 
-A converter calls `false_friend_equivalent` for each word in this list. It keeps the word when the function returns `None`. It takes the gender pair from `false_friend_gender` to make the determiner and the adjective agree with the equivalent.
+A converter calls `false_friend_equivalent` for each word. It keeps the word when the result is `None`. It uses `false_friend_gender` to make the determiner and the adjective agree with the equivalent.
 
 ---
 [← Advanced](advanced.md) · [Home](index.md) · [Datasets →](datasets.md)

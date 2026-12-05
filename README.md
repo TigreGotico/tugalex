@@ -8,11 +8,11 @@ verify: d=$(mktemp -d) && sed '/^```/d' README.md > $d/r.txt && python -I -m doc
 see: `docs/index.md`, `docs/quickstart.md`, `docs/api.md`, `AGENTS.md`
 -->
 
-TugaLex is a lexicon library for Portuguese. It gives the word list of the Portuguese pronunciation dictionary, the grammatical gender of a common noun, the grammatical gender of a given name, and the pronunciation of 27 words that depend on part of speech. It has no third-party runtime dependencies, and all data ships in the package.
+TugaLex is a lexicon library for Portuguese. It gives the lemma list of each regional pronunciation dictionary, the grammatical gender of a common noun, and the grammatical gender of a given name. It has no third-party runtime dependencies. All data ships in the package.
 
 TugaLex has no pronunciation dictionary and no spelling conversion. For pronunciation, use [orthography2ipa](https://github.com/TigreGotico/orthography2ipa). For spelling conversion, use [desacordo_ortografico](https://github.com/TigreGotico/desacordo_ortografico).
 
-Place names, gentílicos and deverbal nouns download from Hugging Face on first use; see [`docs/remote-data.md`](docs/remote-data.md).
+Place names, gentílicos and deverbal nouns download from Hugging Face on first use. See [`docs/remote-data.md`](docs/remote-data.md).
 
 ## Install
 
@@ -43,7 +43,7 @@ True
 
 ## Documentation
 
-The documentation starts at [docs/index.md](docs/index.md). [docs/quickstart.md](docs/quickstart.md) walks through each lookup with its output. Runnable scripts for each feature are in [examples/](examples). Known defects of the data are listed in [docs/advanced.md](docs/advanced.md#known-defects).
+The documentation starts at [docs/index.md](docs/index.md). [docs/quickstart.md](docs/quickstart.md) walks through each lookup with its output. Runnable scripts are in [examples/](examples).
 
 ## Development
 

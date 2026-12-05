@@ -52,7 +52,7 @@ True
 
 ## Read the word list
 
-`get_wordlist(region)` returns every word form of a region, lowercase and sorted. The default region is `lbx`.
+`get_wordlist(region)` returns the lemmas of a region: the dictionary headwords, lowercase and sorted. The list holds no inflected forms. It holds `casa`, `cantar` and `gato`, and it does not hold `casas`, `cantei` or `gatos`. The default region is `lbx`.
 
 ```python
 >>> from tugalex import TugaLexicon
@@ -61,11 +61,9 @@ True
 53147
 >>> len(lex.get_wordlist("spx"))
 53145
+>>> [w in lex.get_wordlist("lbx") for w in ["casa", "cantar", "gato", "casas", "cantei", "gatos"]]
+[True, True, True, False, False, False]
 ```
-
-## Homograph readings
-
-Homograph readings are in the bifonia package.
 
 ## Pronunciation and spelling
 

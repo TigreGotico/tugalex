@@ -1,7 +1,7 @@
 # Advanced
 
 <!-- agent-hint
-covers: recipes for the word list, the edge cases of the lookups, and the known defects
+covers: recipes for the word list and the edge cases of the lookups
 source: `tugalex/__init__.py`, `tests/test_lexicon.py`, `tests/test_wordlist.py`
 generated: no
 verify: d=$(mktemp -d) && sed '/^```/d' docs/advanced.md > $d/v.txt && python -I -m doctest $d/v.txt
@@ -9,10 +9,6 @@ see: `api.md`, `quickstart.md`, `index.md`
 -->
 
 This page gives recipes and edge cases beyond the basic lookups. The recipes use the public API and the packaged data.
-
-## Homograph readings
-
-Homograph readings are in the bifonia package.
 
 ## Compare the word lists of two regions
 
