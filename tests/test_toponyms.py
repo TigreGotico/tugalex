@@ -7,6 +7,7 @@ and runs only with TUGALEX_NETWORK=1.
 import hashlib
 import json
 import os
+from pathlib import Path
 
 import pytest
 
@@ -94,6 +95,9 @@ def test_deverbal_nouns_is_a_copy(cached_deverbal):
     assert len(TugaLexicon.deverbal_nouns("abalar")) == 5
 
 
+ADDITIONS_FIXTURE = Path(__file__).parent / "data" / "adicoes.jsonl"
+
+
 @pytest.fixture
 def cached(tmp_path, monkeypatch):
     data = _jsonl(ROWS)
@@ -105,14 +109,41 @@ def cached(tmp_path, monkeypatch):
     target = remote.cache_path(fixture)
     target.parent.mkdir(parents=True)
     target.write_bytes(data)
+    additions = remote.cache_path(remote.TOPONYM_ADDITIONS)
+    additions.parent.mkdir(parents=True)
+    additions.write_bytes(ADDITIONS_FIXTURE.read_bytes())
     return fixture
+
+
+def test_additions_fixture_is_the_pinned_file():
+    assert hashlib.sha256(ADDITIONS_FIXTURE.read_bytes()).hexdigest() == (
+        remote.TOPONYM_ADDITIONS.sha256)
 
 
 def test_toponym_merges_rows_of_one_place(cached):
     assert TugaLexicon.toponym("Évora") == [{
         "toponym": "Évora", "type": "cidade", "part_of": "Évora (Portugal)",
-        "demonyms": ["eborense"],
+        "municipality": "", "demonyms": ["eborense"],
     }]
+
+
+def test_toponym_reads_the_additions_file(cached):
+    assert TugaLexicon.toponym("Serafão") == [{
+        "toponym": "Serafão", "type": "aldeia", "part_of": "Braga (Portugal)",
+        "municipality": "Fafe", "demonyms": ["serafonense"],
+    }]
+
+
+def test_additions_match_ignores_case_and_accents(cached):
+    assert [p["toponym"] for p in TugaLexicon.toponym("serafao")] == ["Serafão"]
+
+
+def test_gentilic_of_an_addition_gives_the_place(cached):
+    assert [p["toponym"] for p in TugaLexicon.gentilic("serafonense")] == ["Serafão"]
+
+
+def test_is_toponym_for_an_addition(cached):
+    assert TugaLexicon.is_toponym("Serafão")
 
 
 def test_toponym_ignores_case_and_accents(cached):
@@ -128,7 +159,8 @@ def test_toponym_unknown_word(cached):
 
 def test_cross_reference_row_names_the_place(cached):
     assert TugaLexicon.toponym("Vietnã") == [{
-        "toponym": "Vietnã", "type": "", "part_of": "", "demonyms": ["vietnamita"],
+        "toponym": "Vietnã", "type": "", "part_of": "", "municipality": "",
+        "demonyms": ["vietnamita"],
     }]
 
 
@@ -166,6 +198,15 @@ def test_offline_without_cache_names_url_and_cache_path(tmp_path, monkeypatch):
         remote.fetch(remote.TOPONYMS)
     assert remote.TOPONYMS.url in str(error.value)
     assert str(remote.cache_path(remote.TOPONYMS)) in str(error.value)
+
+
+def test_offline_additions_without_cache_names_url_and_cache_path(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    monkeypatch.setenv("TUGALEX_OFFLINE", "1")
+    with pytest.raises(RemoteDataError) as error:
+        remote.fetch(remote.TOPONYM_ADDITIONS)
+    assert remote.TOPONYM_ADDITIONS.url in str(error.value)
+    assert str(remote.cache_path(remote.TOPONYM_ADDITIONS)) in str(error.value)
 
 
 def test_corrupt_cache_is_not_used_offline(cached, monkeypatch):
@@ -211,6 +252,18 @@ def test_pinned_dataset_download(tmp_path, monkeypatch):
         ("Lisboa (Portugal)", ["belenense"]),
     ]
     assert [p["toponym"] for p in TugaLexicon.gentilic("lisboeta")] == ["Lisboa"]
+    assert [p["demonyms"] for p in TugaLexicon.toponym("Fafe")] == [["fafense"]]
+
+
+@pytest.mark.network
+@pytest.mark.skipif(os.environ.get("TUGALEX_NETWORK") != "1", reason="set TUGALEX_NETWORK=1")
+def test_pinned_additions_download(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    monkeypatch.delenv("TUGALEX_OFFLINE", raising=False)
+    path = remote.fetch(remote.TOPONYM_ADDITIONS)
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == remote.TOPONYM_ADDITIONS.sha256
+    assert TugaLexicon.toponym("Serafão")[0]["municipality"] == "Fafe"
+    assert [p["toponym"] for p in TugaLexicon.gentilic("serafonense")] == ["Serafão"]
 
 
 @pytest.mark.network

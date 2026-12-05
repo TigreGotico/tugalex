@@ -87,26 +87,33 @@ class _Index:
         return self.exact.get(word) or self.folded.get(_lookup_key(word), [])
 
 
+def _toponym_rows(files: Tuple[remote.RemoteFile, ...]) -> Iterable[dict]:
+    for file in files:
+        with open(remote.fetch(file), encoding="utf-8") as f:
+            for line in f:
+                yield json.loads(line)
+
+
 @lru_cache(maxsize=2)
-def _toponym_index(file: remote.RemoteFile) -> Tuple[_Index, _Index]:
+def _toponym_index(files: Tuple[remote.RemoteFile, ...]) -> Tuple[_Index, _Index]:
     """Places by name, and places by demonym. One place per name, type and part_of."""
     by_name, by_demonym = _Index(), _Index()
     places: Dict[Tuple[str, str, str], dict] = {}
-    with open(remote.fetch(file), encoding="utf-8") as f:
-        for line in f:
-            row = json.loads(line)
-            name = row["toponym"]
-            if name.startswith("= "):
-                name = re.sub(r"\s*\([^)]*\)$", "", name[2:])
-            ident = (name, row["type"], row["part_of"])
-            if ident not in places:
-                places[ident] = {"toponym": name, "type": row["type"],
-                                 "part_of": row["part_of"], "demonyms": []}
-                by_name.add(name, places[ident])
-            place = places[ident]
-            if row["demonym"] not in place["demonyms"]:
-                place["demonyms"].append(row["demonym"])
-            by_demonym.add(row["demonym"], place)
+    for row in _toponym_rows(files):
+        name = row["toponym"]
+        if name.startswith("= "):
+            name = re.sub(r"\s*\([^)]*\)$", "", name[2:])
+        ident = (name, row["type"], row["part_of"])
+        if ident not in places:
+            places[ident] = {"toponym": name, "type": row["type"],
+                             "part_of": row["part_of"],
+                             "municipality": row.get("municipality", ""),
+                             "demonyms": []}
+            by_name.add(name, places[ident])
+        place = places[ident]
+        if row["demonym"] not in place["demonyms"]:
+            place["demonyms"].append(row["demonym"])
+        by_demonym.add(row["demonym"], place)
     return by_name, by_demonym
 
 
@@ -327,12 +334,12 @@ class TugaLexicon:
     @staticmethod
     def toponym(word: str) -> Optional[List[dict]]:
         """
-        Look up a place name in the Portal da Língua Portuguesa list of
-        toponyms and gentílicos (Hugging Face dataset
-        TigreGotico/dicionario-de-toponimos-e-gentilicos).
+        Look up a place name in the toponyms and gentílicos of the Hugging Face
+        dataset TigreGotico/dicionario-de-toponimos-e-gentilicos: the Portal
+        da Língua Portuguesa list, and the places that the list lacks.
 
-        The list downloads on first use and stays in the cache (see
-        ``tugalex.remote``); it raises ``RemoteDataError`` when it cannot.
+        The files download on first use and stay in the cache (see
+        ``tugalex.remote``); the lookup raises ``RemoteDataError`` when it cannot.
         A name can belong to several places ("Belém" is a city of Palestina,
         a city of Jordânia and a town of Lisboa), so the result is a list with
         one dict for each place. The exact spelling is tried first; when the
@@ -344,10 +351,12 @@ class TugaLexicon:
         Returns:
             Optional[List[dict]]: for each place ``toponym``, ``type``
                 ("cidade", "país", ...), ``part_of`` (the country or region,
-                as the Portal prints it) and ``demonyms`` (the gentílicos of
-                that place only); None when the list has no such name.
+                as the list prints it), ``municipality`` (the município of a
+                place from the additions file, "" for a Portal place) and
+                ``demonyms`` (the gentílicos of that place only); None when
+                the dataset has no such name.
         """
-        by_name, _ = _toponym_index(remote.TOPONYMS)
+        by_name, _ = _toponym_index((remote.TOPONYMS, remote.TOPONYM_ADDITIONS))
         places = by_name.get(word)
         return [_toponym_row(place) for place in places] or None
 
@@ -359,7 +368,7 @@ class TugaLexicon:
         ignores letter case and accents. None when the list has no such
         gentílico.
         """
-        _, by_demonym = _toponym_index(remote.TOPONYMS)
+        _, by_demonym = _toponym_index((remote.TOPONYMS, remote.TOPONYM_ADDITIONS))
         places = by_demonym.get(word)
         return [_toponym_row(place) for place in places] or None
 
