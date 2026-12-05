@@ -14,12 +14,12 @@ This page lists the datasets under `tugalex/data/`, says how to rebuild each one
 
 | File | Holds |
 | --- | --- |
-| `words.csv.gz` | The word forms of the regional pronunciation dictionary with the regions that list each one, and no pronunciations: 53,148 distinct words in six regions, with 53,144 to 53,147 words in each region. `get_wordlist` reads it. |
-| `noun_gender_exceptions.csv.gz` | The nouns whose gender the suffix rules get wrong or do not cover, the nouns of both genders, and the closed-class words, some with an empty gender: 23,474 rows. |
-| `listed_nouns.csv.gz` | The listed nouns whose gender the suffix rules give right, one word per row: 52,133 rows. `TugaLexicon.listed_noun_gender` reads it. |
+| `words.csv.gz` | The lemmas of the regional pronunciation dictionary, with the regions that list each one. It holds no pronunciations. 53,148 rows, one per distinct lemma. Each region lists 53,144 to 53,147 of them. `get_wordlist` reads it. |
+| `noun_gender_exceptions.csv.gz` | Nouns whose gender the suffix rules get wrong or do not cover, nouns of both genders, and closed-class words. 23,474 rows. |
+| `listed_nouns.csv.gz` | The listed nouns whose gender the suffix rules give right, one word per row: 52,164 rows. `TugaLexicon.listed_noun_gender` reads it. |
 | `given_names.csv.gz` | Given names with their gender: 10,387 rows. |
-| `variant_pairs.json` | 24 pt-BR and pt-PT vocabulary pairs, each side with its Priberam quote and source: 8 supported, 10 partial, 2 ruled, 4 unlabelled. `variant_pairs` reads it. |
-| `false_friends.json` | 24 words with 50 senses whose meaning differs between pt-BR and pt-PT, each with its Priberam quote and source, and with the lect, default, cue and equivalent fields. `false_friends` and `false_friend_equivalent` read it. |
+| `variant_pairs.json` | 24 pt-BR and pt-PT vocabulary pairs. Each side quotes its Priberam entry. 8 supported, 10 partial, 2 ruled, 4 unlabelled. `variant_pairs` reads it. |
+| `false_friends.json` | 24 words with 50 senses whose meaning differs between pt-BR and pt-PT. Each sense has a quote and a source: Priberam for 45 senses, Aulete for 3 and Michaelis for 2. The file also has the lect, default, cue and equivalent fields. `false_friends` and `false_friend_equivalent` read it. |
 
 ## Gender values
 
@@ -69,9 +69,9 @@ Count the rows of a packaged file with the standard library:
 | Mozambique (Maputo) | `mpx` |
 | Timor-Leste (Díli) | `dli` |
 
-The word list comes from a regional pronunciation dictionary with the columns word, phones, syllables and region code. That dictionary is an extract of the [unified Portuguese pronunciation lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon) and keeps six of its [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) regions. TugaLex ships its word forms and none of its pronunciations.
+The word list comes from a regional pronunciation dictionary with the columns word, phones, syllables and region code. That dictionary is an extract of the [unified Portuguese pronunciation lexicon](https://huggingface.co/datasets/TigreGotico/portuguese-unified-pronunciation-lexicon). It keeps six of the [Portal da Língua Portuguesa](http://www.portaldalinguaportuguesa.org) regions. TugaLex ships the lemmas and none of the pronunciations.
 
-The scraped Portal data with all ten regional variants is the [`portuguese_phonetic_lexicon`](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) dataset.
+The scraped Portal data with every regional variant is the [`portuguese_phonetic_lexicon`](https://huggingface.co/datasets/TigreGotico/portuguese_phonetic_lexicon) dataset.
 
 ## Rebuild a dataset
 
@@ -83,7 +83,7 @@ python scripts/build_noun_gender.py
 python scripts/build_given_names.py
 ```
 
-- `build_wordlist.py` reads a regional dictionary CSV and writes `words.csv.gz` with no timestamp, so the same input gives the same bytes. The shipped file is the output for the `tugalex/data/regional_dict.csv.gz` file of the tugalex 2.x releases.
+- `build_wordlist.py` reads a regional dictionary CSV and writes `words.csv.gz` with no timestamp, so the same input gives the same bytes.
 - `build_noun_gender.py` reads the noun genders of the English Wiktionary and writes both noun files.
 - `build_given_names.py` reads Wikidata (CC0) and the IBGE 2010 census first names published by datasets-br/prenomes (ODC-PDDL-1.0).
 
@@ -93,12 +93,17 @@ Two override files correct the sources: `scripts/noun_gender_overrides.csv` and 
 
 TugaLex is one piece of the TigreGotico Portuguese NLP stack.
 
-- [tugaphone](https://github.com/TigreGotico/tugaphone) phonemizes Portuguese text for each dialect. It runs the lect specs of [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) and the lexicons of `o2i-lexicons`. It depends on TugaLex, and its text normalisation reads the TugaLex noun and given-name genders.
+- [tugaphone](https://github.com/TigreGotico/tugaphone) phonemizes Portuguese text for each dialect. It runs the lect specs of [orthography2ipa](https://github.com/TigreGotico/orthography2ipa) and the lexicons of `o2i-lexicons`. It passes the TugaLex noun genders to text2spoken.
+
 - [bifonia](https://github.com/TigreGotico/bifonia) picks the reading of a heterophonic homograph by meaning.
+
 - [tugamorph](https://github.com/TigreGotico/tugamorph) is a rule-based morphological analyser for Portuguese.
+
 - [tugatagger](https://github.com/TigreGotico/tugatagger) wraps part-of-speech tagging for Portuguese.
-- [desacordo_ortografico](https://github.com/TigreGotico/desacordo_ortografico) detects and converts between Portuguese orthographies. It reads the TugaLex word list, and its spelling table holds the archaism and AO1990 spelling rows.
-- [text2spoken](https://github.com/TigreGotico/text2spoken) rewrites written text into the words that a person says when they read it aloud. Its Portuguese rules read the TugaLex word list and the noun and given-name genders.
+
+- [desacordo_ortografico](https://github.com/TigreGotico/desacordo_ortografico) detects and converts between Portuguese orthographies. It reads the TugaLex word list.
+
+- [text2spoken](https://github.com/TigreGotico/text2spoken) rewrites written text into the words that a person says when they read it aloud. Its Portuguese rules read the TugaLex noun genders when the `pt` extra is installed.
 
 ---
 [← Variants](variants.md) · [Home](index.md) · [Remote data →](remote-data.md)

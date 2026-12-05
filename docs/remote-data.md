@@ -18,7 +18,13 @@ Large reference datasets do not ship in the wheel. TugaLex downloads each one fr
 | [TigreGotico/dicionario-de-toponimos-e-gentilicos](https://huggingface.co/datasets/TigreGotico/dicionario-de-toponimos-e-gentilicos) | `data/adicoes.jsonl` | 5,311 | `toponym`, `gentilic`, `is_toponym` |
 | [TigreGotico/dicionario-de-nomes-deverbais](https://huggingface.co/datasets/TigreGotico/dicionario-de-nomes-deverbais) | `data/deverbais.jsonl` | 6,219 | `deverbal_nouns`, `source_verb` |
 
-`data/toponimos.jsonl` and `data/deverbais.jsonl` hold lists of the Portal da Língua Portuguesa (ILTEC). `data/adicoes.jsonl` holds 5,311 places that the Portal list lacks, so it does not hold every município of Brazil. It has 5,237 municípios of Brazil from the IBGE, 72 places from the Dicionário Priberam da Língua Portuguesa, and 2 aldeias of Portugal from the dataset owner. The Priberam rows are 50 concelhos of Portugal and 22 places of Angola, Cabo Verde, Moçambique and Timor-Leste. These additions are not Portal content, and each row names its source in the `source` field. The Portal calls its content "de livre acesso", which is not an open licence. Read the terms on each dataset card before you redistribute the data.
+`data/toponimos.jsonl` and `data/deverbais.jsonl` hold lists of the Portal da Língua Portuguesa (ILTEC).
+
+`data/adicoes.jsonl` holds 5,311 rows for places that the Portal list lacks. The rows are not places. A place has one row for each part of speech of its gentílico.
+
+The file has 5,237 rows for municípios of Brazil from the IBGE, 72 rows from the Dicionário Priberam da Língua Portuguesa, and 2 rows for aldeias of Portugal from the dataset owner. The 72 Priberam rows are 50 rows for concelhos of Portugal and 22 rows for places of Angola, Cabo Verde, Moçambique and Timor-Leste.
+
+These additions are not Portal content. Each row names its source in the `source` field. The Portal calls its content "de livre acesso", which is not an open licence. Read the terms on each dataset card before you redistribute the data.
 
 Nothing downloads when you import TugaLex or create a `TugaLexicon`. The first call of a lookup method downloads its file. Later calls in the same process reuse the parsed list.
 
@@ -38,15 +44,19 @@ To change a pin, read the new commit from `https://huggingface.co/api/datasets/<
 
 ## The cache
 
-The cache path is `$XDG_CACHE_HOME/tugalex/<repo>/<commit>/<path>`. When `XDG_CACHE_HOME` is not set, the cache is under `~/.cache`. A download goes to a temporary file with the process and thread number in its name, and then replaces the target, so an interrupted download leaves no partial file. TugaLex checks the sha256 of a cached file each time it reads it, and downloads the file again when the check fails. A new pin uses a new path, so old copies stay until you delete them.
+The cache path is `$XDG_CACHE_HOME/tugalex/<repo>/<commit>/<path>`. When `XDG_CACHE_HOME` is not set, the cache is under `~/.cache`. A download goes to a temporary file. The file name holds the process and thread number. The download then replaces the target, so an interrupted download leaves no partial file.
+
+TugaLex checks the sha256 of a cached file each time it reads it. It downloads the file again when the check fails. A new pin uses a new path, so old copies stay until you delete them.
 
 ## Offline mode
 
 Set `TUGALEX_OFFLINE=1` to forbid every download. A lookup then uses the cache only. When the cache has no valid copy, the call raises `RemoteDataError`. The message names the URL and the cache path. To prepare an offline machine, download the file on a machine with a network and copy it to the cache path.
 
-A call without a network gives the same error. The message names the URL and the cache path.
+A call without a network gives the same error.
 
-```python
+This block needs a download on the first call, so the docs test does not run it:
+
+```python no-run
 from tugalex import TugaLexicon
 from tugalex.remote import RemoteDataError
 
@@ -58,17 +68,37 @@ except RemoteDataError as error:
 
 ## Lookups
 
-The lookups try the exact spelling first. When the list has no such spelling, they ignore letter case and accents: "evora" finds "Évora", and "CALCAR" finds both "calcar" and "calçar".
+The lookups try the exact spelling first. When the list has no such spelling, they ignore letter case and accents. For example, `"evora"` finds `"Évora"`, and `"CALCAR"` finds both `"calcar"` and `"calçar"`.
 
-`toponym(word)` returns a list with one dict for each place of that name, or `None`. A dict has `toponym`, `type` (`cidade`, `país`, `região`, ...), `part_of`, `municipality` and `demonyms`. `municipality` is the município of a place when the additions file gives one, such as `Fafe` for `Serafão`. Otherwise it is an empty string. A row of the additions file with the type `município` or `concelho` joins the place of the same name and `part_of` that has the type `cidade`, or else the type `vila`, when the Portal list has that place. The joined place keeps its type and gains the gentílico of the row. For example, `Vitória` is one place of type `cidade` in Espírito Santo (Brasil), with `vitoriense` and `capixaba`, and `Bragança` in Bragança (Portugal) is one place of type `cidade` with `bragancês`, `bragantino`, `bragançano`, `brigantino` and `braganção`. A name can belong to several places: `Belém` is a city of Jordânia with `belemita`, a city of Palestina with `belenense` and `betlemita`, a town of Lisboa with `belenense`, and three municípios of Brazil with `belenense`. Each place keeps its own gentílicos. A cross-reference row such as `= Vietnã (PB)` is a place of its own with the name `Vietnã`, an empty `type`, an empty `part_of` and an empty `municipality`. `gentilic(word)` returns the list of places that the gentílico names, or `None`. `is_toponym(word)` returns a boolean.
+`toponym(word)` returns a list with one dict for each place of that name, or `None`. A dict has `toponym`, `type` (`cidade`, `país`, `região`, and so on), `part_of`, `municipality` and `demonyms`.
 
-`deverbal_nouns(verb)` returns the nouns of the Portal for a verb, in the Portal order, or an empty list. `calcar` and `calçar` are two verbs with their own nouns. A folded match joins the nouns of every verb that has the folded spelling. `source_verb(noun)` returns the verb, or `None`. When two verbs list one noun, the first verb in the file wins. The dictionaries are not complete: a missing word does not mean that the word is not a toponym or a deverbal noun.
+`municipality` is the município of a place when the additions file gives one, such as `Fafe` for `Serafão`. Otherwise it is an empty string.
 
-Example rows from the pinned files: `Lisboa` has the gentílico `lisboeta`, `Porto` has `portuense`, `abalar` has `abalamento, abaladura, abaladela, abalada, abalo`, and `cantar` has `cantada, canto, cantoria`.
+A row of the additions file with the type `município` or `concelho` joins a place of the same name and `part_of`. That place must be in the Portal list with the type `cidade`, or else with the type `vila`. The joined place keeps its type and gains the gentílico of the row.
+
+Some examples from the pinned files:
+
+`Vitória` is one place of type `cidade` in Espírito Santo (Brasil), with `vitoriense` and `capixaba`.
+
+`Bragança` in Bragança (Portugal) is one place of type `cidade`, with `bragancês`, `bragantino`, `bragançano`, `brigantino` and `braganção`.
+
+`Belém` is a name of six places. It is a city of Jordânia with `belemita`, and a city of Palestina with `belenense` and `betlemita`. It is a vila of Lisboa with `belenense`, and three municípios of Brazil with `belenense`. Each place keeps its own gentílicos.
+
+A cross-reference row such as `= Vietnã (PB)` is a place of its own. It has the name `Vietnã`, and an empty `type`, `part_of` and `municipality`.
+
+`gentilic(word)` returns the list of places that the gentílico names, or `None`. `is_toponym(word)` returns a boolean.
+
+`deverbal_nouns(verb)` returns the nouns of the Portal for a verb, in the Portal order, or an empty list. `calcar` and `calçar` are two verbs with their own nouns. A folded match joins the nouns of every verb that has the folded spelling.
+
+`source_verb(noun)` returns the verb, or `None`. When two verbs list one noun, the first verb in the file wins.
+
+The dictionaries are not complete. A missing word does not mean that the word is not a toponym or a deverbal noun.
+
+Examples from the pinned files: `Lisboa` has the gentílico `lisboeta`, `Porto` has `portuense`, `abalar` has `abalamento, abaladura, abaladela, abalada, abalo`, and `cantar` has `cantada, canto, cantoria`.
 
 ## Test
 
-The default test run uses small local files and no network. One test for each dataset downloads the pinned file and checks the sha256 and rows quoted from it:
+The default test run uses small local files and no network. The tests that download a pinned file check its sha256 and the rows quoted from it. Run them with:
 
 ```bash
 TUGALEX_NETWORK=1 .venv/bin/python -m pytest tests/test_toponyms.py
