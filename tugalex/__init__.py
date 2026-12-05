@@ -96,21 +96,29 @@ def _toponym_rows(files: Tuple[remote.RemoteFile, ...]) -> Iterable[dict]:
 
 @lru_cache(maxsize=2)
 def _toponym_index(files: Tuple[remote.RemoteFile, ...]) -> Tuple[_Index, _Index]:
-    """Places by name, and places by demonym. One place per name, type and part_of."""
+    """
+    Places by name, and places by demonym. One place per name, type and part_of.
+    A município row joins the cidade of the same name and part_of, when the
+    first file has one.
+    """
     by_name, by_demonym = _Index(), _Index()
     places: Dict[Tuple[str, str, str], dict] = {}
     for row in _toponym_rows(files):
         name = row["toponym"]
         if name.startswith("= "):
             name = re.sub(r"\s*\([^)]*\)$", "", name[2:])
-        ident = (name, row["type"], row["part_of"])
+        kind = row["type"]
+        if kind == "município" and (name, "cidade", row["part_of"]) in places:
+            kind = "cidade"
+        ident = (name, kind, row["part_of"])
         if ident not in places:
-            places[ident] = {"toponym": name, "type": row["type"],
+            places[ident] = {"toponym": name, "type": kind,
                              "part_of": row["part_of"],
-                             "municipality": row.get("municipality", ""),
+                             "municipality": "",
                              "demonyms": []}
             by_name.add(name, places[ident])
         place = places[ident]
+        place["municipality"] = place["municipality"] or row.get("municipality", "")
         if row["demonym"] not in place["demonyms"]:
             place["demonyms"].append(row["demonym"])
         by_demonym.add(row["demonym"], place)
