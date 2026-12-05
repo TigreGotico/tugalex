@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.10.2a1](https://github.com/TigreGotico/tugalex/tree/3.10.2a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.10.1a1...3.10.2a1)
+
+**Merged pull requests:**
+
+- fix: remove the fila and bicha pair, pt-BR fila stays in pt-PT [\#156](https://github.com/TigreGotico/tugalex/pull/156) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.10.1a1](https://github.com/TigreGotico/tugalex/tree/3.10.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.10.0a1...3.10.1a1)
