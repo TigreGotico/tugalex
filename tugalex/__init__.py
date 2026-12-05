@@ -98,8 +98,8 @@ def _toponym_rows(files: Tuple[remote.RemoteFile, ...]) -> Iterable[dict]:
 def _toponym_index(files: Tuple[remote.RemoteFile, ...]) -> Tuple[_Index, _Index]:
     """
     Places by name, and places by demonym. One place per name, type and part_of.
-    A município row joins the cidade of the same name and part_of, when the
-    first file has one.
+    A município or concelho row joins the cidade, or else the vila, of the same
+    name and part_of, when an earlier file has one.
     """
     by_name, by_demonym = _Index(), _Index()
     places: Dict[Tuple[str, str, str], dict] = {}
@@ -108,8 +108,9 @@ def _toponym_index(files: Tuple[remote.RemoteFile, ...]) -> Tuple[_Index, _Index
         if name.startswith("= "):
             name = re.sub(r"\s*\([^)]*\)$", "", name[2:])
         kind = row["type"]
-        if kind == "município" and (name, "cidade", row["part_of"]) in places:
-            kind = "cidade"
+        if kind in ("município", "concelho"):
+            kind = next((host for host in ("cidade", "vila")
+                         if (name, host, row["part_of"]) in places), kind)
         ident = (name, kind, row["part_of"])
         if ident not in places:
             places[ident] = {"toponym": name, "type": kind,
@@ -366,7 +367,7 @@ class TugaLexicon:
             Optional[List[dict]]: for each place ``toponym``, ``type``
                 ("cidade", "país", ...), ``part_of`` (the country or region,
                 as the list prints it), ``municipality`` (the município of a
-                place from the additions file, "" for a Portal place) and
+                place from the additions file, "" when no row gives one) and
                 ``demonyms`` (the gentílicos of that place only); None when
                 the dataset has no such name.
         """

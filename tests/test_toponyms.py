@@ -160,6 +160,29 @@ def test_municipio_row_merges_into_the_cidade_of_the_same_name(tmp_path, monkeyp
     assert [p["toponym"] for p in TugaLexicon.gentilic("capixaba")] == ["Vitória"]
 
 
+def test_concelho_row_joins_the_vila_or_cidade_of_the_same_name(tmp_path, monkeypatch):
+    _cache_dataset(
+        tmp_path, monkeypatch,
+        [("Vilanova", "vila", "vilanovense", "nome", "Porto (Portugal)"),
+         ("Cidadela", "cidade", "cidadelense", "nome", "Porto (Portugal)")],
+        [("Vilanova", "concelho", "vilanovês", "Porto (Portugal)", ""),
+         ("Cidadela", "concelho", "cidadino", "Porto (Portugal)", ""),
+         ("Novelas", "concelho", "novelense", "Porto (Portugal)", "")],
+    )
+    assert TugaLexicon.toponym("Vilanova") == [{
+        "toponym": "Vilanova", "type": "vila", "part_of": "Porto (Portugal)",
+        "municipality": "", "demonyms": ["vilanovense", "vilanovês"],
+    }]
+    assert TugaLexicon.toponym("Cidadela") == [{
+        "toponym": "Cidadela", "type": "cidade", "part_of": "Porto (Portugal)",
+        "municipality": "", "demonyms": ["cidadelense", "cidadino"],
+    }]
+    assert TugaLexicon.toponym("Novelas") == [{
+        "toponym": "Novelas", "type": "concelho", "part_of": "Porto (Portugal)",
+        "municipality": "", "demonyms": ["novelense"],
+    }]
+
+
 def test_toponym_merges_rows_of_one_place(cached):
     assert TugaLexicon.toponym("Évora") == [{
         "toponym": "Évora", "type": "cidade", "part_of": "Évora (Portugal)",
@@ -305,10 +328,30 @@ def test_pinned_additions_download(tmp_path, monkeypatch):
     monkeypatch.delenv("TUGALEX_OFFLINE", raising=False)
     path = remote.fetch(remote.TOPONYM_ADDITIONS)
     assert hashlib.sha256(path.read_bytes()).hexdigest() == remote.TOPONYM_ADDITIONS.sha256
-    assert len(path.read_text(encoding="utf-8").splitlines()) == 5241
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 5311
     assert TugaLexicon.toponym("Serafão")[0]["municipality"] == "Fafe"
     assert TugaLexicon.toponym("Serafão")[0]["demonyms"] == ["serafonense"]
     assert [p["toponym"] for p in TugaLexicon.gentilic("serafonense")] == ["Serafão"]
+    assert TugaLexicon.toponym("Díli") == [{
+        "toponym": "Díli", "type": "cidade", "part_of": "Timor-Leste",
+        "municipality": "", "demonyms": ["diliense"],
+    }]
+    braganca = [p for p in TugaLexicon.toponym("Bragança") if p["part_of"] == "Bragança (Portugal)"]
+    assert braganca == [{
+        "toponym": "Bragança", "type": "cidade", "part_of": "Bragança (Portugal)",
+        "municipality": "", "demonyms": ["bragancês", "bragantino", "bragançano", "brigantino", "braganção"],
+    }]
+    assert TugaLexicon.toponym("Mértola") == [{
+        "toponym": "Mértola", "type": "vila", "part_of": "Beja (Portugal)",
+        "municipality": "", "demonyms": ["mertolense", "mertolino", "mertolengo"],
+    }]
+    assert TugaLexicon.toponym("Marvão") == [{
+        "toponym": "Marvão", "type": "concelho", "part_of": "Portalegre (Portugal)",
+        "municipality": "", "demonyms": ["marvanense"],
+    }]
+    assert len(TugaLexicon.toponym("Ariquemes")) == 1
+    assert [(p["type"], p["demonyms"]) for p in TugaLexicon.toponym("Mesquita")
+            if p["part_of"] == "Rio de Janeiro (Brasil)"] == [("cidade", ["mesquitense"])]
     assert TugaLexicon.toponym("Acrelândia") == [{
         "toponym": "Acrelândia", "type": "município", "part_of": "Acre (Brasil)",
         "municipality": "", "demonyms": ["acrelandense"],

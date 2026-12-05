@@ -27,16 +27,16 @@ class RemoteFile(NamedTuple):
 
 TOPONYMS = RemoteFile(
     repo="TigreGotico/dicionario-de-toponimos-e-gentilicos",
-    revision="98a760e5b745f0798480f04aa246398a395cdd8a",
+    revision="d13ee4115d4daa191ffd86d507b6caa17f8ab863",
     path="data/toponimos.jsonl",
     sha256="e7a0de4f8815d5084aa9fb8c65a6b32784bce00a5be7551933865c370d68c54f",
 )
 
 TOPONYM_ADDITIONS = RemoteFile(
     repo="TigreGotico/dicionario-de-toponimos-e-gentilicos",
-    revision="98a760e5b745f0798480f04aa246398a395cdd8a",
+    revision="d13ee4115d4daa191ffd86d507b6caa17f8ab863",
     path="data/adicoes.jsonl",
-    sha256="ec886236e0b1ec5d37ff51a921d227424b4793875a81f5c6a668d0ce75fa395c",
+    sha256="f45f2af296f6c41ef93dcafe207b2b696efba41f69a1a3259b6e54c61c8207fd",
 )
 
 DEVERBAIS = RemoteFile(
