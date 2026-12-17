@@ -8,7 +8,7 @@ verify: d=$(mktemp -d) && sed '/^```/d' docs/variants.md > $d/v.txt && python -I
 see: `api.md`, `datasets.md`, `index.md`
 -->
 
-TugaLex lists 26 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 24 words whose meaning differs between the two, for example `rapariga`. Each side of a pair quotes its entry in the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
+TugaLex lists 27 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 27 words whose meaning differs between the two, for example `rapariga`. Each side of a pair quotes its entry in the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
 
 ## Look up a pair
 
@@ -30,7 +30,7 @@ The status says how many sides of a pair carry a regional label in the Priberam 
 | --- | --- | ---: |
 | `supported` | The entry of each side carries its label, `[Brasil]` or `[Portugal]` | 10 |
 | `partial` | The entry of one side carries its label | 10 |
-| `ruled` | A native pt-PT ruling admits the pair. Neither entry carries a label. See [Ruled pairs](#ruled-pairs) | 2 |
+| `ruled` | A native pt-PT ruling admits the pair. Neither entry carries a label. See [Ruled pairs](#ruled-pairs) | 3 |
 | `unlabelled` | Neither entry carries a label | 4 |
 
 `variant_pairs`, `br_to_pt_map` and `pt_to_br_map` return the `supported`, `partial` and `ruled` pairs by default. Pass `status` to change that.
@@ -38,7 +38,7 @@ The status says how many sides of a pair carry a regional label in the Priberam 
 ```python
 >>> from tugalex import br_to_pt_map, variant_pairs
 >>> len(variant_pairs()), len(variant_pairs(("unlabelled",)))
-(22, 4)
+(23, 4)
 >>> br_to_pt_map()["sorvete"]
 ['gelado']
 >>> br_to_pt_map(("unlabelled",))["açougue"]
@@ -47,7 +47,7 @@ The status says how many sides of a pair carry a regional label in the Priberam 
 
 ## Ruled pairs
 
-A ruled pair has a `ruling` object with the fields `by` and `quote`. `quote` is the statement of the native speaker, copied as it was given. The status `ruled` is set only on a pair that has a `ruling`.
+A ruled pair has a `ruling` object with the fields `by` and `quote`. `quote` is the statement of the native speaker, copied as it was given. A ruling can also have `question`, the text that says what the statement agreed to. This is needed when the statement is short, for example `agree with the 4`, which admits `videogame` to `videojogo`, `pedestre` to `peão`, `abacaxi` to `ananás` and `garota` to `rapariga`. The status `ruled` is set only on a pair that has a `ruling`.
 
 A pair with `"direction": "br-to-pt"` converts only from pt-BR to pt-PT. `pt_to_br_map` leaves such a pair out. A pt-PT word therefore does not map back to its pt-BR form.
 
@@ -92,7 +92,7 @@ A `plural_sources` object has one entry for each side. An entry has a `quote` an
 ```python
 >>> from tugalex import false_friends
 >>> sorted(false_friends())
-['apelido', 'arquivo', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'ficheiro', 'grosso', 'legal', 'lixeira', 'moça', 'passadeira', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato', 'rojão', 'salvar', 'suco', 'tela']
+['abacaxi', 'apelido', 'arquivo', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'ficheiro', 'garota', 'grosso', 'legal', 'lixeira', 'moça', 'passadeira', 'pedestre', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato', 'rojão', 'salvar', 'suco', 'tela']
 >>> [sense["note"] for sense in false_friends()["propina"]]
 ['pt-PT usage: tuition fee', 'pt-BR: bribe']
 ```
@@ -106,6 +106,7 @@ Each sense can also carry these optional fields.
 | `cues` | Lower-case words that select the sense when they occur in the context. `cues_source` is `editorial`, because a person chose the cues. |
 | `equivalent` | The word that a reader of the other variety uses for this sense, for example `{"pt-BR": "moça"}`. A sense with no sourced equivalent has no `equivalent` key. |
 | `equivalent_source` | The `quote` that supports the equivalent, with the `papers` and `url` of its entry. When no dictionary gives the equivalent, this field holds a `ruling` object with `by` and `quote`, as on a ruled pair. |
+| `equivalent_plural` | The plural of each `equivalent` word, keyed by the same lect, when the plural rule of a converter cannot derive it, for example `{"pt-PT": "peões"}`. `equivalent_plural_source` holds its `quote`, `papers` and `url`. |
 | `equivalent_gender` | The gender of each `equivalent` word, keyed by the same lect. A multi-word equivalent takes the gender of its head noun, the first word. |
 
 Each word also has `gender`, the gender of the headword as a noun: `m`, `f` or `mf`. `gender_source` names the gender table or the saved page that gives it. A word that is an adjective in its senses has no `gender`. A verb has no `gender` either. Its entry has `pos` set to `verb`, and no other entry has a `pos`.
@@ -125,6 +126,18 @@ True
 >>> false_friend_equivalent("salvar", "pt-BR", "pt-PT", context=["arquivo"])
 'gravar'
 >>> false_friend_equivalent("salvar", "pt-BR", "pt-PT") is None
+True
+```
+
+`false_friend_equivalent_plural(word, source, target, context=())` returns the `equivalent_plural` of the same sense, or `None` when the sense has none. It selects the sense in the same way as `false_friend_equivalent`.
+
+```python
+>>> from tugalex import false_friend_equivalent_plural
+>>> false_friend_equivalent_plural("pedestre", "pt-BR", "pt-PT")
+'peões'
+>>> false_friend_equivalent_plural("abacaxi", "pt-BR", "pt-PT")
+'ananases'
+>>> false_friend_equivalent_plural("pedestre", "pt-BR", "pt-PT", context=["ponte"]) is None
 True
 ```
 

@@ -12,11 +12,11 @@ def _pair(br, pt):
 
 def test_counts_per_status():
     counts = {s: len(variant_pairs((s,))) for s in ALL}
-    assert counts == {"supported": 10, "partial": 10, "ruled": 2, "unlabelled": 4}
+    assert counts == {"supported": 10, "partial": 10, "ruled": 3, "unlabelled": 4}
 
 
 def test_default_status_drops_unlabelled():
-    assert len(variant_pairs()) == 22
+    assert len(variant_pairs()) == 23
 
 
 def test_onibus_autocarro_is_supported():
@@ -72,8 +72,8 @@ def test_rapariga_is_a_false_friend():
 
 
 def test_false_friend_words():
-    assert len(false_friends()) == 24
-    assert sum(len(v) for v in false_friends().values()) == 50
+    assert len(false_friends()) == 27
+    assert sum(len(v) for v in false_friends().values()) == 57
     assert {"moça", "puto", "bicha", "propina", "camisola", "banheiro", "arquivo", "ficheiro",
             "lixeira", "suco"} <= set(false_friends())
 

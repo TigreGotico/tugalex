@@ -644,6 +644,34 @@
     },
     "labelled": true
    }
+  },
+  {
+   "br": "videogame",
+   "pt": "videojogo",
+   "pos": "nome masculino",
+   "status": "ruled",
+   "ruling": {
+    "by": "repository owner, native pt-PT speaker",
+    "quote": "agree with the 4",
+    "question": "Is videogame to videojogo one of the four swaps that hold? Four pt-BR to pt-PT swaps: videogame to videojogo; pedestre (the person, not \"percurso pedestre\") to peão; abacaxi to ananás; garota to rapariga (not \"garota de programa\", not the girlfriend sense)."
+   },
+   "br_side": {
+    "quote": "Jogo de computador ou de consola para jogar utilizando uma televisão ou um monitor. = VIDEOJOGO",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_videogame.html",
+     "url": "https://dicionario.priberam.org/videogame"
+    },
+    "labelled": false,
+    "note": "The entry heads \"video game\". Its note says: \"também se escreve sem espaço: videogame .\""
+   },
+   "pt_side": {
+    "quote": "Jogo de computador ou de consola , para jogar utilizando uma televisão ou um monitor.",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_videojogo.html",
+     "url": "https://dicionario.priberam.org/videojogo"
+    },
+    "labelled": false
+   }
   }
  ]
 }
