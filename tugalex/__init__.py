@@ -169,7 +169,8 @@ def variant_pairs(status: Tuple[str, ...] = ("supported", "partial", "ruled")) -
     label), "partial" (one side does), "unlabelled" (neither does) or "ruled" (a
     native ruling admits the pair, see its ``ruling``). Each entry has ``br``,
     ``pt``, ``pos``, ``status``, and ``br_side`` and ``pt_side`` with ``quote``,
-    ``source`` and ``labelled``. The entries are shared: do not edit them.
+    ``source`` and ``labelled``. An entry can also have ``plural`` (``br`` and ``pt``) and
+    ``plural_sources``. The entries are shared: do not edit them.
     """
     return [pair for pair in _variant_pairs() if pair["status"] in status]
 
