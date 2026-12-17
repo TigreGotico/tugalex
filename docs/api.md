@@ -151,7 +151,7 @@ These module functions read `tugalex/data/variant_pairs.json` and `tugalex/data/
 
 | Name | Returns |
 | --- | --- |
-| `variant_pairs(status=("supported", "partial", "ruled"))` | The list of pair entries whose status is in `status` |
+| `variant_pairs(status=("supported", "partial", "ruled"))` | The list of pair entries whose status is in `status`. An entry can have `plural` and `plural_sources` |
 | `br_to_pt_map(status=...)` | A dict from a Brazilian word to the list of its European forms |
 | `pt_to_br_map(status=...)` | A dict from a European word to the list of its Brazilian forms |
 | `false_friends()` | A dict from a word to the list of its senses |
@@ -161,7 +161,7 @@ These module functions read `tugalex/data/variant_pairs.json` and `tugalex/data/
 ```python
 >>> from tugalex import br_to_pt_map, false_friends, pt_to_br_map, variant_pairs
 >>> len(variant_pairs()), len(variant_pairs(("unlabelled",)))
-(20, 4)
+(21, 4)
 >>> br_to_pt_map()["ônibus"]
 ['autocarro']
 >>> pt_to_br_map()["comboio"]

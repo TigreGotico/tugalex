@@ -12,11 +12,11 @@ def _pair(br, pt):
 
 def test_counts_per_status():
     counts = {s: len(variant_pairs((s,))) for s in ALL}
-    assert counts == {"supported": 8, "partial": 10, "ruled": 2, "unlabelled": 4}
+    assert counts == {"supported": 9, "partial": 10, "ruled": 2, "unlabelled": 4}
 
 
 def test_default_status_drops_unlabelled():
-    assert len(variant_pairs()) == 20
+    assert len(variant_pairs()) == 21
 
 
 def test_onibus_autocarro_is_supported():
@@ -122,3 +122,32 @@ def test_every_false_friend_sense_has_quote_and_source():
 def test_fila_is_not_converted_to_bicha():
     assert "fila" not in br_to_pt_map()
     assert "bicha" not in pt_to_br_map()
+
+
+def test_carteirista_is_supported_in_both_directions():
+    pair = _pair("batedor de carteiras", "carteirista")
+    assert pair["status"] == "supported"
+    assert pair["pos"] == "loc. nominal / nome de dois géneros"
+    assert pair["br_side"]["quote"] == (
+        "[Brasil, Informal] Indivíduo que rouba carteiras. [Equivalente no português de Portugal: carteirista.]")
+    assert pair["pt_side"]["quote"] == (
+        "[Portugal] Que ou quem é ladrão de carteiras. [Equivalente no português do Brasil: punguista.]")
+    assert br_to_pt_map()["batedor de carteiras"] == ["carteirista"]
+    assert pt_to_br_map()["carteirista"] == ["batedor de carteiras"]
+
+
+@pytest.mark.parametrize("br, pt, plural_br, plural_pt", [
+    ("café da manhã", "pequeno-almoço", "cafés da manhã", "pequenos-almoços"),
+    ("caminhão", "camião", "caminhões", "camiões"),
+])
+def test_irregular_plurals(br, pt, plural_br, plural_pt):
+    pair = _pair(br, pt)
+    assert pair["plural"] == {"br": plural_br, "pt": plural_pt}
+    for side in ("br", "pt"):
+        source = pair["plural_sources"][side]
+        assert source["quote"].strip()
+        assert source["source"]["url"].startswith("https://dicionario.priberam.org/")
+
+
+def test_only_irregular_pairs_have_a_plural():
+    assert sorted(p["br"] for p in variant_pairs(ALL) if "plural" in p) == ["café da manhã", "caminhão"]

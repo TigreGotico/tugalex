@@ -455,6 +455,26 @@
    "pt": "pequeno-almoço",
    "pos": "nome masculino",
    "status": "partial",
+   "plural": {
+    "br": "cafés da manhã",
+    "pt": "pequenos-almoços"
+   },
+   "plural_sources": {
+    "br": {
+     "quote": "Plural: cafés-da-manhã . Plural: cafés-da-manhã. Secção de palavras relacionadas Grafia no Brasil: café da manhã . Grafia alterada pelo Acordo Ortográfico de 1990: café da manhã . Grafia anterior ao Acordo Ortográfico de 1990: café-da-manhã.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_café_da_manhã.html",
+      "url": "https://dicionario.priberam.org/café%20da%20manhã"
+     }
+    },
+    "pt": {
+     "quote": "Plural: pequenos-almoços |mô|.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pequeno-almoço.html",
+      "url": "https://dicionario.priberam.org/pequeno-almoço"
+     }
+    }
+   },
    "br_side": {
     "quote": "1. [Brasil, Cabo Verde] A primeira refeição da manhã. = DEJEJUM, DESJEJUM",
     "source": {
@@ -477,6 +497,27 @@
    "pt": "camião",
    "pos": "nome masculino",
    "status": "supported",
+   "plural": {
+    "br": "caminhões",
+    "pt": "camiões"
+   },
+   "plural_sources": {
+    "br": {
+     "quote": "Significado de caminhões - Dicionário Priberam da Língua Portuguesa",
+     "source": {
+      "url": "https://dicionario.priberam.org/caminhões"
+     },
+     "note": "The query caminhões opens the entry caminhão 2, [Brasil]."
+    },
+    "pt": {
+     "quote": "Significado de camiões - Dicionário Priberam da Língua Portuguesa",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam-gender-pt-PT/priberam-gender-pt-PT_camiões.html",
+      "url": "https://dicionario.priberam.org/camiões"
+     },
+     "note": "The query camiões opens the entry camião, nome masculino."
+    }
+   },
    "br_side": {
     "quote": "[Brasil] Carro grande com motor próprio, de quatro ou mais rodas, destinado ao o transporte de mercadorias. (Equivalente no português de Portugal: camião.)",
     "source": {
@@ -534,6 +575,28 @@
     "source": {
      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_bilheteira.html",
      "url": "https://dicionario.priberam.org/bilheteira"
+    },
+    "labelled": true
+   }
+  },
+  {
+   "br": "batedor de carteiras",
+   "pt": "carteirista",
+   "pos": "loc. nominal / nome de dois géneros",
+   "status": "supported",
+   "br_side": {
+    "quote": "[Brasil, Informal] Indivíduo que rouba carteiras. [Equivalente no português de Portugal: carteirista.]",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_batedor_de_carteiras.html",
+     "url": "https://dicionario.priberam.org/batedor%20de%20carteiras"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "[Portugal] Que ou quem é ladrão de carteiras. [Equivalente no português do Brasil: punguista.]",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_carteirista.html",
+     "url": "https://dicionario.priberam.org/carteirista"
     },
     "labelled": true
    }
