@@ -979,7 +979,7 @@
       "ruling": {
        "by": "repository owner, native pt-PT speaker",
        "quote": "agree with the 4",
-       "question": "Is pedestre (the person) to peão one of the four swaps that hold? Four pt-BR to pt-PT swaps: videogame to videojogo; pedestre (the person, not \"percurso pedestre\") to peão; abacaxi to ananás; garota to rapariga (not \"garota de programa\", not the girlfriend sense)."
+       "question": "do these four pt-BR to pt-PT swaps hold? Priberam lists each pair as synonyms with no country label, so I need your ruling, as for sorvete → gelado: (1) videogame → videojogo, (2) pedestre (the person, not percurso pedestre) → peão, (3) abacaxi → ananás, (4) garota → rapariga. My recommendation: yes to 1 and 2. For 3, yes only if abacaxi is not also the everyday word for one kind of the fruit in Portugal. For 4, yes except garota de programa and the \"girlfriend\" sense."
       },
       "quote": "Pessoa que anda a pé. = PEÃO",
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pedestre.html",
@@ -1017,7 +1017,64 @@
       "pontes",
       "prosa",
       "faixa",
-      "faixas"
+      "faixas",
+      "via",
+      "vias",
+      "zona",
+      "zonas",
+      "rota",
+      "rotas",
+      "acesso",
+      "acessos",
+      "caminho",
+      "caminhos",
+      "tráfego",
+      "tráfegos",
+      "fluxo",
+      "fluxos",
+      "circulação",
+      "circulações",
+      "travessia",
+      "travessias",
+      "caminhada",
+      "caminhadas",
+      "passagem",
+      "passagens",
+      "passarela",
+      "passarelas",
+      "calçadão",
+      "calçadões",
+      "área",
+      "áreas",
+      "circuito",
+      "circuitos",
+      "roteiro",
+      "roteiros",
+      "itinerário",
+      "itinerários",
+      "visita",
+      "visitas",
+      "excursão",
+      "excursões",
+      "mobilidade",
+      "mobilidades",
+      "turismo",
+      "viaduto",
+      "viadutos",
+      "semáforo",
+      "semáforos",
+      "maratona",
+      "maratonas",
+      "prova",
+      "provas",
+      "entrada",
+      "entradas",
+      "portão",
+      "portões",
+      "estilo",
+      "estilos",
+      "linguagem",
+      "linguagens"
      ],
      "cues_source": "editorial"
     }
@@ -1051,7 +1108,7 @@
       "ruling": {
        "by": "repository owner, native pt-PT speaker",
        "quote": "agree with the 4",
-       "question": "Is abacaxi to ananás one of the four swaps that hold? Four pt-BR to pt-PT swaps: videogame to videojogo; pedestre (the person, not \"percurso pedestre\") to peão; abacaxi to ananás; garota to rapariga (not \"garota de programa\", not the girlfriend sense)."
+       "question": "do these four pt-BR to pt-PT swaps hold? Priberam lists each pair as synonyms with no country label, so I need your ruling, as for sorvete → gelado: (1) videogame → videojogo, (2) pedestre (the person, not percurso pedestre) → peão, (3) abacaxi → ananás, (4) garota → rapariga. My recommendation: yes to 1 and 2. For 3, yes only if abacaxi is not also the everyday word for one kind of the fruit in Portugal. For 4, yes except garota de programa and the \"girlfriend\" sense."
       },
       "quote": "Fruto dessa planta. = ANANÁS",
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_abacaxi.html",
@@ -1084,7 +1141,31 @@
       "descasquei",
       "descascado",
       "problema",
-      "problemas"
+      "problemas",
+      "descasca",
+      "descasco",
+      "descascas",
+      "descascava",
+      "descascavam",
+      "descasquem",
+      "descascasse",
+      "descascassem",
+      "descascará",
+      "descascarão",
+      "descascariam",
+      "descascarei",
+      "descascaremos",
+      "descascada",
+      "resolver",
+      "resolvendo",
+      "resolveu",
+      "resolvi",
+      "resolvemos",
+      "resolveram",
+      "resolve",
+      "resolvo",
+      "resolvia",
+      "resolvido"
      ],
      "cues_source": "editorial"
     }
@@ -1115,11 +1196,8 @@
       "ruling": {
        "by": "repository owner, native pt-PT speaker",
        "quote": "agree with the 4",
-       "question": "Is garota to rapariga one of the four swaps that hold? Four pt-BR to pt-PT swaps: videogame to videojogo; pedestre (the person, not \"percurso pedestre\") to peão; abacaxi to ananás; garota to rapariga (not \"garota de programa\", not the girlfriend sense)."
-      },
-      "quote": "Jovem do sexo feminino. = MENINA",
-      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html",
-      "url": "https://dicionario.priberam.org/garota"
+       "question": "do these four pt-BR to pt-PT swaps hold? Priberam lists each pair as synonyms with no country label, so I need your ruling, as for sorvete → gelado: (1) videogame → videojogo, (2) pedestre (the person, not percurso pedestre) → peão, (3) abacaxi → ananás, (4) garota → rapariga. My recommendation: yes to 1 and 2. For 3, yes only if abacaxi is not also the everyday word for one kind of the fruit in Portugal. For 4, yes except garota de programa and the \"girlfriend\" sense."
+      }
      }
     },
     {
@@ -1158,7 +1236,10 @@
       "namorados",
       "namorada",
       "namoradas",
-      "minha"
+      "minha",
+      "sua",
+      "tua",
+      "dele"
      ],
      "cues_source": "editorial"
     }

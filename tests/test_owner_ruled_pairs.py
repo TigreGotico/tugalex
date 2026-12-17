@@ -11,6 +11,12 @@ from tugalex import (br_to_pt_map, false_friend_equivalent, false_friend_equival
 PAPERS = Path.home() / "Vault" / "TigreGotico" / "Papers"
 ALL = ("supported", "partial", "ruled", "unlabelled")
 BY = "repository owner, native pt-PT speaker"
+QUESTION = (
+    "do these four pt-BR to pt-PT swaps hold? Priberam lists each pair as synonyms with no country label, "
+    "so I need your ruling, as for sorvete → gelado: (1) videogame → videojogo, (2) pedestre (the person, "
+    "not percurso pedestre) → peão, (3) abacaxi → ananás, (4) garota → rapariga. My recommendation: yes to "
+    "1 and 2. For 3, yes only if abacaxi is not also the everyday word for one kind of the fruit in "
+    "Portugal. For 4, yes except garota de programa and the \"girlfriend\" sense.")
 WORDS = ("pedestre", "abacaxi", "garota")
 
 
@@ -25,7 +31,7 @@ def _equivalent(word, context=()):
     return false_friend_equivalent(word, "pt-BR", "pt-PT", context=context)
 
 
-def test_videogame_videojogo_is_ruled_in_both_directions():
+def test_videogame_videojogo_is_ruled_and_the_reverse_is_a_maintainer_choice():
     pair = next(p for p in variant_pairs(ALL) if p["br"] == "videogame")
     assert (pair["pt"], pair["pos"], pair["status"]) == ("videojogo", "nome masculino", "ruled")
     assert "direction" not in pair
@@ -37,7 +43,7 @@ def test_videogame_ruling_stores_the_quote_and_the_question():
     pair = next(p for p in variant_pairs(ALL) if p["br"] == "videogame")
     assert pair["ruling"]["by"] == BY
     assert pair["ruling"]["quote"] == "agree with the 4"
-    assert "videogame to videojogo" in pair["ruling"]["question"]
+    assert pair["ruling"]["question"] == QUESTION
 
 
 @pytest.mark.parametrize("word", WORDS)
@@ -45,7 +51,7 @@ def test_false_friend_ruling_stores_the_quote_and_the_question(word):
     ruling = false_friends()[word][0]["equivalent_source"]["ruling"]
     assert ruling["by"] == BY
     assert ruling["quote"] == "agree with the 4"
-    assert word in ruling["question"]
+    assert ruling["question"] == QUESTION
 
 
 @pytest.mark.parametrize("word, context, expected", [
@@ -130,7 +136,7 @@ def test_quotes_are_in_the_saved_pages(word):
     for sense in false_friends()[word]:
         assert sense["quote"] in _page_text(sense["source"]["papers"]), sense["quote"]
         for key in ("equivalent_source", "equivalent_plural_source"):
-            if key in sense:
+            if "quote" in sense.get(key, {}):
                 assert sense[key]["quote"] in _page_text(sense[key]["papers"]), sense[key]["quote"]
 
 
@@ -140,3 +146,64 @@ def test_videogame_quotes_are_in_the_saved_pages():
     assert pair["br_side"]["quote"] in _page_text(pair["br_side"]["source"]["papers"])
     assert "também se escreve sem espaço: videogame ." in _page_text(pair["br_side"]["source"]["papers"])
     assert pair["pt_side"]["quote"] in _page_text(pair["pt_side"]["source"]["papers"])
+
+
+def test_garota_equivalent_source_is_the_ruling_only():
+    assert list(false_friends()["garota"][0]["equivalent_source"]) == ["ruling"]
+
+
+# One sentence per cue group: the cue keeps the word as written.
+@pytest.mark.parametrize("sentence", [
+    "É uma via pedestre.", "A zona pedestre fechou.", "A rota pedestre é longa.", "O acesso pedestre abriu.",
+    "O caminho pedestre acaba aqui.", "O tráfego pedestre aumentou.", "O fluxo pedestre caiu.",
+    "A circulação pedestre parou.", "A travessia pedestre é segura.", "A caminhada pedestre começou.",
+    "A passagem pedestre fica ali.", "A passarela pedestre caiu.", "O calçadão pedestre é novo.",
+    "A área pedestre cresceu.", "O circuito pedestre é bonito.", "O roteiro pedestre é curto.",
+    "O itinerário pedestre é longo.", "A visita pedestre dura uma hora.", "A excursão pedestre saiu.",
+    "A mobilidade pedestre melhorou.", "O turismo pedestre cresce.", "O viaduto pedestre abriu.",
+    "O semáforo pedestre quebrou.", "A maratona pedestre chega.", "A prova pedestre começou.",
+    "A entrada pedestre fica à esquerda.", "O portão pedestre está aberto.", "O estilo pedestre cansa.",
+    "A linguagem pedestre é simples.", "As vias pedestres fecharam.", "As zonas pedestres cresceram.",
+])
+def test_pedestre_adjective_cue_groups_keep_the_word(sentence):
+    words = re.findall(r"\w+", sentence.lower())
+    assert _equivalent("pedestre", words) is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "O pedestre atravessou a rua.", "Cuidado com o pedestre.", "O pedestre esperou o sinal.",
+])
+def test_pedestre_person_sentences_convert(sentence):
+    assert _equivalent("pedestre", re.findall(r"\w+", sentence.lower())) == "peão"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Ela descasca um abacaxi.", "Eu descasco o abacaxi.", "Tu descascas o abacaxi.", "Ele descascava um abacaxi.",
+    "Eles descascavam um abacaxi.", "Quero que vocês descasquem esse abacaxi.", "Se ele descascasse o abacaxi.",
+    "Se eles descascassem o abacaxi.", "Ele descascará o abacaxi.", "Eles descascarão o abacaxi.",
+    "Eles descascariam o abacaxi.", "Eu descascarei o abacaxi.", "Nós descascaremos o abacaxi.",
+    "O abacaxi descascada está pronto.", "Vou resolver um abacaxi.", "Ele resolveu o abacaxi.",
+])
+def test_abacaxi_cue_groups_keep_the_word(sentence):
+    assert _equivalent("abacaxi", re.findall(r"\w+", sentence.lower())) is None
+
+
+@pytest.mark.parametrize("sentence", ["Comprei um abacaxi.", "O abacaxi está maduro."])
+def test_abacaxi_fruit_sentences_convert(sentence):
+    assert _equivalent("abacaxi", re.findall(r"\w+", sentence.lower())) == "ananás"
+
+
+@pytest.mark.parametrize("sentence", [
+    "Ele levou sua garota ao cinema.", "A tua garota chegou.", "A garota dele chegou.",
+    "Minha garota chegou.",
+])
+def test_garota_girlfriend_cue_groups_keep_the_word(sentence):
+    assert _equivalent("garota", re.findall(r"\w+", sentence.lower())) is None
+
+
+@pytest.mark.parametrize("sentence", [
+    "A garota chegou.", "As garotas chegaram.",
+    "Ele namora uma garota.",  # "namora" is not a cue, so the word converts
+])
+def test_garota_young_woman_sentences_convert(sentence):
+    assert _equivalent("garota", re.findall(r"\w+", sentence.lower())) == "rapariga"

@@ -47,7 +47,16 @@ The status says how many sides of a pair carry a regional label in the Priberam 
 
 ## Ruled pairs
 
-A ruled pair has a `ruling` object with the fields `by` and `quote`. `quote` is the statement of the native speaker, copied as it was given. A ruling can also have `question`, the text that says what the statement agreed to. This is needed when the statement is short, for example `agree with the 4`, which admits `videogame` to `videojogo`, `pedestre` to `peão`, `abacaxi` to `ananás` and `garota` to `rapariga`. The status `ruled` is set only on a pair that has a `ruling`.
+A ruled pair has a `ruling` object with the fields `by` and `quote`. `quote` is the statement of the native speaker, copied as it was given. A ruling can also have `question`, the text of the question that the native speaker answered. This is needed when the statement is short, for example `agree with the 4`, which answers one question about four swaps.
+
+The ruling of four swaps covers some senses only:
+
+- `videogame` to `videojogo`: all senses.
+- `pedestre` to `peão`: the person. The adjective, as in `percurso pedestre`, stays.
+- `abacaxi` to `ananás`: the fruit. The difficulty stays.
+- `garota` to `rapariga`: not in `garota de programa` and not the girlfriend.
+
+The ruling covers the direction from pt-BR to pt-PT. A pair with no `direction` also converts back, and for `videojogo` to `videogame` that is a choice of the maintainers, not part of the ruling. The status `ruled` is set only on a pair that has a `ruling`.
 
 A pair with `"direction": "br-to-pt"` converts only from pt-BR to pt-PT. `pt_to_br_map` leaves such a pair out. A pt-PT word therefore does not map back to its pt-BR form.
 
