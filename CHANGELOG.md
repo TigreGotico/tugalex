@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.11.0a1](https://github.com/TigreGotico/tugalex/tree/3.11.0a1) (2026-12-17)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.10.2a3...3.11.0a1)
+
+**Merged pull requests:**
+
+- feat: carteirista pair and irregular plurals for the variant pairs [\#164](https://github.com/TigreGotico/tugalex/pull/164) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.10.2a3](https://github.com/TigreGotico/tugalex/tree/3.10.2a3) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.10.2a2...3.10.2a3)
@@ -401,10 +409,6 @@
 ## [2.3.1a1](https://github.com/TigreGotico/tugalex/tree/2.3.1a1) (2026-11-12)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/2.3.0a1...2.3.1a1)
-
-**Merged pull requests:**
-
-- fix: drop the Lisbon reda row that stresses \[ɨ\] [\#53](https://github.com/TigreGotico/tugalex/pull/53) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [2.3.0a1](https://github.com/TigreGotico/tugalex/tree/2.3.0a1) (2026-11-05)
 
