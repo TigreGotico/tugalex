@@ -74,7 +74,7 @@ Each pair has a `br_side` and a `pt_side`. A side holds the Priberam `quote`, it
 
 ## Plurals
 
-A pair can have a `plural` object with the keys `br` and `pt`. It holds the plural of each side when the regular plural rule cannot give it. This applies to words that end in `-ão`, words with a hyphen and words that do not change in the plural.
+A pair can have a `plural` object with the keys `br` and `pt`. It holds the plural of each side when the regular plural rule cannot give it. This applies to words that end in `-ão` and words with a hyphen.
 
 A `plural_sources` object has one entry for each side. An entry has a `quote` and a `source`. It can also have a `note`, for example to say that a form is derived.
 

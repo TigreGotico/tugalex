@@ -145,11 +145,11 @@ def test_irregular_plurals(br, pt, plural_br, plural_pt):
 
 
 PLURAL_QUOTES = {
-    ("café da manhã", "br"): "Plural: cafés-da-manhã. Grafia alterada pelo Acordo Ortográfico de 1990: café da manhã.",
+    ("café da manhã", "br"): "Plural: cafés-da-manhã. […] Grafia alterada pelo Acordo Ortográfico de 1990: café da manhã.",
     ("café da manhã", "pt"): "Plural: pequenos-almoços |mó|.",
     ("caminhão", "br"): "A forma caminhões é [masculino plural de caminhão].",
     ("caminhão", "pt"): "A forma camiões é [masculino plural de camião].",
-    ("goleiro", "br"): "goleiros",
+    ("goleiro", "br"): "A forma goleiros é [masculino plural de goleiro].",
     ("goleiro", "pt"): "nome de dois géneros e de dois números",
 }
 

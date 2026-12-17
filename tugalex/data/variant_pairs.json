@@ -461,7 +461,7 @@
    },
    "plural_sources": {
     "br": {
-     "quote": "Plural: cafés-da-manhã. Grafia alterada pelo Acordo Ortográfico de 1990: café da manhã.",
+     "quote": "Plural: cafés-da-manhã. […] Grafia alterada pelo Acordo Ortográfico de 1990: café da manhã.",
      "source": {
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_café_da_manhã.html",
       "url": "https://dicionario.priberam.org/café%20da%20manhã"
@@ -547,9 +547,9 @@
    },
    "plural_sources": {
     "br": {
-     "quote": "goleiros",
+     "quote": "A forma goleiros é [masculino plural de goleiro].",
      "source": {
-      "data": "tugalex/data/listed_nouns.csv.gz"
+      "url": "https://dicionario.priberam.org/goleiros"
      }
     },
     "pt": {
