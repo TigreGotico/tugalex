@@ -950,6 +950,310 @@
      "cues_source": "editorial"
     }
    ]
+  },
+  {
+   "word": "pedestre",
+   "gender": "mf",
+   "gender_source": "Languages/Portuguese/Orthography and Dictionaries/priberam_pedestre.html: nome de dois géneros (senses 5 and 6); senses 1 to 4 are adjective de dois géneros",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "5. Pessoa que anda a pé. = PEÃO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pedestre.html",
+      "url": "https://dicionario.priberam.org/pedestre"
+     },
+     "note": "the person on foot; pt-PT uses peão. The owner ruling covers this sense only.",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {
+      "pt-PT": "peão"
+     },
+     "equivalent_gender": {
+      "pt-PT": "m"
+     },
+     "equivalent_plural": {
+      "pt-PT": "peões"
+     },
+     "equivalent_source": {
+      "ruling": {
+       "by": "repository owner, native pt-PT speaker",
+       "quote": "agree with the 4",
+       "question": "do these four pt-BR to pt-PT swaps hold? Priberam lists each pair as synonyms with no country label, so I need your ruling, as for sorvete → gelado: (1) videogame → videojogo, (2) pedestre (the person, not percurso pedestre) → peão, (3) abacaxi → ananás, (4) garota → rapariga. My recommendation: yes to 1 and 2. For 3, yes only if abacaxi is not also the everyday word for one kind of the fruit in Portugal. For 4, yes except garota de programa and the \"girlfriend\" sense."
+      },
+      "quote": "Pessoa que anda a pé. = PEÃO",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pedestre.html",
+      "url": "https://dicionario.priberam.org/pedestre"
+     },
+     "equivalent_plural_source": {
+      "quote": "Plural: peões.",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_peão.html",
+      "url": "https://dicionario.priberam.org/peão"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "3. Que se faz a pé (ex.: percurso pedestre ). = PEDONAL",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pedestre.html",
+      "url": "https://dicionario.priberam.org/pedestre"
+     },
+     "note": "the adjective, the same word in both variants; no equivalent. The cues are editorial: a cue word anywhere in the sentence keeps the word, including in a sentence that names a person.",
+     "lect": "both",
+     "cues": [
+      "percurso",
+      "percursos",
+      "passeio",
+      "passeios",
+      "corrida",
+      "corridas",
+      "estátua",
+      "estátuas",
+      "trilho",
+      "trilhos",
+      "trilha",
+      "trilhas",
+      "ponte",
+      "pontes",
+      "prosa",
+      "faixa",
+      "faixas",
+      "via",
+      "vias",
+      "zona",
+      "zonas",
+      "rota",
+      "rotas",
+      "acesso",
+      "acessos",
+      "caminho",
+      "caminhos",
+      "tráfego",
+      "tráfegos",
+      "fluxo",
+      "fluxos",
+      "circulação",
+      "circulações",
+      "travessia",
+      "travessias",
+      "caminhada",
+      "caminhadas",
+      "passagem",
+      "passagens",
+      "passarela",
+      "passarelas",
+      "calçadão",
+      "calçadões",
+      "área",
+      "áreas",
+      "circuito",
+      "circuitos",
+      "roteiro",
+      "roteiros",
+      "itinerário",
+      "itinerários",
+      "visita",
+      "visitas",
+      "excursão",
+      "excursões",
+      "mobilidade",
+      "mobilidades",
+      "turismo",
+      "viaduto",
+      "viadutos",
+      "semáforo",
+      "semáforos",
+      "maratona",
+      "maratonas",
+      "prova",
+      "provas",
+      "entrada",
+      "entradas",
+      "portão",
+      "portões",
+      "estilo",
+      "estilos",
+      "linguagem",
+      "linguagens",
+      "trajeto",
+      "trajetos",
+      "trajecto",
+      "trajectos"
+     ],
+     "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "abacaxi",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_abacaxi.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "2. Fruto dessa planta. = ANANÁS",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_abacaxi.html",
+      "url": "https://dicionario.priberam.org/abacaxi"
+     },
+     "note": "the fruit; pt-PT uses ananás",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {
+      "pt-PT": "ananás"
+     },
+     "equivalent_gender": {
+      "pt-PT": "m"
+     },
+     "equivalent_plural": {
+      "pt-PT": "ananases"
+     },
+     "equivalent_source": {
+      "ruling": {
+       "by": "repository owner, native pt-PT speaker",
+       "quote": "agree with the 4",
+       "question": "do these four pt-BR to pt-PT swaps hold? Priberam lists each pair as synonyms with no country label, so I need your ruling, as for sorvete → gelado: (1) videogame → videojogo, (2) pedestre (the person, not percurso pedestre) → peão, (3) abacaxi → ananás, (4) garota → rapariga. My recommendation: yes to 1 and 2. For 3, yes only if abacaxi is not also the everyday word for one kind of the fruit in Portugal. For 4, yes except garota de programa and the \"girlfriend\" sense."
+      },
+      "quote": "Fruto dessa planta. = ANANÁS",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_abacaxi.html",
+      "url": "https://dicionario.priberam.org/abacaxi"
+     },
+     "equivalent_plural_source": {
+      "quote": "Plural: ananases.",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_ananás.html",
+      "url": "https://dicionario.priberam.org/ananás"
+     }
+    },
+    {
+     "region_label": "BR regional",
+     "quote": "4. [Brasil] Dificuldade, problema.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_abacaxi.html",
+      "url": "https://dicionario.priberam.org/abacaxi"
+     },
+     "note": "figurative senses 3 and 4 and descascar um abacaxi (to solve a difficulty); the word stays, an editorial limit that the ruling does not state. A cue word keeps the word also in a literal sentence about peeling the fruit.",
+     "lect": "pt-BR",
+     "cues": [
+      "descascar",
+      "descascando",
+      "descascou",
+      "descascamos",
+      "descascam",
+      "descascaram",
+      "descascaria",
+      "descasque",
+      "descasquei",
+      "descascado",
+      "problema",
+      "problemas",
+      "descasca",
+      "descasco",
+      "descascas",
+      "descascava",
+      "descascavam",
+      "descasquem",
+      "descascasse",
+      "descascassem",
+      "descascará",
+      "descascarão",
+      "descascariam",
+      "descascarei",
+      "descascaremos",
+      "descascada",
+      "descascarem",
+      "descascarmos",
+      "descasquemos",
+      "descascávamos",
+      "resolver",
+      "resolvendo",
+      "resolveu",
+      "resolvi",
+      "resolvemos",
+      "resolveram",
+      "resolve",
+      "resolvo",
+      "resolvia",
+      "resolvido",
+      "resolva",
+      "resolverá"
+     ],
+     "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "garota",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "2. Jovem do sexo feminino. = MENINA",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html",
+      "url": "https://dicionario.priberam.org/garota"
+     },
+     "note": "the young woman; sense 1, a female child, is also = MENINA. Priberam does not name rapariga here: the equivalent rests on the ruling alone.",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {
+      "pt-PT": "rapariga"
+     },
+     "equivalent_gender": {
+      "pt-PT": "f"
+     },
+     "equivalent_source": {
+      "ruling": {
+       "by": "repository owner, native pt-PT speaker",
+       "quote": "agree with the 4",
+       "question": "do these four pt-BR to pt-PT swaps hold? Priberam lists each pair as synonyms with no country label, so I need your ruling, as for sorvete → gelado: (1) videogame → videojogo, (2) pedestre (the person, not percurso pedestre) → peão, (3) abacaxi → ananás, (4) garota → rapariga. My recommendation: yes to 1 and 2. For 3, yes only if abacaxi is not also the everyday word for one kind of the fruit in Portugal. For 4, yes except garota de programa and the \"girlfriend\" sense."
+      }
+     }
+    },
+    {
+     "region_label": "BR regional",
+     "quote": "garota de programa • [Brasil] Mulher ou jovem que vende os seus serviços sexuais sem se expor na rua, geralmente com negociação ou marcação.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html",
+      "url": "https://dicionario.priberam.org/garota"
+     },
+     "note": "garota de programa; the word stays",
+     "lect": "pt-BR",
+     "cues": [
+      "programa",
+      "programas"
+     ],
+     "cues_source": "editorial"
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "3. Pessoa do sexo feminino com quem se namora. = NAMORADA, PEQUENA",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html",
+      "url": "https://dicionario.priberam.org/garota"
+     },
+     "note": "the girlfriend; the word stays. The cues minha, sua, tua and dele also keep the word in other sentences, for example about a daughter.",
+     "lect": "pt-BR",
+     "cues": [
+      "namorar",
+      "namorando",
+      "namorei",
+      "namorou",
+      "namoramos",
+      "namoram",
+      "namoro",
+      "namorado",
+      "namorados",
+      "namorada",
+      "namoradas",
+      "minha",
+      "sua",
+      "tua",
+      "dele"
+     ],
+     "cues_source": "editorial"
+    }
+   ]
   }
  ]
 }

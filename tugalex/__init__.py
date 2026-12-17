@@ -238,6 +238,17 @@ def false_friend_equivalent(word: str, source: str, target: str,
     return None if sense is None else sense.get("equivalent", {}).get(target)
 
 
+def false_friend_equivalent_plural(word: str, source: str, target: str,
+                                   context: Iterable[str] = ()) -> Optional[str]:
+    """
+    The stored plural of the ``target`` equivalent that ``false_friend_equivalent`` picks, or None.
+
+    A sense has an ``equivalent_plural`` only when the regular plural rule cannot give it ("peão" has "peões").
+    """
+    sense = _false_friend_sense(word, source, context)
+    return None if sense is None else sense.get("equivalent_plural", {}).get(target)
+
+
 def false_friend_gender(word: str, source: str, target: str,
                         context: Iterable[str] = ()) -> Tuple[Optional[str], Optional[str]]:
     """The gender of ``word`` and of its ``target`` equivalent, for the sense that ``false_friend_equivalent`` picks.

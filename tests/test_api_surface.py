@@ -27,7 +27,9 @@ def test_public_names_of_the_module():
     assert public >= {"TugaLexicon", "suffix_noun_gender", "NOUN_GENDER_SUFFIXES",
                       "NOUN_GENDER_PATH", "LISTED_NOUNS_PATH", "GIVEN_NAMES_PATH", "WORDLIST_PATH",
                       "VARIANT_PAIRS_PATH", "FALSE_FRIENDS_PATH", "variant_pairs",
-                      "br_to_pt_map", "pt_to_br_map", "false_friends"}
+                      "br_to_pt_map", "pt_to_br_map", "false_friends", "false_friend_equivalent",
+                      "false_friend_gender",
+                      "false_friend_equivalent_plural"}
     for removed in ("REGIONAL_DICT_PATH", "DICTIONARY_REMOVAL_VERSION", "SPELLING_REMOVAL_VERSION",
                     "IPA_MAP", "SYLLABLE_MAP", "WORD_REPLACEMENT_MAP"):
         assert not hasattr(tugalex, removed), removed

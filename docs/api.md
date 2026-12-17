@@ -156,18 +156,19 @@ These module functions read `tugalex/data/variant_pairs.json` and `tugalex/data/
 | `pt_to_br_map(status=...)` | A dict from a European word to the list of its Brazilian forms |
 | `false_friends()` | A dict from a word to the list of its senses |
 | `false_friend_equivalent(word, source, target, context=())` | The word of the `target` variety for the sense that `source` means, or `None` |
+| `false_friend_equivalent_plural(word, source, target, context=())` | The stored plural of the `target` equivalent for that sense, or `None` |
 | `false_friend_gender(word, source, target, context=())` | The gender of `word` and of its `target` equivalent for that sense. Each value is `m`, `f`, `mf` or `None`. The result is `(None, None)` when there is no equivalent. |
 
 ```python
 >>> from tugalex import br_to_pt_map, false_friends, pt_to_br_map, variant_pairs
 >>> len(variant_pairs()), len(variant_pairs(("unlabelled",)))
-(22, 4)
+(23, 4)
 >>> br_to_pt_map()["ônibus"]
 ['autocarro']
 >>> pt_to_br_map()["comboio"]
 ['trem']
 >>> sorted(false_friends())[:3]
-['apelido', 'arquivo', 'banheiro']
+['abacaxi', 'apelido', 'arquivo']
 ```
 
 ## Module constants

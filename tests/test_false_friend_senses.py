@@ -488,8 +488,7 @@ def test_every_ruling_quote_is_the_owner_sentence():
     quotes += [sense["equivalent_source"]["ruling"]["quote"]
                for senses in false_friends().values() for sense in senses
                if "ruling" in sense.get("equivalent_source", {})]
-    assert len(quotes) == 3
-    assert set(quotes) == {RULING}
+    assert sorted(quotes) == ["agree with the 4"] * 4 + [RULING] * 3
 
 
 @pytest.mark.parametrize("context", [
