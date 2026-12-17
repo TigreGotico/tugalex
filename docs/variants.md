@@ -8,7 +8,7 @@ verify: d=$(mktemp -d) && sed '/^```/d' docs/variants.md > $d/v.txt && python -I
 see: `api.md`, `datasets.md`, `index.md`
 -->
 
-TugaLex lists 25 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 24 words whose meaning differs between the two, for example `rapariga`. Each side of a pair quotes its entry in the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
+TugaLex lists 26 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 24 words whose meaning differs between the two, for example `rapariga`. Each side of a pair quotes its entry in the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
 
 ## Look up a pair
 
@@ -28,7 +28,7 @@ The status says how many sides of a pair carry a regional label in the Priberam 
 
 | Status | Meaning | Pairs |
 | --- | --- | ---: |
-| `supported` | The entry of each side carries its label, `[Brasil]` or `[Portugal]` | 9 |
+| `supported` | The entry of each side carries its label, `[Brasil]` or `[Portugal]` | 10 |
 | `partial` | The entry of one side carries its label | 10 |
 | `ruled` | A native pt-PT ruling admits the pair. Neither entry carries a label. See [Ruled pairs](#ruled-pairs) | 2 |
 | `unlabelled` | Neither entry carries a label | 4 |
@@ -38,7 +38,7 @@ The status says how many sides of a pair carry a regional label in the Priberam 
 ```python
 >>> from tugalex import br_to_pt_map, variant_pairs
 >>> len(variant_pairs()), len(variant_pairs(("unlabelled",)))
-(21, 4)
+(22, 4)
 >>> br_to_pt_map()["sorvete"]
 ['gelado']
 >>> br_to_pt_map(("unlabelled",))["açougue"]
@@ -74,7 +74,9 @@ Each pair has a `br_side` and a `pt_side`. A side holds the Priberam `quote`, it
 
 ## Plurals
 
-A pair can have a `plural` object with the keys `br` and `pt`. It holds the plural of each side when the regular plural rule cannot give it, for example when the word ends in `-ão` or has a hyphen. A `plural_sources` object has one entry for each side, with a `quote` and a `source`.
+A pair can have a `plural` object with the keys `br` and `pt`. It holds the plural of each side when the regular plural rule cannot give it. This applies to words that end in `-ão`, words with a hyphen and words that do not change in the plural.
+
+A `plural_sources` object has one entry for each side. An entry has a `quote` and a `source`. It can also have a `note`, for example to say that a form is derived.
 
 ```python
 >>> from tugalex import variant_pairs

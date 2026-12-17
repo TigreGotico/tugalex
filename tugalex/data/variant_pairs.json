@@ -461,14 +461,15 @@
    },
    "plural_sources": {
     "br": {
-     "quote": "Plural: cafés-da-manhã . Plural: cafés-da-manhã. Secção de palavras relacionadas Grafia no Brasil: café da manhã . Grafia alterada pelo Acordo Ortográfico de 1990: café da manhã . Grafia anterior ao Acordo Ortográfico de 1990: café-da-manhã.",
+     "quote": "Plural: cafés-da-manhã. Grafia alterada pelo Acordo Ortográfico de 1990: café da manhã.",
      "source": {
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_café_da_manhã.html",
       "url": "https://dicionario.priberam.org/café%20da%20manhã"
-     }
+     },
+     "note": "The form is derived. The page prints the plural only with hyphens, cafés-da-manhã, and its 1990 spelling of the singular has none."
     },
     "pt": {
-     "quote": "Plural: pequenos-almoços |mô|.",
+     "quote": "Plural: pequenos-almoços |mó|.",
      "source": {
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pequeno-almoço.html",
       "url": "https://dicionario.priberam.org/pequeno-almoço"
@@ -503,19 +504,19 @@
    },
    "plural_sources": {
     "br": {
-     "quote": "Significado de caminhões - Dicionário Priberam da Língua Portuguesa",
+     "quote": "A forma caminhões é [masculino plural de caminhão].",
      "source": {
       "url": "https://dicionario.priberam.org/caminhões"
      },
-     "note": "The query caminhões opens the entry caminhão 2, [Brasil]."
+     "note": "The page opens caminhão 1 and caminhão 2. The pair uses the [Brasil] truck sense of caminhão 2."
     },
     "pt": {
-     "quote": "Significado de camiões - Dicionário Priberam da Língua Portuguesa",
+     "quote": "A forma camiões é [masculino plural de camião].",
      "source": {
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam-gender-pt-PT/priberam-gender-pt-PT_camiões.html",
       "url": "https://dicionario.priberam.org/camiões"
      },
-     "note": "The query camiões opens the entry camião, nome masculino."
+     "note": "The page of camiões opens the entry camião, nome masculino."
     }
    },
    "br_side": {
@@ -540,6 +541,26 @@
    "pt": "guarda-redes",
    "pos": "nome masculino / nome de dois géneros",
    "status": "partial",
+   "plural": {
+    "br": "goleiros",
+    "pt": "guarda-redes"
+   },
+   "plural_sources": {
+    "br": {
+     "quote": "goleiros",
+     "source": {
+      "data": "tugalex/data/listed_nouns.csv.gz"
+     }
+    },
+    "pt": {
+     "quote": "nome de dois géneros e de dois números",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_guarda-redes.html",
+      "url": "https://dicionario.priberam.org/guarda-redes"
+     },
+     "note": "A noun of two numbers has the same form in the plural as in the singular."
+    }
+   },
    "br_side": {
     "quote": "[Brasil] Jogador que, em alguns desportos (andebol, futebol, hóquei, etc.), tem por missão impedir a entrada da bola na baliza.",
     "source": {
@@ -584,11 +605,34 @@
    "pt": "carteirista",
    "pos": "loc. nominal / nome de dois géneros",
    "status": "supported",
+   "direction": "br-to-pt",
    "br_side": {
     "quote": "[Brasil, Informal] Indivíduo que rouba carteiras. [Equivalente no português de Portugal: carteirista.]",
     "source": {
      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_batedor_de_carteiras.html",
      "url": "https://dicionario.priberam.org/batedor%20de%20carteiras"
+    },
+    "labelled": true
+   },
+   "pt_side": {
+    "quote": "[Portugal] Que ou quem é ladrão de carteiras. [Equivalente no português do Brasil: punguista.]",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_carteirista.html",
+     "url": "https://dicionario.priberam.org/carteirista"
+    },
+    "labelled": true
+   }
+  },
+  {
+   "br": "punguista",
+   "pt": "carteirista",
+   "pos": "nome de dois géneros",
+   "status": "supported",
+   "br_side": {
+    "quote": "[Brasil, Informal] Que ou quem é ladrão de carteiras. [Equivalente no português de Portugal: carteirista.]",
+    "source": {
+     "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_punguista.html",
+     "url": "https://dicionario.priberam.org/punguista"
     },
     "labelled": true
    },

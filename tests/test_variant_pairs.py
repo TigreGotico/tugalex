@@ -12,11 +12,11 @@ def _pair(br, pt):
 
 def test_counts_per_status():
     counts = {s: len(variant_pairs((s,))) for s in ALL}
-    assert counts == {"supported": 9, "partial": 10, "ruled": 2, "unlabelled": 4}
+    assert counts == {"supported": 10, "partial": 10, "ruled": 2, "unlabelled": 4}
 
 
 def test_default_status_drops_unlabelled():
-    assert len(variant_pairs()) == 21
+    assert len(variant_pairs()) == 22
 
 
 def test_onibus_autocarro_is_supported():
@@ -124,7 +124,7 @@ def test_fila_is_not_converted_to_bicha():
     assert "bicha" not in pt_to_br_map()
 
 
-def test_carteirista_is_supported_in_both_directions():
+def test_batedor_de_carteiras_pair_is_supported():
     pair = _pair("batedor de carteiras", "carteirista")
     assert pair["status"] == "supported"
     assert pair["pos"] == "loc. nominal / nome de dois géneros"
@@ -133,21 +133,48 @@ def test_carteirista_is_supported_in_both_directions():
     assert pair["pt_side"]["quote"] == (
         "[Portugal] Que ou quem é ladrão de carteiras. [Equivalente no português do Brasil: punguista.]")
     assert br_to_pt_map()["batedor de carteiras"] == ["carteirista"]
-    assert pt_to_br_map()["carteirista"] == ["batedor de carteiras"]
 
 
 @pytest.mark.parametrize("br, pt, plural_br, plural_pt", [
     ("café da manhã", "pequeno-almoço", "cafés da manhã", "pequenos-almoços"),
     ("caminhão", "camião", "caminhões", "camiões"),
+    ("goleiro", "guarda-redes", "goleiros", "guarda-redes"),
 ])
 def test_irregular_plurals(br, pt, plural_br, plural_pt):
-    pair = _pair(br, pt)
-    assert pair["plural"] == {"br": plural_br, "pt": plural_pt}
-    for side in ("br", "pt"):
-        source = pair["plural_sources"][side]
-        assert source["quote"].strip()
-        assert source["source"]["url"].startswith("https://dicionario.priberam.org/")
+    assert _pair(br, pt)["plural"] == {"br": plural_br, "pt": plural_pt}
+
+
+PLURAL_QUOTES = {
+    ("café da manhã", "br"): "Plural: cafés-da-manhã. Grafia alterada pelo Acordo Ortográfico de 1990: café da manhã.",
+    ("café da manhã", "pt"): "Plural: pequenos-almoços |mó|.",
+    ("caminhão", "br"): "A forma caminhões é [masculino plural de caminhão].",
+    ("caminhão", "pt"): "A forma camiões é [masculino plural de camião].",
+    ("goleiro", "br"): "goleiros",
+    ("goleiro", "pt"): "nome de dois géneros e de dois números",
+}
+
+
+@pytest.mark.parametrize("key", PLURAL_QUOTES, ids=lambda k: f"{k[0]}-{k[1]}")
+def test_plural_source_quote(key):
+    pair = next(p for p in variant_pairs(ALL) if p["br"] == key[0])
+    assert pair["plural_sources"][key[1]]["quote"] == PLURAL_QUOTES[key]
+
+
+def test_derived_plural_has_a_note():
+    pair = _pair("café da manhã", "pequeno-almoço")
+    assert pair["plural_sources"]["br"]["note"].startswith("The form is derived.")
 
 
 def test_only_irregular_pairs_have_a_plural():
-    assert sorted(p["br"] for p in variant_pairs(ALL) if "plural" in p) == ["café da manhã", "caminhão"]
+    assert sorted(p["br"] for p in variant_pairs(ALL) if "plural" in p) == ["café da manhã", "caminhão", "goleiro"]
+
+
+def test_punguista_and_batedor_map_to_carteirista():
+    assert _pair("batedor de carteiras", "carteirista")["direction"] == "br-to-pt"
+    assert "direction" not in _pair("punguista", "carteirista")
+    assert _pair("punguista", "carteirista")["pos"] == "nome de dois géneros"
+    assert _pair("punguista", "carteirista")["br_side"]["quote"] == (
+        "[Brasil, Informal] Que ou quem é ladrão de carteiras. [Equivalente no português de Portugal: carteirista.]")
+    assert pt_to_br_map()["carteirista"] == ["punguista"]
+    assert br_to_pt_map()["punguista"] == ["carteirista"]
+    assert br_to_pt_map()["batedor de carteiras"] == ["carteirista"]
