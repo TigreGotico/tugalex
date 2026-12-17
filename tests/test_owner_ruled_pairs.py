@@ -154,7 +154,7 @@ def test_garota_equivalent_source_is_the_ruling_only():
 
 # One sentence per cue group: the cue keeps the word as written.
 @pytest.mark.parametrize("sentence", [
-    "É uma via pedestre.", "A zona pedestre fechou.", "A rota pedestre é longa.", "O acesso pedestre abriu.",
+    "É uma via pedestre.", "O trajeto pedestre é longo.", "A zona pedestre fechou.", "A rota pedestre é longa.", "O acesso pedestre abriu.",
     "O caminho pedestre acaba aqui.", "O tráfego pedestre aumentou.", "O fluxo pedestre caiu.",
     "A circulação pedestre parou.", "A travessia pedestre é segura.", "A caminhada pedestre começou.",
     "A passagem pedestre fica ali.", "A passarela pedestre caiu.", "O calçadão pedestre é novo.",
@@ -179,7 +179,8 @@ def test_pedestre_person_sentences_convert(sentence):
 
 @pytest.mark.parametrize("sentence", [
     "Ela descasca um abacaxi.", "Eu descasco o abacaxi.", "Tu descascas o abacaxi.", "Ele descascava um abacaxi.",
-    "Eles descascavam um abacaxi.", "Quero que vocês descasquem esse abacaxi.", "Se ele descascasse o abacaxi.",
+    "Eles descascavam um abacaxi.", "Quero que vocês descasquem esse abacaxi.", "É para vocês descascarem esse abacaxi.",
+    "Espero que ele resolva esse abacaxi.", "Se ele descascasse o abacaxi.",
     "Se eles descascassem o abacaxi.", "Ele descascará o abacaxi.", "Eles descascarão o abacaxi.",
     "Eles descascariam o abacaxi.", "Eu descascarei o abacaxi.", "Nós descascaremos o abacaxi.",
     "O abacaxi descascada está pronto.", "Vou resolver um abacaxi.", "Ele resolveu o abacaxi.",

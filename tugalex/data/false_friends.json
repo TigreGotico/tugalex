@@ -1074,7 +1074,11 @@
       "estilo",
       "estilos",
       "linguagem",
-      "linguagens"
+      "linguagens",
+      "trajeto",
+      "trajetos",
+      "trajecto",
+      "trajectos"
      ],
      "cues_source": "editorial"
     }
@@ -1127,7 +1131,7 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_abacaxi.html",
       "url": "https://dicionario.priberam.org/abacaxi"
      },
-     "note": "figurative senses 3 and 4 and descascar um abacaxi (to solve a difficulty); the word stays. A cue word keeps the word also in a literal sentence about peeling the fruit.",
+     "note": "figurative senses 3 and 4 and descascar um abacaxi (to solve a difficulty); the word stays, an editorial limit that the ruling does not state. A cue word keeps the word also in a literal sentence about peeling the fruit.",
      "lect": "pt-BR",
      "cues": [
       "descascar",
@@ -1156,6 +1160,10 @@
       "descascarei",
       "descascaremos",
       "descascada",
+      "descascarem",
+      "descascarmos",
+      "descasquemos",
+      "descascávamos",
       "resolver",
       "resolvendo",
       "resolveu",
@@ -1165,7 +1173,9 @@
       "resolve",
       "resolvo",
       "resolvia",
-      "resolvido"
+      "resolvido",
+      "resolva",
+      "resolverá"
      ],
      "cues_source": "editorial"
     }
@@ -1183,7 +1193,7 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html",
       "url": "https://dicionario.priberam.org/garota"
      },
-     "note": "the young woman; sense 1, a female child, is also = MENINA. pt-PT uses rapariga.",
+     "note": "the young woman; sense 1, a female child, is also = MENINA. Priberam does not name rapariga here: the equivalent rests on the ruling alone.",
      "lect": "pt-BR",
      "default": true,
      "equivalent": {
@@ -1222,7 +1232,7 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html",
       "url": "https://dicionario.priberam.org/garota"
      },
-     "note": "the girlfriend; the word stays. The cue minha also keeps the word when it means a daughter or a girl.",
+     "note": "the girlfriend; the word stays. The cues minha, sua, tua and dele also keep the word in other sentences, for example about a daughter.",
      "lect": "pt-BR",
      "cues": [
       "namorar",
