@@ -3,6 +3,7 @@ import gzip
 import importlib.util
 import itertools
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -22,7 +23,7 @@ spec.loader.exec_module(script)
 
 
 def gender(word):
-    """The rule of docs/datasets.md, with the file and without tugalex."""
+    """The code of docs/datasets.md, with the file and without tugalex."""
     if word in LISTED:
         return None if LISTED[word] == "no_gender" else LISTED[word]
     for suffix, answer in AGAINST["gender_suffixes"] + EXPORT["more_suffixes"]:
@@ -59,6 +60,14 @@ def test_the_file_gives_the_answer_that_tugalex_gives():
 ])
 def test_known_answers(word, answer):
     assert gender(word) == answer
+
+
+def test_the_documented_code_runs(monkeypatch, capsys):
+    page = (ROOT / "docs" / "datasets.md").read_text(encoding="utf-8")
+    code, answer = re.search(r"```python\n(import json\n.*?)# (\[.*?\])\n```", page, re.S).groups()
+    monkeypatch.chdir(ROOT)
+    exec(code, {})
+    assert capsys.readouterr().out.strip() == answer
 
 
 def test_each_word_is_in_one_list_and_the_page_gives_the_counts():
