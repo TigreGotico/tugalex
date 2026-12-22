@@ -227,7 +227,6 @@ def test_wiktionary_gender_errors(word, gender):
 # noun category of the Priberam entry; "histiócito" and "piracanjuba" have it
 # from Aulete and Michaelis. scripts/noun_gender_overrides.csv cites the source
 # of every corrected form.
-@pytest.mark.xfail(strict=True, reason="TigreGotico/tugalex#173")
 @pytest.mark.parametrize("word,gender", [
     ("inquisição", "f"), ("inquisições", "f"), ("comunhão", "f"), ("direção-geral", "f"),
     ("fortidão", "f"), ("micagem", "f"), ("tropicalidade", "f"), ("aterrissagens", "f"),
@@ -256,7 +255,6 @@ MASCULINE_WITH_A_FEMININE_ENDING = {
 }
 
 
-@pytest.mark.xfail(strict=True, reason="TigreGotico/tugalex#173")
 def test_a_masculine_noun_with_a_feminine_ending_is_reviewed():
     ending = re.compile("(ção|ções|dade|dades|agem|agens|idão|idões)$")
     listed = {word for word in tugalex._noun_gender_exceptions() if ending.search(word)}
@@ -266,7 +264,6 @@ def test_a_masculine_noun_with_a_feminine_ending_is_reviewed():
 
 # Priberam: "enxó" is "nome feminino no português de Portugal / nome masculino
 # no português do Brasil"; "neoplasma" and "cosmorama" are "nome masculino".
-@pytest.mark.xfail(strict=True, reason="TigreGotico/tugalex#171")
 @pytest.mark.parametrize("word,gender", [
     ("enxó", "mf"), ("enxós", "mf"),
     ("neoplasma", "m"), ("neoplasmas", "m"),
