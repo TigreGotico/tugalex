@@ -118,7 +118,7 @@ def test_equivalent_is_unchanged_for_rapariga_and_the_word_is_lower_cased():
 
 
 def test_counts():
-    assert len(false_friends()) == 27
+    assert len(false_friends()) == 29
     assert [len(false_friends()[w]) for w in WORDS] == [2, 2, 3]
     assert len(variant_pairs(("ruled",))) == 3
 

@@ -19,7 +19,7 @@ This page lists the datasets under `tugalex/data/`, says how to rebuild each one
 | `listed_nouns.csv.gz` | The listed nouns whose gender the suffix rules give right, one word per row: 52,164 rows. `TugaLexicon.listed_noun_gender` reads it. |
 | `given_names.csv.gz` | Given names with their gender: 10,387 rows. |
 | `variant_pairs.json` | 27 pt-BR and pt-PT vocabulary pairs. Each side quotes its Priberam entry. A pair can also hold irregular plurals with their sources. 10 supported, 10 partial, 3 ruled, 4 unlabelled. `variant_pairs` reads it. |
-| `false_friends.json` | 27 words with 57 senses whose meaning differs between pt-BR and pt-PT. Each sense has a quote and a source: Priberam for 52 senses, Aulete for 3 and Michaelis for 2. The file also has the lect, default, cue and equivalent fields. `false_friends`, `false_friend_equivalent`, `false_friend_equivalent_plural` and `false_friend_gender` read it. |
+| `false_friends.json` | 29 words with 62 senses whose meaning differs between pt-BR and pt-PT. Each sense has a quote and a source: Priberam for 57 senses, Aulete for 3 and Michaelis for 2. The file also has the lect, default, cue, neighbour phrase and equivalent fields. `false_friends`, `false_friend_equivalent`, `false_friend_equivalent_plural` and `false_friend_gender` read it. |
 
 ## Gender values
 

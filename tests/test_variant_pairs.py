@@ -72,8 +72,8 @@ def test_rapariga_is_a_false_friend():
 
 
 def test_false_friend_words():
-    assert len(false_friends()) == 27
-    assert sum(len(v) for v in false_friends().values()) == 57
+    assert len(false_friends()) == 29
+    assert sum(len(v) for v in false_friends().values()) == 62
     assert {"moça", "puto", "bicha", "propina", "camisola", "banheiro", "arquivo", "ficheiro",
             "lixeira", "suco"} <= set(false_friends())
 
