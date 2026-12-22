@@ -226,7 +226,8 @@ def test_wiktionary_gender_errors(word, gender):
 # The English Wiktionary gives these nouns another gender. Each gender is the
 # noun category of the Priberam entry; "histiócito" and "piracanjuba" have it
 # from Aulete and Michaelis. scripts/noun_gender_overrides.csv cites the source
-# of every corrected form.
+# of every corrected form. A noun such as "dzeta", feminine in Priberam and
+# masculine in both Aulete and Michaelis, keeps its listed gender.
 @pytest.mark.parametrize("word,gender", [
     ("inquisição", "f"), ("inquisições", "f"), ("comunhão", "f"), ("direção-geral", "f"),
     ("fortidão", "f"), ("micagem", "f"), ("tropicalidade", "f"), ("aterrissagens", "f"),
@@ -242,6 +243,7 @@ def test_noun_gender_follows_the_dictionaries(word, gender):
 # Masculine nouns with an ending that makes a noun feminine, reviewed one by
 # one: augmentatives ("cabeção"), compounds of a masculine noun ("samba-canção")
 # or of a verb ("porta-bagagem"), and "coração", "tição", "guidão" and the like.
+# "meções" is the plural that the English Wiktionary gives "mesão".
 MASCULINE_WITH_A_FEMININE_ENDING = {
     "abração", "abrações", "almoção", "almoções", "batidão", "batidões", "bidão", "bidões", "cabeção",
     "cabeções", "cabo-de-secção", "cabos-de-secção", "calção", "calções", "cação", "cações",
