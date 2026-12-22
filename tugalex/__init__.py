@@ -6,7 +6,7 @@ import re
 import unicodedata
 from collections import defaultdict
 from functools import lru_cache
-from typing import Dict, Iterable, List, Tuple, Optional
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 from tugalex import remote
 
@@ -206,14 +206,30 @@ def false_friends() -> Dict[str, List[dict]]:
     return {word: entry["senses"] for word, entry in _false_friend_entries().items()}
 
 
-def _false_friend_sense(word: str, source: str, context: Iterable[str]) -> Optional[dict]:
+def _beside(phrases: Sequence[str], words: List[str], end: bool) -> bool:
+    """Whether one of ``phrases`` stands at the start (``end`` False) or the end of ``words``."""
+    for phrase in phrases:
+        phrase_words = phrase.split()
+        size = len(phrase_words)
+        if (words[-size:] if end else words[:size]) == phrase_words:
+            return True
+    return False
+
+
+def _false_friend_sense(word: str, source: str, context: Iterable[str],
+                        before: Sequence[str], after: Sequence[str]) -> Optional[dict]:
     """The sense of ``word`` that a ``source`` reader means, or None.
 
-    The cue rule comes first. Then a default whose ``lect`` is ``source`` wins
-    over a default whose ``lect`` is ``both``.
+    A sense with a ``before`` or ``after`` phrase that stands beside the word comes first. Then the
+    cue rule. Then a default whose ``lect`` is ``source`` wins over a default whose ``lect`` is ``both``.
     """
     senses = [sense for sense in _false_friend_entries().get(word.lower(), {}).get("senses", [])
               if sense["lect"] in (source, "both")]
+    before = [item.lower() for item in before]
+    after = [item.lower() for item in after]
+    for sense in senses:
+        if _beside(sense.get("before", ()), before, True) or _beside(sense.get("after", ()), after, False):
+            return sense
     context_words = {item.lower() for item in context}
     for sense in senses:
         if context_words.intersection(sense.get("cues", ())):
@@ -227,35 +243,40 @@ def _false_friend_sense(word: str, source: str, context: Iterable[str]) -> Optio
     return None
 
 
-def false_friend_equivalent(word: str, source: str, target: str,
-                            context: Iterable[str] = ()) -> Optional[str]:
+def false_friend_equivalent(word: str, source: str, target: str, context: Iterable[str] = (),
+                            *, before: Sequence[str] = (), after: Sequence[str] = ()) -> Optional[str]:
     """
     The ``target`` word for the sense of ``word`` that a ``source`` reader means, or None.
 
-    A sense whose ``cues`` occur in ``context`` wins; otherwise the default sense applies.
+    ``before`` and ``after`` are the words on each side of ``word``, in text order, up to the nearest
+    punctuation: ``before[-1]`` and ``after[0]`` are the direct neighbours. A sense whose ``before`` or
+    ``after`` phrase stands beside the word wins. Otherwise a sense whose ``cues`` occur in ``context``
+    wins; otherwise the default sense applies.
     """
-    sense = _false_friend_sense(word, source, context)
+    sense = _false_friend_sense(word, source, context, before, after)
     return None if sense is None else sense.get("equivalent", {}).get(target)
 
 
-def false_friend_equivalent_plural(word: str, source: str, target: str,
-                                   context: Iterable[str] = ()) -> Optional[str]:
+def false_friend_equivalent_plural(word: str, source: str, target: str, context: Iterable[str] = (),
+                                   *, before: Sequence[str] = (), after: Sequence[str] = ()) -> Optional[str]:
     """
     The stored plural of the ``target`` equivalent that ``false_friend_equivalent`` picks, or None.
 
     A sense has an ``equivalent_plural`` only when the regular plural rule cannot give it ("peão" has "peões").
+    ``before`` and ``after`` select the sense as in ``false_friend_equivalent``.
     """
-    sense = _false_friend_sense(word, source, context)
+    sense = _false_friend_sense(word, source, context, before, after)
     return None if sense is None else sense.get("equivalent_plural", {}).get(target)
 
 
-def false_friend_gender(word: str, source: str, target: str,
-                        context: Iterable[str] = ()) -> Tuple[Optional[str], Optional[str]]:
+def false_friend_gender(word: str, source: str, target: str, context: Iterable[str] = (),
+                        *, before: Sequence[str] = (), after: Sequence[str] = ()) -> Tuple[Optional[str], Optional[str]]:
     """The gender of ``word`` and of its ``target`` equivalent, for the sense that ``false_friend_equivalent`` picks.
 
     Each element is "m", "f", "mf" or None; the pair is (None, None) when that sense has no ``target`` equivalent.
+    ``before`` and ``after`` select the sense as in ``false_friend_equivalent``.
     """
-    sense = _false_friend_sense(word, source, context)
+    sense = _false_friend_sense(word, source, context, before, after)
     if sense is None or target not in sense.get("equivalent", {}):
         return None, None
     entry = _false_friend_entries()[word.lower()]

@@ -8,7 +8,7 @@ verify: d=$(mktemp -d) && sed '/^```/d' docs/variants.md > $d/v.txt && python -I
 see: `api.md`, `datasets.md`, `index.md`
 -->
 
-TugaLex lists 27 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 27 words whose meaning differs between the two, for example `rapariga`. Each side of a pair quotes its entry in the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
+TugaLex lists 27 word pairs that differ between Brazilian and European Portuguese, for example `ônibus` and `autocarro`. It also lists 29 words whose meaning differs between the two, for example `rapariga`. Each side of a pair quotes its entry in the Dicionário Priberam da Língua Portuguesa. Grammar differences are not in scope.
 
 ## Look up a pair
 
@@ -101,7 +101,7 @@ A `plural_sources` object has one entry for each side. An entry has a `quote` an
 ```python
 >>> from tugalex import false_friends
 >>> sorted(false_friends())
-['abacaxi', 'apelido', 'arquivo', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'ficheiro', 'garota', 'grosso', 'legal', 'lixeira', 'moça', 'passadeira', 'pedestre', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato', 'rojão', 'salvar', 'suco', 'tela']
+['abacaxi', 'apelido', 'arquivo', 'banheiro', 'bicha', 'broche', 'camisola', 'cueca', 'esquisito', 'ficheiro', 'garota', 'gelado', 'grosso', 'legal', 'lixeira', 'moça', 'passadeira', 'pedestre', 'peixe', 'pica', 'propina', 'puto', 'rapariga', 'rato', 'rojão', 'salvar', 'suco', 'sumo', 'tela']
 >>> [sense["note"] for sense in false_friends()["propina"]]
 ['pt-PT usage: tuition fee', 'pt-BR: bribe']
 ```
@@ -113,6 +113,7 @@ Each sense can also carry these optional fields.
 | `lect` | `pt-PT`, `pt-BR` or `both`. The variety in which the sense is current. |
 | `default` | `true` on the one sense that is the frequent reading of the word in a lect. A lect has at most one default per word. |
 | `cues` | Lower-case words that select the sense when they occur in the context. `cues_source` is `editorial`, because a person chose the cues. |
+| `before`, `after` | Lower-case phrases that select the sense when they stand directly beside the word. See [Neighbour phrases](#neighbour-phrases). `cues_source` is `editorial` for these lists too. |
 | `equivalent` | The word that a reader of the other variety uses for this sense, for example `{"pt-BR": "moça"}`. A sense with no sourced equivalent has no `equivalent` key. |
 | `equivalent_source` | The `quote` that supports the equivalent, with the `papers` and `url` of its entry. When no dictionary gives the equivalent, this field holds a `ruling` object with `by` and `quote`, as on a ruled pair. |
 | `equivalent_plural` | The plural of each `equivalent` word, keyed by the same lect, when the plural rule of a converter cannot derive it, for example `{"pt-PT": "peões"}`. `equivalent_plural_source` holds its `quote`, `papers` and `url`. |
@@ -120,9 +121,9 @@ Each sense can also carry these optional fields.
 
 Each word also has `gender`, the gender of the headword as a noun: `m`, `f` or `mf`. `gender_source` names the gender table or the saved page that gives it. A word that is an adjective in its senses has no `gender`. A verb has no `gender` either. Its entry has `pos` set to `verb`, and no other entry has a `pos`.
 
-`false_friend_equivalent(word, source, target, context=())` returns the equivalent for a converter. It picks the sense that the `source` lect covers.
+`false_friend_equivalent(word, source, target, context=(), *, before=(), after=())` returns the equivalent for a converter. It picks the sense that the `source` lect covers.
 
-The first such sense whose cues occur in `context` is chosen. Without one, the default for `source` is chosen. A default whose `lect` is `source` wins over a default whose `lect` is `both`. The function returns the equivalent for `target`, or `None` when no sense applies or the sense has none. The word and the context words are compared in lower case.
+The first such sense with a neighbour phrase that stands beside the word is chosen. Without one, the first such sense whose cues occur in `context` is chosen. Without one, the default for `source` is chosen. A default whose `lect` is `source` wins over a default whose `lect` is `both`. The function returns the equivalent for `target`, or `None` when no sense applies or the sense has none. The word and the context words are compared in lower case.
 
 ```python
 >>> from tugalex import false_friend_equivalent
@@ -138,7 +139,7 @@ True
 True
 ```
 
-`false_friend_equivalent_plural(word, source, target, context=())` returns the `equivalent_plural` of the same sense, or `None` when the sense has none. It selects the sense in the same way as `false_friend_equivalent`.
+`false_friend_equivalent_plural(word, source, target, context=(), *, before=(), after=())` returns the `equivalent_plural` of the same sense, or `None` when the sense has none. It selects the sense in the same way as `false_friend_equivalent`.
 
 ```python
 >>> from tugalex import false_friend_equivalent_plural
@@ -150,7 +151,7 @@ True
 True
 ```
 
-`false_friend_gender(word, source, target, context=())` returns the genders for the same sense. The first element is the `gender` of `word`. The second is the `equivalent_gender` of the equivalent for `target`. Each element is `m`, `f`, `mf` or `None`. The pair is `(None, None)` when the sense has no equivalent for `target`.
+`false_friend_gender(word, source, target, context=(), *, before=(), after=())` returns the genders for the same sense. The first element is the `gender` of `word`. The second is the `equivalent_gender` of the equivalent for `target`. Each element is `m`, `f`, `mf` or `None`. The pair is `(None, None)` when the sense has no equivalent for `target`.
 
 ```python
 >>> from tugalex import false_friend_gender
@@ -160,6 +161,25 @@ True
 ('f', 'mf')
 >>> false_friend_gender("propina", "pt-PT", "pt-BR")
 (None, None)
+```
+
+### Neighbour phrases
+
+A cue selects a sense wherever it occurs in the sentence. A neighbour phrase selects a sense only when it stands directly beside the word. A sense can have a `before` list and an `after` list. A phrase has one or more words, in lower case, with no punctuation. `"before": ["clicar com o"]` matches when the words before the word end with "clicar com o". `"after": ["roeu"]` matches when the words after the word start with "roeu". The phrases of one word are different on each sense.
+
+The functions take the words beside the word as the keyword arguments `before` and `after`. Each argument is a sequence of lower-case words in text order, up to the nearest punctuation mark. `before[-1]` is the word directly before the word. `after[0]` is the word directly after it. A call with neither argument gives the same result as a call without them.
+
+A sense with a matching phrase wins, in file order. Then the cue rule applies, and then the default. A word with no sense that has a phrase uses only the cue rule and the default.
+
+```python
+>>> from tugalex import false_friend_equivalent
+>>> context = ["um", "rato", "roeu", "o", "cabo", "usb"]
+>>> false_friend_equivalent("rato", "pt-PT", "pt-BR", context)
+'mouse'
+>>> false_friend_equivalent("rato", "pt-PT", "pt-BR", context, before=["um"], after=["roeu", "o", "cabo", "usb"]) is None
+True
+>>> false_friend_equivalent("rato", "pt-PT", "pt-BR", before=["clicar", "com", "o"])
+'mouse'
 ```
 
 A converter calls `false_friend_equivalent` for each word. It keeps the word when the result is `None`. It uses `false_friend_gender` to make the determiner and the adjective agree with the equivalent.

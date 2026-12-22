@@ -393,6 +393,42 @@
       "url": "https://dicionario.priberam.org/rato"
      },
      "note": "pt-PT computing sense (Priberam marks it [Informática]); pt-BR says mouse",
+     "before": [
+      "clicar com o",
+      "clique com o",
+      "cliquei com o",
+      "clicou com o",
+      "clicando com o",
+      "clicamos com o",
+      "botão direito do",
+      "botão esquerdo do",
+      "botão do",
+      "botões do",
+      "cursor do",
+      "ponteiro do",
+      "clique do",
+      "cliques do",
+      "clique no",
+      "cliques no",
+      "teclado e",
+      "teclado ou"
+     ],
+     "after": [
+      "usb",
+      "óptico",
+      "ótico",
+      "wireless",
+      "sem fio",
+      "sem fios",
+      "com fios",
+      "com roda",
+      "e teclado",
+      "e o teclado",
+      "do computador",
+      "de computador",
+      "para pc",
+      "para computador"
+     ],
      "lect": "pt-PT",
      "cues": [
       "computador",
@@ -422,6 +458,30 @@
       "url": "https://dicionario.priberam.org/rato"
      },
      "note": "rodent sense, shared by both lects; no equivalent",
+     "before": [
+      "gato e",
+      "gato e o",
+      "veneno de",
+      "dentes de",
+      "urina do",
+      "pariu um",
+      "comeu um",
+      "comeu o",
+      "comendo um",
+      "comendo o",
+      "matou o",
+      "matou um"
+     ],
+     "after": [
+      "roeu",
+      "roía",
+      "roer",
+      "roem",
+      "roeram",
+      "fugiu",
+      "correu"
+     ],
+     "cues_source": "editorial",
      "lect": "both",
      "default": true
     }
@@ -687,6 +747,39 @@
    "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html: nome masculino",
    "senses": [
     {
+     "region_label": "no regional label",
+     "quote": "Lugar ou edifício onde se guardam documentos.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
+      "url": "https://dicionario.priberam.org/arquivo"
+     },
+     "note": "archive sense, shared by both lects; no equivalent",
+     "before": [
+      "queima de"
+     ],
+     "after": [
+      "municipal",
+      "nacional",
+      "distrital",
+      "regional",
+      "histórico",
+      "público",
+      "morto",
+      "geral",
+      "central",
+      "secreto",
+      "paroquial",
+      "diocesano",
+      "arquidiocesano",
+      "da ditadura",
+      "da pide",
+      "da torre do tombo"
+     ],
+     "cues_source": "editorial",
+     "lect": "both",
+     "default": true
+    },
+    {
      "region_label": "BR",
      "quote": "Conjunto de dados gravados no suporte físico de um sistema informático. (Equivalente no português de Portugal: ficheiro.)",
      "source": {
@@ -694,6 +787,44 @@
       "url": "https://dicionario.priberam.org/arquivo"
      },
      "note": "pt-BR computing sense: data stored on a computer; the cues select it, without a cue no equivalent is returned",
+     "before": [
+      "salvei o",
+      "salve o",
+      "salvar o",
+      "salvou o",
+      "baixei o",
+      "baixe o",
+      "baixar o",
+      "anexar o",
+      "anexei o",
+      "salvei os",
+      "salve os",
+      "salvar os",
+      "baixar os",
+      "baixe os"
+     ],
+     "after": [
+      "pdf",
+      "zip",
+      "rar",
+      "mp3",
+      "mp4",
+      "txt",
+      "csv",
+      "docx",
+      "xlsx",
+      "jpg",
+      "png",
+      "exe",
+      "de texto",
+      "de áudio",
+      "de vídeo",
+      "de imagem",
+      "de configuração",
+      "em pdf",
+      "executável",
+      "compactado"
+     ],
      "lect": "pt-BR",
      "cues": [
       "computador",
@@ -720,17 +851,6 @@
       "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
       "url": "https://dicionario.priberam.org/arquivo"
      }
-    },
-    {
-     "region_label": "no regional label",
-     "quote": "Lugar ou edifício onde se guardam documentos.",
-     "source": {
-      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
-      "url": "https://dicionario.priberam.org/arquivo"
-     },
-     "note": "archive sense, shared by both lects; no equivalent",
-     "lect": "both",
-     "default": true
     }
    ]
   },
@@ -820,6 +940,21 @@
       "url": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/salvar"
      },
      "note": "pt-BR computing sense: store data on a digital medium. No dictionary gives a regional mark for this sense. The pt-BR lect comes from two Brazilian dictionaries that list the sense (Michaelis, Aulete), from the Ciberdúvidas answer and from corpus counts, not from a dictionary mark. guardar is the second pt-PT equivalent; the owner of this table, a native speaker, gives gravar as the usual form.",
+     "after": [
+      "com outro nome",
+      "em formato",
+      "em formatos",
+      "na agenda",
+      "nos favoritos",
+      "nos meus favoritos",
+      "nos meus documentos",
+      "na pasta",
+      "no disco",
+      "no pendrive",
+      "no celular",
+      "no computador",
+      "no pc"
+     ],
      "lect": "pt-BR",
      "cues": ["arquivo", "arquivos", "planilha", "planilhas", "alterações", "pdf", "docx", "xlsx", "jpg", "png", "zip", "nuvem", "pendrive", "backup", "rascunho", "download", "senha", "senhas", "configurações"],
      "cues_source": "editorial",
@@ -838,6 +973,30 @@
       "url": "https://dicionario.priberam.org/salvar"
      },
      "note": "rescue sense, shared by both lects; no equivalent",
+     "after": [
+      "vidas",
+      "a vida",
+      "as vidas",
+      "uma vida",
+      "muitas vidas",
+      "mais vidas",
+      "o mundo",
+      "o planeta",
+      "a humanidade",
+      "a terra",
+      "empregos",
+      "empresas",
+      "a economia",
+      "os bancos",
+      "a princesa",
+      "o arquivo público",
+      "o arquivo municipal",
+      "o arquivo nacional",
+      "o arquivo histórico",
+      "os arquivos da ditadura",
+      "a nuvem"
+     ],
+     "cues_source": "editorial",
      "lect": "both",
      "default": true
     }
@@ -850,12 +1009,58 @@
    "senses": [
     {
      "region_label": "no regional label",
+     "quote": "4. [Figurado, Por extensão] Local muito sujo ou com muito lixo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
+      "url": "https://dicionario.priberam.org/lixeira"
+     },
+     "note": "figurative use, the same in both variants; no equivalent",
+     "lect": "both",
+     "before": [
+      "está uma",
+      "estava uma",
+      "ficou uma",
+      "virou uma",
+      "vira uma",
+      "parece uma",
+      "parecia uma",
+      "parecendo uma"
+     ],
+     "after": [
+      "da história",
+      "da política",
+      "humana"
+     ],
+     "cues_source": "editorial"
+    },
+    {
+     "region_label": "no regional label",
      "quote": "2. Recipiente, pequeno ou médio, de vários formatos, no qual se coloca o lixo.",
      "source": {
       "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
       "url": "https://dicionario.priberam.org/lixeira"
      },
      "note": "pt-BR: the waste bin, indoors too",
+     "before": [
+      "lixo na",
+      "lixo numa",
+      "lixo em uma"
+     ],
+     "after": [
+      "da cozinha",
+      "do banheiro",
+      "do toalete",
+      "do quarto",
+      "da sala",
+      "do escritório",
+      "da garagem",
+      "da casa",
+      "de pedal",
+      "com pedal",
+      "de plástico",
+      "de reciclagem"
+     ],
+     "cues_source": "editorial",
      "lect": "pt-BR",
      "default": true,
      "equivalent": {
@@ -892,6 +1097,41 @@
       "url": "https://dicionario.priberam.org/lixeira"
      },
      "note": "pt-BR computing use of the bin sense: the place for deleted files. No saved source gives the pt-PT interface term, so the word stays.",
+     "before": [
+      "esvaziar a",
+      "esvazie a",
+      "restaurar da",
+      "restaure da",
+      "recuperar da",
+      "recupere da",
+      "excluído da",
+      "excluídos da",
+      "apagado da",
+      "apagados da",
+      "deletado da",
+      "deletados da",
+      "removido da",
+      "removidos da",
+      "arraste para a",
+      "arrastar para a",
+      "mover para a",
+      "movido para a",
+      "ícone de",
+      "ícone da"
+     ],
+     "after": [
+      "do windows",
+      "do computador",
+      "do sistema",
+      "do mac",
+      "do drive",
+      "do google drive",
+      "do gmail",
+      "do email",
+      "do outlook",
+      "do desktop",
+      "do celular"
+     ],
      "lect": "pt-BR",
      "cues": ["computador", "arquivo", "arquivos", "esvaziar", "esvazie", "restaurar", "restaure", "windows", "desktop", "e-mail", "email"],
      "cues_source": "editorial"
@@ -911,6 +1151,54 @@
       "url": "https://dicionario.priberam.org/suco"
      },
      "note": "pt-BR: the drink, fruit or vegetable juice. No dictionary gives a regional mark; the owner of this table, a native pt-PT speaker, rules that pt-PT uses sumo for the drink.",
+     "before": [
+      "copo de",
+      "copos de",
+      "garrafa de",
+      "garrafas de",
+      "jarra de",
+      "jarras de",
+      "tomou um",
+      "tomar um",
+      "tomei um",
+      "bebeu um",
+      "bebi um",
+      "beber um",
+      "pediu um",
+      "está tomando",
+      "está bebendo",
+      "você bebe"
+     ],
+     "after": [
+      "de laranja",
+      "de limão",
+      "de limões",
+      "de uva",
+      "de uvas",
+      "de maçã",
+      "de maçãs",
+      "de fruta",
+      "de frutas",
+      "de tomate",
+      "de maracujá",
+      "de cenoura",
+      "de caju",
+      "de açaí",
+      "de abacaxi",
+      "de groselha",
+      "de graviola",
+      "de goiaba",
+      "de manga",
+      "de melancia",
+      "de morango",
+      "de beterraba",
+      "de romã",
+      "de toranja",
+      "natural",
+      "naturais",
+      "de caixinha"
+     ],
+     "cues_source": "editorial",
      "lect": "pt-BR",
      "default": true,
      "equivalent": {
@@ -933,6 +1221,18 @@
       "url": "https://dicionario.priberam.org/suco"
      },
      "note": "physiology term, the same in both variants; no equivalent",
+     "after": [
+      "gástrico",
+      "gástricos",
+      "intestinal",
+      "intestinais",
+      "pancreático",
+      "pancreáticos",
+      "digestivo",
+      "digestivos",
+      "entérico",
+      "biliar"
+     ],
      "lect": "both",
      "cues": [
       "gástrico",
@@ -999,6 +1299,69 @@
       "url": "https://dicionario.priberam.org/pedestre"
      },
      "note": "the adjective, the same word in both variants; no equivalent. The cues are editorial: a cue word anywhere in the sentence keeps the word, including in a sentence that names a person.",
+     "before": [
+      "percurso",
+      "percursos",
+      "passeio",
+      "passeios",
+      "trilho",
+      "trilhos",
+      "trilha",
+      "trilhas",
+      "caminho",
+      "caminhos",
+      "circuito",
+      "circuitos",
+      "rota",
+      "rotas",
+      "roteiro",
+      "roteiros",
+      "via",
+      "vias",
+      "rua",
+      "ruas",
+      "avenida",
+      "avenidas",
+      "praça",
+      "praças",
+      "espaço",
+      "espaços",
+      "zona",
+      "zonas",
+      "área",
+      "áreas",
+      "passagem",
+      "passagens",
+      "passarela",
+      "passarelas",
+      "travessia",
+      "travessias",
+      "faixa",
+      "faixas",
+      "calçada",
+      "calçadas",
+      "calçadão",
+      "calçadões",
+      "ponte",
+      "pontes",
+      "túnel",
+      "túneis",
+      "trânsito",
+      "tráfego",
+      "circulação",
+      "circulações",
+      "acesso",
+      "acessos",
+      "orientação",
+      "atividade",
+      "atividades",
+      "prova",
+      "provas",
+      "caminhada",
+      "caminhadas",
+      "estátua",
+      "estátuas"
+     ],
      "lect": "both",
      "cues": [
       "percurso",
@@ -1252,6 +1615,142 @@
       "dele"
      ],
      "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "gelado",
+   "gender": "m",
+   "gender_source": "Languages/Portuguese/Orthography and Dictionaries/priberam_gelado.html: nome masculino (senses 7 and 8)",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "1. Coberto de gelo; muito frio.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_gelado.html",
+      "url": "https://dicionario.priberam.org/gelado"
+     },
+     "note": "the adjective (chá gelado, vento gelado), the same in both variants; no equivalent. The word stays unless a neighbour phrase proves the noun.",
+     "lect": "both",
+     "default": true
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "7. Sobremesa congelada, doce e aromatizada, feita geralmente de água, leite ou sumo de frutas. = SORVETE",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_gelado.html",
+      "url": "https://dicionario.priberam.org/gelado"
+     },
+     "note": "the noun, ice cream: pt-BR says sorvete. Only a neighbour phrase that needs the noun selects this sense, because the adjective has the same form.",
+     "lect": "pt-PT",
+     "before": [
+      "bola de",
+      "bolas de",
+      "cone de",
+      "cones de",
+      "colher de",
+      "balde de",
+      "embalagem de",
+      "porção de",
+      "fábrica de",
+      "fábricas de",
+      "fabricantes de",
+      "máquina de",
+      "máquinas de",
+      "formas de",
+      "fila de",
+      "consumo de",
+      "produção de",
+      "indústria dos",
+      "mundo dos",
+      "comer um",
+      "comer o",
+      "comer os",
+      "comi um",
+      "comeu um",
+      "comprar um",
+      "comprei um",
+      "quero um",
+      "gostaria de um",
+      "lamber um",
+      "lambam um",
+      "experimentar um",
+      "partilhar o meu"
+     ],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "sorvete"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "Sobremesa congelada, doce e aromatizada, feita geralmente de água, leite ou sumo de frutas. = SORVETE",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_gelado.html",
+      "url": "https://dicionario.priberam.org/gelado"
+     }
+    }
+   ]
+  },
+  {
+   "word": "sumo",
+   "gender": "m",
+   "gender_source": "Languages/Portuguese/Orthography and Dictionaries/priberam_sumo.html: nome masculino (sumo 2, sense 1)",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "4. Muito grande (ex.: assunto de suma importância; fala com suma elegância; missão de suma responsabilidade; suma relevância de uma decisão ). = ELEVADO, EXTREMO, MÁXIMO, SUPREMO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_sumo.html",
+      "url": "https://dicionario.priberam.org/sumo"
+     },
+     "note": "the adjective (sumo pontífice, de sumo interesse), the same in both variants. The noun for the highest point and the sport (pt-BR sumô) stay too; no equivalent. The word stays unless a neighbour phrase proves the drink.",
+     "lect": "both",
+     "default": true
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "1. Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUCO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_sumo.html",
+      "url": "https://dicionario.priberam.org/sumo"
+     },
+     "note": "the drink or the juice of a fruit: pt-BR says suco. Only a neighbour phrase that needs the drink selects this sense, because the adjective and the sport have the same form.",
+     "lect": "pt-PT",
+     "before": [
+      "copo de",
+      "copos de",
+      "garrafa de",
+      "garrafas de",
+      "pacote de",
+      "pacotes de",
+      "jarro de",
+      "jarros de"
+     ],
+     "after": [
+      "de laranja",
+      "de limão",
+      "de uva",
+      "de uvas",
+      "de maçã",
+      "de pera",
+      "de fruta",
+      "de frutas",
+      "de frutos",
+      "de maracujá",
+      "de melancia",
+      "de ananás",
+      "de romã",
+      "de alperce",
+      "de pêssego",
+      "de arando",
+      "natural",
+      "naturais"
+     ],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "suco"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "1. Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUCO",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_sumo.html",
+      "url": "https://dicionario.priberam.org/sumo"
+     }
     }
    ]
   }

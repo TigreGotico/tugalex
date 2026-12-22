@@ -6,7 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from tugalex import FALSE_FRIENDS_PATH, false_friend_equivalent, false_friend_gender, false_friends
+from tugalex import (FALSE_FRIENDS_PATH, false_friend_equivalent, false_friend_equivalent_plural, false_friend_gender,
+                     false_friends)
 
 PAPERS = Path.home() / "Vault" / "TigreGotico" / "Papers"
 LECTS = ("pt-PT", "pt-BR")
@@ -46,8 +47,25 @@ def test_cues_are_lower_case_and_marked_editorial(item):
     word, sense = item
     cues = sense.get("cues", [])
     assert all(cue == cue.lower() and cue.strip() for cue in cues), word
-    assert ("cues_source" in sense) == bool(cues), word
+    lists = bool(cues or sense.get("before") or sense.get("after"))
+    assert ("cues_source" in sense) == lists, word
     assert sense.get("cues_source", "editorial") == "editorial", word
+
+
+@pytest.mark.parametrize("item", _senses(), ids=_id)
+def test_neighbour_phrases_are_lower_case_words(item):
+    word, sense = item
+    for side in ("before", "after"):
+        for phrase in sense.get(side, []):
+            assert re.fullmatch(r"\w+( \w+)*", phrase), (word, phrase)
+            assert phrase == phrase.lower(), (word, phrase)
+
+
+@pytest.mark.parametrize("word", sorted(false_friends()))
+@pytest.mark.parametrize("side", ["before", "after"])
+def test_neighbour_phrase_is_on_one_sense_of_a_word(word, side):
+    phrases = [phrase for sense in false_friends()[word] for phrase in sense.get(side, [])]
+    assert len(phrases) == len(set(phrases)), word
 
 
 @pytest.mark.parametrize("item", _senses(), ids=_id)
@@ -473,7 +491,7 @@ def test_suco_gastrico_cue_selects_the_physiology_sense():
     assert false_friend_equivalent("suco", "pt-BR", "pt-PT", ["o", "suco", "gástrico"]) is None
 
 
-def test_suco_pt_pt_has_no_equivalent_and_sumo_is_not_an_entry():
+def test_suco_pt_pt_has_no_equivalent_and_sumo_alone_stays():
     assert false_friend_equivalent("suco", "pt-PT", "pt-BR") is None
     assert false_friend_equivalent("sumo", "pt-PT", "pt-BR") is None
 
@@ -510,3 +528,224 @@ def test_lixeira_kitchen_bin_still_converts():
 @pytest.mark.parametrize("cue", ["entérico", "biliar", "estômago"])
 def test_suco_more_physiology_cues(cue):
     assert false_friend_equivalent("suco", "pt-BR", "pt-PT", ["o", "suco", cue]) is None
+
+
+PT_BR, PT_PT = "pt-BR", "pt-PT"
+
+
+def _equivalent(word, source, target, sentence, before, after):
+    """The equivalent for the sentence given with its neighbour words; the sentence words are the cue context."""
+    return false_friend_equivalent(word, source, target, _words(sentence), before=before, after=after)
+
+
+@pytest.mark.parametrize("sentence, before, after", [
+    ("A rua pedestre", ["a", "rua"], []),
+    ("ruas pedestres", ["ruas"], []),
+    ("O percurso pedestre da vila", ["o", "percurso"], ["da", "vila"]),
+    ("A prova de orientação pedestre", ["a", "prova", "de", "orientação"], []),
+    ("Os túneis pedestres da estação", ["os", "túneis"], ["da", "estação"]),
+])
+def test_pedestre_adjective_after_its_noun_stays(sentence, before, after):
+    assert _equivalent("pedestre", PT_BR, PT_PT, sentence, before, after) is None
+    assert false_friend_equivalent_plural("pedestre", PT_BR, PT_PT, _words(sentence), before=before, after=after) is None
+
+
+def test_pedestre_adjective_without_neighbours_keeps_the_old_result():
+    assert false_friend_equivalent("pedestre", PT_BR, PT_PT, ["rua", "pedestre"]) == "peão"
+
+
+@pytest.mark.parametrize("sentence, before, after", [
+    ("Os pedestres atravessam", ["os"], ["atravessam"]),
+    ("Cuidado com os ciclistas e pedestres", ["cuidado", "com", "os", "ciclistas", "e"], []),
+    ("Um carro atropelou um pedestre", ["um", "carro", "atropelou", "um"], []),
+])
+def test_pedestre_person_gives_peao(sentence, before, after):
+    assert _equivalent("pedestre", PT_BR, PT_PT, sentence, before, after) == "peão"
+    assert false_friend_equivalent_plural("pedestre", PT_BR, PT_PT, _words(sentence), before=before, after=after) == "peões"
+
+
+def test_faixa_de_pedestres_stays_a_pair():
+    from tugalex import br_to_pt_map
+    assert br_to_pt_map()["faixa de pedestres"] == ["passadeira"]
+
+
+def test_rato_gnawing_next_to_a_computing_word_is_the_animal():
+    sentence = "Um rato roeu o cabo usb"
+    assert false_friend_equivalent("rato", PT_PT, PT_BR, _words(sentence)) == "mouse"
+    assert _equivalent("rato", PT_PT, PT_BR, sentence, ["um"], ["roeu", "o", "cabo", "usb"]) is None
+    assert _equivalent("rato", PT_PT, PT_BR, "O gato comeu o rato atrás do computador", ["o", "gato", "comeu", "o"],
+                       ["atrás", "do", "computador"]) is None
+
+
+@pytest.mark.parametrize("before, after", [
+    (["para", "clicar", "com", "o"], []),
+    (["ligue", "o"], ["sem", "fios"]),
+    (["mova", "o", "cursor", "do"], ["pela", "janela"]),
+    (["o", "botão", "direito", "do"], []),
+    (["um", "teclado", "e"], ["externos"]),
+])
+def test_rato_next_to_a_computing_phrase_is_mouse(before, after):
+    assert false_friend_equivalent("rato", PT_PT, PT_BR, before=before, after=after) == "mouse"
+    assert false_friend_gender("rato", PT_PT, PT_BR, before=before, after=after) == ("m", "m")
+
+
+def test_rato_without_a_neighbour_phrase_stays_the_animal():
+    assert false_friend_equivalent("rato", PT_PT, PT_BR, before=["vi", "um"], after=["no", "ecrã"]) is None
+
+
+@pytest.mark.parametrize("sentence, before, after", [
+    ("Salve o arquivo nacional!", ["salve", "o"], ["nacional"]),
+    ("Mandou baixar o preço do arquivo morto.", ["mandou", "baixar", "o", "preço", "do"], ["morto"]),
+    ("Guardei o pdf no arquivo histórico", ["guardei", "o", "pdf", "no"], ["histórico"]),
+    ("A queima de arquivo", ["a", "queima", "de"], []),
+])
+def test_arquivo_institution_next_to_a_computing_cue_stays(sentence, before, after):
+    assert _equivalent("arquivo", PT_BR, PT_PT, sentence, before, after) is None
+
+
+@pytest.mark.parametrize("before, after", [
+    (["não", "salvei", "o"], []),
+    (["abra", "o"], ["pdf"]),
+    (["um"], ["de", "texto"]),
+    (["converti", "os"], ["em", "pdf"]),
+])
+def test_arquivo_next_to_a_computing_phrase_is_ficheiro(before, after):
+    assert false_friend_equivalent("arquivo", PT_BR, PT_PT, before=before, after=after) == "ficheiro"
+
+
+def test_arquivo_of_images_and_of_music_are_not_computing_phrases():
+    assert false_friend_equivalent("arquivo", PT_BR, PT_PT, before=["um"], after=["de", "imagens"]) is None
+    assert false_friend_equivalent("arquivo", PT_BR, PT_PT, before=["um"], after=["de", "música"]) is None
+
+
+@pytest.mark.parametrize("sentence, before, after", [
+    ("Esvaziar a lixeira da cozinha todos os dias.", ["esvaziar", "a"], ["da", "cozinha", "todos", "os", "dias"]),
+    ("Joguei o arquivo velho na lixeira da cozinha.", ["joguei", "o", "arquivo", "velho", "na"], ["da", "cozinha"]),
+    ("A lixeira do escritório, ao lado do computador.", ["a"], ["do", "escritório"]),
+    ("Coloque o lixo na lixeira.", ["coloque", "o", "lixo", "na"], []),
+])
+def test_lixeira_with_a_room_or_the_trash_next_to_it_is_the_bin(sentence, before, after):
+    assert _equivalent("lixeira", PT_BR, PT_PT, sentence, before, after) == "caixote do lixo"
+    assert false_friend_gender("lixeira", PT_BR, PT_PT, _words(sentence), before=before, after=after) == ("f", "m")
+
+
+@pytest.mark.parametrize("sentence, before, after", [
+    ("Este quarto está uma lixeira.", ["este", "quarto", "está", "uma"], []),
+    ("Jogar na lixeira da história.", ["jogar", "na"], ["da", "história"]),
+    ("O arquivo foi para a lixeira do Windows.", ["o", "arquivo", "foi", "para", "a"], ["do", "windows"]),
+    ("Recupere o arquivo excluído da lixeira.", ["recupere", "o", "arquivo", "excluído", "da"], []),
+    ("O ícone de lixeira fica no canto.", ["o", "ícone", "de"], ["fica", "no", "canto"]),
+])
+def test_lixeira_figurative_and_computing_neighbours_stay(sentence, before, after):
+    assert _equivalent("lixeira", PT_BR, PT_PT, sentence, before, after) is None
+
+
+@pytest.mark.xfail(strict=True, reason="no neighbour phrase decides these rows of the issue")
+@pytest.mark.parametrize("sentence, before, after, expected", [
+    ("O e-mail foi para a lixeira.", ["o", "e", "mail", "foi", "para", "a"], [], None),
+    ("Lixeiras municipais novas foram instaladas na praça.", [], ["municipais", "novas", "foram", "instaladas", "na", "praça"],
+     "caixote do lixo"),
+    ("O céu estava azul e a lixeira estava cheia.", ["o", "céu", "estava", "azul", "e", "a"], ["estava", "cheia"],
+     "caixote do lixo"),
+])
+def test_lixeira_rows_that_stay_open(sentence, before, after, expected):
+    assert _equivalent("lixeira", PT_BR, PT_PT, sentence, before, after) == expected
+
+
+@pytest.mark.parametrize("before, after", [
+    (["bebi", "um"], ["e", "fiquei", "com", "dor", "de", "estômago"]),
+    (["um", "copo", "de"], []),
+    ([], ["de", "laranja"]),
+    (["vou", "tomar", "um"], []),
+])
+def test_suco_drink_next_to_a_physiology_cue_is_sumo(before, after):
+    assert false_friend_equivalent("suco", PT_BR, PT_PT, ["dor", "estômago"], before=before, after=after) == "sumo"
+
+
+@pytest.mark.parametrize("after", [["gástrico", "do", "paciente"], ["pancreático"], ["intestinal"]])
+def test_suco_physiology_next_to_the_word_stays(after):
+    assert false_friend_equivalent("suco", PT_BR, PT_PT, before=["o"], after=after) is None
+
+
+@pytest.mark.parametrize("sentence, before, after", [
+    ("Salvar o arquivo público municipal.", [], ["o", "arquivo", "público", "municipal"]),
+    ("Salvar os arquivos da ditadura.", [], ["os", "arquivos", "da", "ditadura"]),
+    ("Salvar a nuvem de fumaça.", [], ["a", "nuvem", "de", "fumaça"]),
+    ("Salvar vidas com o backup do arquivo.", [], ["vidas", "com", "o", "backup", "do", "arquivo"]),
+])
+def test_salvar_rescue_object_next_to_a_computing_cue_stays(sentence, before, after):
+    assert _equivalent("salvar", PT_BR, PT_PT, sentence, before, after) is None
+
+
+@pytest.mark.parametrize("after", [
+    ["com", "outro", "nome"],
+    ["em", "formatos", "alac"],
+    ["na", "agenda", "do", "celular"],
+    ["nos", "meus", "documentos"],
+])
+def test_salvar_with_a_computing_phrase_after_it_is_gravar(after):
+    assert false_friend_equivalent("salvar", PT_BR, PT_PT, after=after) == "gravar"
+
+
+@pytest.mark.xfail(strict=True, reason="a direct object alone does not tell a file from a rescue")
+@pytest.mark.parametrize("after", [["a", "foto"], ["o", "projeto"], ["a", "página"], ["a", "conversa"]])
+def test_salvar_object_rows_that_stay_open(after):
+    assert false_friend_equivalent("salvar", PT_BR, PT_PT, after=after) == "gravar"
+
+
+@pytest.mark.parametrize("before, after", [
+    (["para", "comer", "um"], []),
+    (["uma", "bola", "de"], ["à", "sua", "escolha"]),
+    (["a", "fábrica", "de"], []),
+    (["vou", "comprar", "um"], ["de", "morango"]),
+])
+def test_gelado_next_to_a_noun_phrase_is_sorvete(before, after):
+    assert false_friend_equivalent("gelado", PT_PT, PT_BR, before=before, after=after) == "sorvete"
+    assert false_friend_gender("gelado", PT_PT, PT_BR, before=before, after=after) == ("m", "m")
+
+
+@pytest.mark.parametrize("before, after", [
+    ([], []),
+    (["o", "chá"], []),
+    (["um"], ["dia", "de", "outono"]),
+    (["o", "ar"], []),
+    (["os", "mares"], []),
+    (["o"], ["de", "inverno"]),
+])
+def test_gelado_without_a_noun_phrase_stays(before, after):
+    assert false_friend_equivalent("gelado", PT_PT, PT_BR, before=before, after=after) is None
+
+
+def test_gelado_pt_br_is_not_converted():
+    assert false_friend_equivalent("gelado", PT_BR, PT_PT, before=["comer", "um"]) is None
+
+
+@pytest.mark.parametrize("before, after", [
+    ([], ["de", "laranja"]),
+    (["um", "copo", "de"], []),
+    (["duas", "garrafas", "de"], []),
+    ([], ["naturais"]),
+])
+def test_sumo_next_to_a_drink_phrase_is_suco(before, after):
+    assert false_friend_equivalent("sumo", PT_PT, PT_BR, before=before, after=after) == "suco"
+    assert false_friend_gender("sumo", PT_PT, PT_BR, before=before, after=after) == ("m", "m")
+
+
+@pytest.mark.parametrize("before, after", [
+    ([], []),
+    (["o"], ["pontífice"]),
+    (["de"], ["interesse"]),
+    (["os", "lutadores", "de"], []),
+    (["o"], ["sacerdote"]),
+])
+def test_sumo_without_a_drink_phrase_stays(before, after):
+    assert false_friend_equivalent("sumo", PT_PT, PT_BR, before=before, after=after) is None
+
+
+def test_neighbour_words_are_compared_in_lower_case():
+    assert false_friend_equivalent("rato", PT_PT, PT_BR, before=["Clicar", "COM", "o"]) == "mouse"
+
+
+def test_neighbour_arguments_are_keyword_only():
+    with pytest.raises(TypeError):
+        false_friend_equivalent("rato", PT_PT, PT_BR, (), ["clicar", "com", "o"])
