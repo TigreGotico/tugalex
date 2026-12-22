@@ -1,8 +1,8 @@
 # Datasets and related projects
 
 <!-- agent-hint
-covers: the data files that ship in the wheel, the scripts that rebuild them, and the repositories that use TugaLex
-source: `tugalex/data/`, `scripts/`, `pyproject.toml`
+covers: the data files that ship in the wheel, the noun-gender export for text2spoken, the scripts that rebuild them, and the repositories that use TugaLex
+source: `tugalex/data/`, `exports/`, `scripts/`, `pyproject.toml`
 generated: no
 verify: diff <(ls tugalex/data | LC_ALL=C sort) <(grep -o '^| `[A-Za-z_.]*` ' docs/datasets.md | tr -d '|` ' | LC_ALL=C sort) && d=$(mktemp -d) && sed '/^```/d' docs/datasets.md > $d/d.txt && python -I -m doctest $d/d.txt
 see: `api.md`, `index.md`
@@ -57,6 +57,28 @@ Count the rows of a packaged file with the standard library:
 ...     len(list(csv.DictReader(f)))
 53148
 ```
+
+## Noun genders for text2spoken
+
+`exports/text2spoken_pt_noun_gender.json` holds the nouns that [text2spoken](https://github.com/TigreGotico/text2spoken) cannot read from an ending. text2spoken has its own ending rules, `gender_suffixes`. It reads a number as masculine when no ending matches. The file is in the repository and not in the wheel. To pin a version, read the file at a release tag.
+
+The file has three lists:
+
+- `masculine`: 1,796 masculine nouns that an ending makes feminine, such as `dia`.
+- `feminine`: 3,039 feminine nouns that no ending makes feminine, such as `lei`.
+- `masculine_no_ending`: 35,987 masculine nouns that no ending covers, such as `livro`.
+
+The masculine default gives a noun of `masculine_no_ending` the right gender. The list only says that the word is a noun of one gender. text2spoken needs that for a count with a space in it, such as `3 500 reais`.
+
+The words are lowercase, singular and plural. Nouns of both genders are not in the file. `computed_against` holds the text2spoken version, endings and function words that the lists depend on. The genders come from the English Wiktionary (CC BY-SA 4.0), and `source` says so.
+
+Run the script again after a change of the gender data or of the endings. It needs an installed text2spoken:
+
+```bash
+python scripts/export_text2spoken_genders.py
+```
+
+`tests/test_text2spoken_export.py` fails when the file does not match the gender data.
 
 ## Regions
 

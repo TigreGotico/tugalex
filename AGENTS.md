@@ -19,6 +19,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 | `tugalex/remote.py` | The pinned download and cache of the Hugging Face datasets ([remote-data.md](docs/remote-data.md)) |
 | `tugalex/__init__.py` | `TugaLexicon`, the noun-gender suffix rules and the variant-pair functions ([api.md](docs/api.md)) |
 | `tugalex/data/` | The packaged datasets ([datasets.md](docs/datasets.md)) |
+| `exports/` | The noun-gender lists that text2spoken bundles ([datasets.md](docs/datasets.md)) |
 | `scripts/` | The build scripts for the datasets and their override files |
 | `tests/`, `examples/` | The pytest suite and one runnable script for each feature |
 | `docs/` | The documentation; `docs/img/` holds the figure scripts, their JSON data and the SVG files |
@@ -46,4 +47,5 @@ Use uv, never pip. Each `verify` command calls `python`, so run `source .venv/bi
 1. Run the full test suite.
 2. If you changed a figure, run `uv run --with matplotlib python docs/img/plot_gender_rows.py`; `tests/test_docs_figures.py` compares its JSON with the data files.
 3. If you changed a page, run its `verify` command from the `agent-hint` comment after its H1.
-4. A page you add goes in the table of `docs/index.md` and gets an `agent-hint` comment and a footer whose Home link points to the index.
+4. If you changed a noun gender, run `python scripts/export_text2spoken_genders.py` with text2spoken installed.
+5. A page you add goes in the table of `docs/index.md` and gets an `agent-hint` comment and a footer whose Home link points to the index.
