@@ -117,6 +117,8 @@ The file `scripts/noun_gender_overrides.csv` sets the gender of forms that a rar
 
 The same file sets, with a Priberam citation, the gender of nouns that the English Wiktionary lists only in a closed class. One example is `contra` (`"m"`). An override with an empty gender lets the usual sense decide. One example is `agora`, which gets `None` because the noun "o agora" is rare.
 
+The file also corrects nouns that the English Wiktionary gives a wrong gender. One example is `inquisição`, which is `"f"`. The `reason` column of each row names the dictionary entry. For three words that no consulted dictionary lists (`aquamação`, `tiocidade`, `websexo`), it says that the gender is inferred, and from what.
+
 ## Given-name gender
 
 ### `TugaLexicon.get_given_name_gender(name) -> Optional[str]`

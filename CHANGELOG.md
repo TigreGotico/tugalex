@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.13.0a1](https://github.com/TigreGotico/tugalex/tree/3.13.0a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.12.0a1...3.13.0a1)
+
+**Merged pull requests:**
+
+- feat: choose a false-friend sense by the neighbour words [\#168](https://github.com/TigreGotico/tugalex/pull/168) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.12.0a1](https://github.com/TigreGotico/tugalex/tree/3.12.0a1) (2026-12-17)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.11.0a1...3.12.0a1)
@@ -394,17 +402,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/2.4.0a1...2.4.1a1)
 
-**Merged pull requests:**
-
-- fix: crises is feminine [\#58](https://github.com/TigreGotico/tugalex/pull/58) ([JarbasAl](https://github.com/JarbasAl))
-
 ## [2.4.0a1](https://github.com/TigreGotico/tugalex/tree/2.4.0a1) (2026-11-12)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/2.3.2a1...2.4.0a1)
-
-**Merged pull requests:**
-
-- feat: modern\_spelling for one word in one variety [\#57](https://github.com/TigreGotico/tugalex/pull/57) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [2.3.2a1](https://github.com/TigreGotico/tugalex/tree/2.3.2a1) (2026-11-12)
 
