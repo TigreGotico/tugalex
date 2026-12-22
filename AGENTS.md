@@ -42,10 +42,18 @@ Use uv, never pip. Each `verify` command calls `python`, so run `source .venv/bi
 2. The word list, `get_noun_gender` and `get_given_name_gender` stay silent. The downstream workflow runs the desacordo_ortografico suite against the pull request, and a `DeprecationWarning` fails that job ([api.md](docs/api.md)).
 3. A small dataset ships inside the wheel under `tugalex/data/` ([datasets.md](docs/datasets.md)). A large reference dataset downloads on demand from Hugging Face through `tugalex/remote.py`, pinned by commit and sha256 ([remote-data.md](docs/remote-data.md)). No other call reads the network, and the default test run uses no network.
 
+## Change a noun gender
+
+1. Find the gender in the dictionaries. [api.md](docs/api.md) says which one decides.
+2. Add one row for each form, singular and plural, to `scripts/noun_gender_overrides.csv`, with the dictionary entry in `reason`.
+3. Run `python scripts/build_noun_gender.py`. It downloads 60 MB from kaikki.org, or reads a local copy with `--source PATH`. If other words change too, the download is newer than the data: say so in the pull request.
+4. Run `uv run --no-project --with matplotlib python docs/img/plot_gender_rows.py`.
+5. Run `uv pip install -U --prerelease=allow text2spoken`, then `python scripts/export_text2spoken_genders.py`.
+6. Run the full test suite. It fails while a count or a text2spoken version on `docs/datasets.md` or `docs/index.md` is old, and while `MASCULINE_WITH_A_FEMININE_ENDING` in `tests/test_noun_gender.py` does not agree with a masculine noun in `-ção`, `-dade`, `-agem` or `-idão`.
+
 ## Before you push
 
 1. Run the full test suite.
 2. If you changed a figure, run `uv run --with matplotlib python docs/img/plot_gender_rows.py`; `tests/test_docs_figures.py` compares its JSON with the data files.
 3. If you changed a page, run its `verify` command from the `agent-hint` comment after its H1.
-4. If you changed a noun gender, add a row with its source to `scripts/noun_gender_overrides.csv` and run `python scripts/build_noun_gender.py`. Then run the figure script of step 2 and `python scripts/export_text2spoken_genders.py`, which needs an installed text2spoken. Write the row counts in `docs/datasets.md` and `docs/index.md` again.
-5. A page you add goes in the table of `docs/index.md` and gets an `agent-hint` comment and a footer whose Home link points to the index.
+4. A page you add goes in the table of `docs/index.md` and gets an `agent-hint` comment and a footer whose Home link points to the index.

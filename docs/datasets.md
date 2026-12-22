@@ -64,7 +64,7 @@ Count the rows of a packaged file with the standard library:
 
 `exports/text2spoken_pt_noun_gender.json` replaces the last two steps, TugaLex and the endings, with the same result. It holds:
 
-- `masculine`: 14,197 words that the two sets of endings below do not read as masculine, such as `dia` and `hotel`.
+- `masculine`: 14,200 words that the two sets of endings below do not read as masculine, such as `dia` and `hotel`.
 - `feminine`: 2,875 words that they do not read as feminine, such as `lei`.
 - `no_gender`: 250 words that have no single gender and that an ending of `more_suffixes` would match, such as `soprano` and `disso`.
 - `more_suffixes`: the endings of TugaLex that `gender_suffixes` does not have, such as `-os`.
