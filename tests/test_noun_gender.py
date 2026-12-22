@@ -235,6 +235,7 @@ def test_wiktionary_gender_errors(word, gender):
     ("mangal", "m"), ("mangais", "m"), ("conservante", "m"), ("wok", "m"), ("snowboards", "m"),
     ("histiócito", "m"), ("astro-rei", "m"), ("estremeção", "m"),
     ("selêucida", "mf"), ("toxicodependente", "mf"),
+    ("contras", "m"), ("torresões", "m"),
 ])
 def test_noun_gender_follows_the_dictionaries(word, gender):
     assert TugaLexicon.get_noun_gender(word) == gender
