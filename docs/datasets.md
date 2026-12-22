@@ -15,7 +15,7 @@ This page lists the datasets under `tugalex/data/`, says how to rebuild each one
 | File | Holds |
 | --- | --- |
 | `words.csv.gz` | The lemmas of the regional pronunciation dictionary, with the regions that list each one. It holds no pronunciations. 53,148 rows, one per distinct lemma. Each region lists 53,144 to 53,147 of them. `get_wordlist` reads it. |
-| `noun_gender_exceptions.csv.gz` | Nouns whose gender the suffix rules get wrong or do not cover, nouns of both genders, and closed-class words. 23,392 rows. |
+| `noun_gender_exceptions.csv.gz` | Nouns whose gender the suffix rules get wrong or do not cover, nouns of both genders, and closed-class words. 23,395 rows. |
 | `listed_nouns.csv.gz` | The listed nouns whose gender the suffix rules give right, one word per row: 52,250 rows. `TugaLexicon.listed_noun_gender` reads it. |
 | `given_names.csv.gz` | Given names with their gender: 10,387 rows. |
 | `variant_pairs.json` | 27 pt-BR and pt-PT vocabulary pairs. Each side quotes its Priberam entry. A pair can also hold irregular plurals with their sources. 10 supported, 10 partial, 3 ruled, 4 unlabelled. `variant_pairs` reads it. |
@@ -27,12 +27,12 @@ The two gender lists use the values `m`, `f` and `mf`. The noun list also holds 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/gender-rows-dark.svg">
-  <img alt="Rows of each gender value in the two gender lists. Noun exceptions: 14,214 masculine, 3,659 feminine, 5,343 both genders, 176 none. Given names: 5,010 masculine, 4,694 feminine, 683 both genders." src="img/gender-rows.svg">
+  <img alt="Rows of each gender value in the two gender lists. Noun exceptions: 14,217 masculine, 3,659 feminine, 5,343 both genders, 176 none. Given names: 5,010 masculine, 4,694 feminine, 683 both genders." src="img/gender-rows.svg">
 </picture>
 
 | Gender value | Noun exceptions | Given names |
 | --- | ---: | ---: |
-| m | 14,214 | 5,010 |
+| m | 14,217 | 5,010 |
 | f | 3,659 | 4,694 |
 | mf | 5,343 | 683 |
 | empty | 176 | 0 |
@@ -52,7 +52,7 @@ Count the rows of a packaged file with the standard library:
 10387
 >>> with gzip.open(data / "noun_gender_exceptions.csv.gz", "rt", encoding="utf-8") as f:
 ...     len(list(csv.DictReader(f)))
-23392
+23395
 >>> with gzip.open(data / "words.csv.gz", "rt", encoding="utf-8") as f:
 ...     len(list(csv.DictReader(f)))
 53148
