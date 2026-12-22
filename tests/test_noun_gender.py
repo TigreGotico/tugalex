@@ -9,9 +9,11 @@ meaning ("o rádio", the set; "a rádio", the station).
 """
 import csv
 import gzip
+import re
 
 import pytest
 
+import tugalex
 from tugalex import NOUN_GENDER_PATH, TugaLexicon, suffix_noun_gender
 
 
@@ -218,4 +220,57 @@ def test_get_noun_gender_still_guesses_unlisted_words():
     ("marambaia", "m"), ("ruivina", "m"),
 ])
 def test_wiktionary_gender_errors(word, gender):
+    assert TugaLexicon.get_noun_gender(word) == gender
+
+
+# The English Wiktionary gives these nouns another gender. Each gender is the
+# noun category of the Priberam entry; "histiócito" and "piracanjuba" have it
+# from Aulete and Michaelis. scripts/noun_gender_overrides.csv cites the source
+# of every corrected form.
+@pytest.mark.xfail(strict=True, reason="TigreGotico/tugalex#173")
+@pytest.mark.parametrize("word,gender", [
+    ("inquisição", "f"), ("inquisições", "f"), ("comunhão", "f"), ("direção-geral", "f"),
+    ("fortidão", "f"), ("micagem", "f"), ("tropicalidade", "f"), ("aterrissagens", "f"),
+    ("boga", "f"), ("mezena", "f"), ("quartola", "f"), ("rematrícula", "f"), ("piracanjuba", "f"),
+    ("mangal", "m"), ("mangais", "m"), ("conservante", "m"), ("wok", "m"), ("snowboards", "m"),
+    ("histiócito", "m"), ("astro-rei", "m"), ("estremeção", "m"),
+    ("selêucida", "mf"), ("toxicodependente", "mf"),
+])
+def test_noun_gender_follows_the_dictionaries(word, gender):
+    assert TugaLexicon.get_noun_gender(word) == gender
+
+
+# Masculine nouns with an ending that makes a noun feminine, reviewed one by
+# one: augmentatives ("cabeção"), compounds of a masculine noun ("samba-canção")
+# or of a verb ("porta-bagagem"), and "coração", "tição", "guidão" and the like.
+MASCULINE_WITH_A_FEMININE_ENDING = {
+    "abração", "abrações", "almoção", "almoções", "batidão", "batidões", "bidão", "bidões", "cabeção",
+    "cabeções", "cabo-de-secção", "cabos-de-secção", "calção", "calções", "cação", "cações",
+    "chi-coração", "chi-corações", "coração", "corações", "crianção", "crianções", "doidão", "doidões",
+    "escanção", "escanções", "estado-nação", "estados-nação", "estados-nações", "estremeção",
+    "estremeções", "garção", "garções", "gato-selvagem", "gatos-selvagens", "guidão", "guidões",
+    "mação", "mações", "meções", "pato-selvagem", "patos-selvagens", "peidão", "peidões",
+    "porta-bagagem", "porta-bagagens", "sabidão", "sabidões", "samba-canção", "samba-exaltação",
+    "sambas-canção", "sambas-canções", "tição", "tições", "táxi-lotação", "táxis-lotação",
+    "valor-verdade", "valores-verdade",
+}
+
+
+@pytest.mark.xfail(strict=True, reason="TigreGotico/tugalex#173")
+def test_a_masculine_noun_with_a_feminine_ending_is_reviewed():
+    ending = re.compile("(ção|ções|dade|dades|agem|agens|idão|idões)$")
+    listed = {word for word in tugalex._noun_gender_exceptions() if ending.search(word)}
+    masculine = {word for word in listed if TugaLexicon.get_noun_gender(word) == "m"}
+    assert masculine == MASCULINE_WITH_A_FEMININE_ENDING
+
+
+# Priberam: "enxó" is "nome feminino no português de Portugal / nome masculino
+# no português do Brasil"; "neoplasma" and "cosmorama" are "nome masculino".
+@pytest.mark.xfail(strict=True, reason="TigreGotico/tugalex#171")
+@pytest.mark.parametrize("word,gender", [
+    ("enxó", "mf"), ("enxós", "mf"),
+    ("neoplasma", "m"), ("neoplasmas", "m"),
+    ("cosmorama", "m"), ("cosmoramas", "m"),
+])
+def test_noun_gender_follows_priberam(word, gender):
     assert TugaLexicon.get_noun_gender(word) == gender
