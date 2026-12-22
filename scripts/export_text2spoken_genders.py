@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Write exports/text2spoken_pt_noun_gender.json, the noun genders that text2spoken cannot read from an ending.
+"""Write exports/text2spoken_pt_noun_gender.json, the Portuguese noun genders for text2spoken.
 
-Developer tool. It needs an installed text2spoken and no network. text2spoken
-gives a Portuguese noun the gender of the first ending of its
-``gender_suffixes`` that matches, and reads a number as masculine when none
-matches. The file lists each noun of one gender that this rule misses:
+Developer tool. It needs an installed text2spoken and no network. With tugalex
+installed, text2spoken takes the gender of a noun from ``get_noun_gender``, and
+from the first match of its own ``gender_suffixes`` when that gives no single
+gender. The file gives the same answer for each word without tugalex:
 
-- ``masculine``: an ending gives the feminine ("o dia").
-- ``feminine``: no ending matches, or one gives the masculine ("a lei").
-- ``masculine_no_ending``: no ending matches ("o livro"). The masculine default
-  is right, but only the list says that the word is a noun.
+1. A word of ``masculine`` or ``feminine`` has that gender, and a word of
+   ``no_gender`` has none.
+2. For another word, the first match of ``gender_suffixes`` decides, then the
+   first match of ``more_suffixes``. A null there means no gender.
 
-A noun of both genders is left out, and so are the words of text2spoken's
-``function_words``, which it never counts. ``computed_against`` holds the
-text2spoken version, endings and function words that the lists depend on.
+``more_suffixes`` holds the tugalex endings that ``gender_suffixes`` lacks. The
+lists hold only the words that step 2 gets wrong, and not the words of
+text2spoken's ``function_words``, which it never counts. ``computed_against``
+holds the text2spoken version, endings and function words that the lists
+depend on.
 
     python scripts/export_text2spoken_genders.py
 """
@@ -29,21 +31,40 @@ import tugalex  # noqa: E402
 
 OUTPUT = REPO_ROOT / "exports" / "text2spoken_pt_noun_gender.json"
 SOURCE = {
-    "name": "English Wiktionary, as extracted by kaikki.org, with the overrides of scripts/noun_gender_overrides.csv",
+    "name": "English Wiktionary, as extracted by kaikki.org",
     "url": "https://kaikki.org/dictionary/Portuguese/index.html",
+    "attribution": "The contributors of the English Wiktionary, https://en.wiktionary.org",
+    "changes": "Reduced to words and genders, filtered, and corrected with scripts/noun_gender_overrides.csv of "
+               "https://github.com/TigreGotico/tugalex",
     "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
 }
+MORE_SUFFIXES = [
+    ["são", "feminine"], ["sões", "feminine"], ["gem", "feminine"], ["gens", "feminine"],
+    ["ise", "feminine"], ["ises", "feminine"], ["ão", None], ["ãos", None],
+    ["o", "masculine"], ["os", "masculine"], ["or", "masculine"], ["ores", "masculine"],
+    ["ume", "masculine"], ["umes", "masculine"],
+]
 
 
-def noun_lists(gender_suffixes: list[list[str]], function_words: list[str]) -> dict[str, list[str]]:
-    """The three noun lists for the given endings, each one sorted."""
-    lists: dict[str, list[str]] = {"masculine": [], "feminine": [], "masculine_no_ending": []}
+def first_match(word: str, suffixes: list[list]) -> str | None:
+    return next((gender for suffix, gender in suffixes if word.endswith(suffix)), None)
+
+
+def gender_with_tugalex(word: str, gender_suffixes: list[list]) -> str | None:
+    """The answer of text2spoken with tugalex installed."""
+    listed = {"m": "masculine", "f": "feminine"}.get(tugalex.TugaLexicon.get_noun_gender(word))
+    return listed or first_match(word, gender_suffixes)
+
+
+def noun_lists(gender_suffixes: list[list], function_words: list[str]) -> dict[str, list[str]]:
+    """The words that the endings get wrong, sorted, under the answer that is right."""
+    lists: dict[str, list[str]] = {"masculine": [], "feminine": [], "no_gender": []}
     words = tugalex._noun_gender_exceptions().keys() | tugalex._listed_nouns()
     for word in sorted(words.difference(function_words)):
-        gender = {"m": "masculine", "f": "feminine"}.get(tugalex.TugaLexicon.get_noun_gender(word))
-        by_ending = next((g for suffix, g in gender_suffixes if word.endswith(suffix)), None)
-        if gender and gender != by_ending:
-            lists["masculine_no_ending" if gender == "masculine" and by_ending is None else gender].append(word)
+        gender = gender_with_tugalex(word, gender_suffixes)
+        if gender != first_match(word, gender_suffixes + MORE_SUFFIXES):
+            lists[gender or "no_gender"].append(word)
     return lists
 
 
@@ -59,7 +80,7 @@ def main() -> None:
     }
     lists = noun_lists(against["gender_suffixes"], against["function_words"])
     OUTPUT.parent.mkdir(exist_ok=True)
-    export = {"source": SOURCE, "computed_against": against, **lists}
+    export = {"source": SOURCE, "computed_against": against, "more_suffixes": MORE_SUFFIXES, **lists}
     OUTPUT.write_text(json.dumps(export, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     print(f"wrote {OUTPUT} ({OUTPUT.stat().st_size} bytes):", {name: len(words) for name, words in lists.items()})
 

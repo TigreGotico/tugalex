@@ -60,25 +60,58 @@ Count the rows of a packaged file with the standard library:
 
 ## Noun genders for text2spoken
 
-`exports/text2spoken_pt_noun_gender.json` holds the nouns that [text2spoken](https://github.com/TigreGotico/text2spoken) cannot read from an ending. text2spoken has its own ending rules, `gender_suffixes`. It reads a number as masculine when no ending matches. The file is in the repository and not in the wheel. To pin a version, read the file at a release tag.
+[text2spoken](https://github.com/TigreGotico/text2spoken) reads `2 livros` as "dois livros" and `2 casas` as "duas casas", so it needs the gender of the noun. It takes the gender from TugaLex when the `pt` extra is installed, and else from its own endings, `gender_suffixes`.
 
-The file has three lists:
+`exports/text2spoken_pt_noun_gender.json` lets it give the same answers without TugaLex. It holds:
 
-- `masculine`: 1,796 masculine nouns that an ending makes feminine, such as `dia`.
-- `feminine`: 3,039 feminine nouns that no ending makes feminine, such as `lei`.
-- `masculine_no_ending`: 35,987 masculine nouns that no ending covers, such as `livro`.
+- `masculine`: 14,189 words that the endings do not read as masculine, such as `dia` and `hotel`.
+- `feminine`: 2,869 words that the endings do not read as feminine, such as `lei`.
+- `no_gender`: 250 words that an ending of `more_suffixes` must not read. They have two genders (`soprano`) or none (`disso`).
+- `more_suffixes`: the endings of TugaLex that `gender_suffixes` does not have, such as `-os`.
+- `computed_against`: the version, `gender_suffixes` and `function_words` of text2spoken that the lists depend on.
 
-The masculine default gives a noun of `masculine_no_ending` the right gender. The list only says that the word is a noun of one gender. text2spoken needs that for a count with a space in it, such as `3 500 reais`.
+Not every word of the lists is a noun. `masculine` and `feminine` also hold pronouns, numerals and contractions that agree with a noun, such as `ele`.
 
-The words are lowercase, singular and plural. Nouns of both genders are not in the file. `computed_against` holds the text2spoken version, endings and function words that the lists depend on. The genders come from the English Wiktionary (CC BY-SA 4.0), and `source` says so.
+To read the gender of a word in lowercase:
 
-Run the script again after a change of the gender data or of the endings. It needs an installed text2spoken:
+1. If the word is in `masculine` or `feminine`, that is its gender. If it is in `no_gender`, it has none.
+2. For another word, take the first ending of `gender_suffixes` that matches, then the first of `more_suffixes`. A `null` there means no gender.
+
+```python
+import json
+from pathlib import Path
+
+export = json.loads(Path("exports/text2spoken_pt_noun_gender.json").read_text(encoding="utf-8"))
+
+
+def gender(word):
+    for name in ("masculine", "feminine"):
+        if word in export[name]:
+            return name
+    if word in export["no_gender"]:
+        return None
+    endings = export["computed_against"]["gender_suffixes"] + export["more_suffixes"]
+    return next((answer for ending, answer in endings if word.endswith(ending)), None)
+
+
+print([gender(word) for word in ("dia", "lei", "livro", "novos", "disso")])
+# ['masculine', 'feminine', 'masculine', 'masculine', None]
+```
+
+Apply `more_suffixes` too, also to a word that is in no list. A number reads as masculine without a gender, but two forms need a noun with a known gender. pt-PT reads `3 500 novos empregos` as "três mil e quinhentos novos empregos" only when `novos` has a gender, and else leaves the digits. `1/2 livro` is "meio livro" only when `livro` has one.
+
+The file is in the repository and not in the wheel. To pin a version, copy the file from a release tag.
+
+Its licence is CC BY-SA 4.0, not the Apache-2.0 of the code, because the words and genders come from the English Wiktionary through [kaikki.org](https://kaikki.org/dictionary/Portuguese/index.html). `scripts/noun_gender_overrides.csv` corrects some of them, most with a Priberam citation. Keep `source` with a copy: it holds the attribution, the changes and the address of the licence.
+
+The lists were computed against text2spoken 0.0.2a331. After a change of the gender data, or of `gender_suffixes` or `function_words` in text2spoken, write the file again:
 
 ```bash
+uv pip install --prerelease=allow text2spoken
 python scripts/export_text2spoken_genders.py
 ```
 
-`tests/test_text2spoken_export.py` fails when the file does not match the gender data.
+`tests/test_text2spoken_export.py` fails when the file does not match the gender data. It reads the text2spoken endings from the file, so it does not notice a change in text2spoken.
 
 ## Regions
 
