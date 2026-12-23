@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.13.0a2](https://github.com/TigreGotico/tugalex/tree/3.13.0a2) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.13.0a1...3.13.0a2)
+
+**Merged pull requests:**
+
+- ci: start fewer workflow runs for a pull request [\#177](https://github.com/TigreGotico/tugalex/pull/177) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.13.0a1](https://github.com/TigreGotico/tugalex/tree/3.13.0a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.12.0a1...3.13.0a1)
