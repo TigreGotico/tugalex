@@ -27,14 +27,14 @@ The two gender lists use the values `m`, `f` and `mf`. The noun list also holds 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/gender-rows-dark.svg">
-  <img alt="Rows of each gender value in the two gender lists. Noun exceptions: 14,217 masculine, 3,659 feminine, 5,343 both genders, 176 none. Given names: 5,010 masculine, 4,694 feminine, 683 both genders." src="img/gender-rows.svg">
+  <img alt="Rows of each gender value in the two gender lists. Noun exceptions: 14,215 masculine, 3,659 feminine, 5,345 both genders, 176 none. Given names: 5,010 masculine, 4,694 feminine, 683 both genders." src="img/gender-rows.svg">
 </picture>
 
 | Gender value | Noun exceptions | Given names |
 | --- | ---: | ---: |
-| m | 14,217 | 5,010 |
+| m | 14,215 | 5,010 |
 | f | 3,659 | 4,694 |
-| mf | 5,343 | 683 |
+| mf | 5,345 | 683 |
 | empty | 176 | 0 |
 
 `docs/img/plot_gender_rows.py` makes the figure and `docs/img/gender-rows.json` from the two data files. `tests/test_docs_figures.py` compares that JSON with the data files.
@@ -145,7 +145,7 @@ python scripts/build_given_names.py
 - `build_noun_gender.py` reads the noun genders of the English Wiktionary and writes both noun files.
 - `build_given_names.py` reads Wikidata (CC0) and the IBGE 2010 census first names published by datasets-br/prenomes (ODC-PDDL-1.0).
 
-Two override files correct the sources: `scripts/noun_gender_overrides.csv` and `scripts/given_name_overrides.csv`. Each row of `scripts/given_name_overrides.csv` carries its evidence in the `reason` column.
+Two override files correct the sources: `scripts/noun_gender_overrides.csv` (384 rows) and `scripts/given_name_overrides.csv`. Each row of `scripts/given_name_overrides.csv` carries its evidence in the `reason` column.
 
 ## Related projects
 
