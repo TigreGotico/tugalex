@@ -120,7 +120,9 @@ The same file sets, with a Priberam citation, the gender of nouns that the Engli
 The file also corrects nouns that the English Wiktionary gives a wrong gender. One example is `inquisição`, which is `"f"`. Each form has its own row, because the script does not derive a plural from the singular. The `reason` column of such a row names the evidence:
 
 - The noun entry of [Priberam](https://dicionario.priberam.org/) decides, unless both [Aulete](https://www.aulete.com.br/) and [Michaelis](https://michaelis.uol.com.br/) give the listed gender. `dzeta` stays `"m"` for this reason.
+- A noun whose gender differs between Portugal and Brazil is `"mf"`, also when Aulete and Michaelis both give the listed gender. One example is `enxó`: Priberam gives the feminine for Portugal and the masculine for Brazil.
 - For a noun that Priberam does not have, or has without a gender, Aulete and Michaelis decide when they agree. One example is `piracanjuba`.
+- An old or variant spelling with no entry of its own takes the gender of the spelling that has one. The old spellings `commoção`, `creação` and `assignatura` are `"f"`, as `comoção`, `criação` and `assinatura` are. A spelling with its own entry keeps the gender of that entry: `linótipo` (Portugal) is `"m"` and `linotipo` (Brazil) is `"f"`.
 - For a noun that none of the three has, the row says from what the gender is inferred. The four nouns are `aquamação`, `tiocidade`, `websexo` and `pintelheira`.
 
 ## Given-name gender

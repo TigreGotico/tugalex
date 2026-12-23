@@ -10,11 +10,15 @@ meaning ("o rádio", the set; "a rádio", the station).
 import csv
 import gzip
 import re
+from pathlib import Path
 
 import pytest
 
 import tugalex
 from tugalex import NOUN_GENDER_PATH, TugaLexicon, suffix_noun_gender
+
+ROOT = Path(__file__).resolve().parent.parent
+OVERRIDES = ROOT / "scripts" / "noun_gender_overrides.csv"
 
 
 @pytest.mark.parametrize("word,gender", [
@@ -235,6 +239,8 @@ def test_wiktionary_gender_errors(word, gender):
     ("mangal", "m"), ("mangais", "m"), ("conservante", "m"), ("wok", "m"), ("snowboards", "m"),
     ("histiócito", "m"), ("astro-rei", "m"), ("estremeção", "m"),
     ("selêucida", "mf"), ("toxicodependente", "mf"),
+    # the spelling of Portugal and the spelling of Brazil
+    ("aqueménida", "mf"), ("aqueménidas", "mf"), ("aquemênida", "mf"), ("aquemênidas", "mf"),
     ("contras", "m"), ("torresões", "m"),
 ])
 def test_noun_gender_follows_the_dictionaries(word, gender):
@@ -274,3 +280,12 @@ def test_a_masculine_noun_with_a_feminine_ending_is_reviewed():
 ])
 def test_noun_gender_follows_priberam(word, gender):
     assert TugaLexicon.get_noun_gender(word) == gender
+
+
+def test_each_override_is_in_the_shipped_data():
+    with open(OVERRIDES, encoding="utf-8", newline="") as f:
+        rows = {row["word"]: row["gender"] for row in csv.DictReader(f)}
+    page = (ROOT / "docs" / "datasets.md").read_text(encoding="utf-8")
+    assert f"`scripts/noun_gender_overrides.csv` ({len(rows)} rows)" in page
+    shipped = {word: TugaLexicon.get_noun_gender(word) or "" for word in rows}
+    assert shipped == rows, "run scripts/build_noun_gender.py"
