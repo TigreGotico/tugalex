@@ -27,9 +27,10 @@ def test_the_pages_give_the_counts_of_the_noun_data():
              for name in ("datasets.md", "index.md")}
     with open(os.path.join(DOCS_IMG, "gender-rows.json"), encoding="utf-8") as f:
         nouns = json.load(f)["Noun exceptions"]
-    alt = f"{nouns['m']:,} masculine, {nouns['f']:,} feminine, {nouns['mf']:,} both genders"
+    alt = f"{nouns['m']:,} masculine, {nouns['f']:,} feminine, {nouns['mf']:,} both genders, {nouns['none']:,} none"
     assert all(alt in page for page in pages.values())
     for value in ("m", "f", "mf"):
         assert f"| {value} | {nouns[value]:,} |" in pages["datasets.md"]
+    assert f"| empty | {nouns['none']:,} |" in pages["datasets.md"]
     for path in (tugalex.NOUN_GENDER_PATH, tugalex.LISTED_NOUNS_PATH):
         assert f"{rows(path):,} rows" in pages["datasets.md"]

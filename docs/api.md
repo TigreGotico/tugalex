@@ -47,7 +47,7 @@ A noun of both genders is one of these kinds:
 
 - A common-gender noun, such as `"o/a artista"`.
 - A noun whose gender changes with its meaning, such as `"o rádio"` (the set) and `"a rádio"` (the station).
-- A noun whose gender differs between Portugal and Brazil.
+- A noun whose gender differs between Portugal and Brazil, such as `enxó`.
 
 The gender of the usual sense decides. A rare sense of the other gender does not make a noun `"mf"`. For example, `"coração"` (the heart) is `"m"`, and `"a coração"` (the blushing) is rare. The file `scripts/noun_gender_overrides.csv` sets these nouns. The script `scripts/audit_mf_nouns.py` lists the `"mf"` nouns with the gender of their first sense in Wiktionary and in Priberam.
 
@@ -119,11 +119,11 @@ The same file sets, with a Priberam citation, the gender of nouns that the Engli
 
 The file also corrects nouns that the English Wiktionary gives a wrong gender. One example is `inquisição`, which is `"f"`. Each form has its own row, because the script does not derive a plural from the singular. The `reason` column of such a row names the evidence:
 
-- The noun entry of [Priberam](https://dicionario.priberam.org/) decides, unless both [Aulete](https://www.aulete.com.br/) and [Michaelis](https://michaelis.uol.com.br/) give the listed gender. `dzeta` stays `"m"` for this reason.
-- A noun whose gender differs between Portugal and Brazil is `"mf"`, also when Aulete and Michaelis both give the listed gender. One example is `enxó`: Priberam gives the feminine for Portugal and the masculine for Brazil.
+- The noun entry of [Priberam](https://dicionario.priberam.org/) decides, unless both [Aulete](https://www.aulete.com.br/) and [Michaelis](https://michaelis.uol.com.br/) give the gender of the English Wiktionary. `dzeta` stays `"m"` for this reason.
+- A spelling is `"mf"` when its Priberam entry gives one gender for Portugal and the other for Brazil, also when Aulete and Michaelis both give a single gender. One example is `enxó`, which is feminine in Portugal and masculine in Brazil.
 - For a noun that Priberam does not have, or has without a gender, Aulete and Michaelis decide when they agree. One example is `piracanjuba`.
-- An old or variant spelling with no entry of its own takes the gender of the spelling that has one. The old spellings `commoção`, `creação` and `assignatura` are `"f"`, as `comoção`, `criação` and `assinatura` are. A spelling with its own entry keeps the gender of that entry: `linótipo` (Portugal) is `"m"` and `linotipo` (Brazil) is `"f"`.
-- For a noun that none of the three has, the row says from what the gender is inferred. The four nouns are `aquamação`, `tiocidade`, `websexo` and `pintelheira`.
+- An old or variant spelling with no entry of its own in Priberam takes the gender of the spelling that has one. The old spellings `commoção`, `creação` and `assignatura` are `"f"`, as `comoção`, `criação` and `assinatura` are. The variant `pintelheira` is `"f"`, as `pentelheira` is. A spelling with its own entry keeps the gender of that entry: `linótipo` (Portugal) is `"m"` and `linotipo` (Brazil) is `"f"`.
+- For a noun that none of the three has in any spelling, the row says from what the gender is inferred. The three nouns are `aquamação`, `tiocidade` and `websexo`.
 
 ## Given-name gender
 
