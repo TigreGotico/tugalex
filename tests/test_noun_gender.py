@@ -9,10 +9,16 @@ meaning ("o rádio", the set; "a rádio", the station).
 """
 import csv
 import gzip
+import re
+from pathlib import Path
 
 import pytest
 
+import tugalex
 from tugalex import NOUN_GENDER_PATH, TugaLexicon, suffix_noun_gender
+
+ROOT = Path(__file__).resolve().parent.parent
+OVERRIDES = ROOT / "scripts" / "noun_gender_overrides.csv"
 
 
 @pytest.mark.parametrize("word,gender", [
@@ -219,3 +225,67 @@ def test_get_noun_gender_still_guesses_unlisted_words():
 ])
 def test_wiktionary_gender_errors(word, gender):
     assert TugaLexicon.get_noun_gender(word) == gender
+
+
+# The English Wiktionary gives these nouns another gender. Each gender is the
+# noun category of the Priberam entry; "histiócito" and "piracanjuba" have it
+# from Aulete and Michaelis. scripts/noun_gender_overrides.csv cites the source
+# of every corrected form. A noun such as "dzeta", feminine in Priberam and
+# masculine in both Aulete and Michaelis, keeps its listed gender.
+@pytest.mark.parametrize("word,gender", [
+    ("inquisição", "f"), ("inquisições", "f"), ("comunhão", "f"), ("direção-geral", "f"),
+    ("fortidão", "f"), ("micagem", "f"), ("tropicalidade", "f"), ("aterrissagens", "f"),
+    ("boga", "f"), ("mezena", "f"), ("quartola", "f"), ("rematrícula", "f"), ("piracanjuba", "f"),
+    ("mangal", "m"), ("mangais", "m"), ("conservante", "m"), ("wok", "m"), ("snowboards", "m"),
+    ("histiócito", "m"), ("astro-rei", "m"), ("estremeção", "m"),
+    ("selêucida", "mf"), ("toxicodependente", "mf"),
+    # the spelling of Portugal and the spelling of Brazil
+    ("aqueménida", "mf"), ("aqueménidas", "mf"), ("aquemênida", "mf"), ("aquemênidas", "mf"),
+    ("contras", "m"), ("torresões", "m"),
+])
+def test_noun_gender_follows_the_dictionaries(word, gender):
+    assert TugaLexicon.get_noun_gender(word) == gender
+
+
+# Masculine nouns with an ending that makes a noun feminine, reviewed one by
+# one: augmentatives ("cabeção"), compounds of a masculine noun ("samba-canção")
+# or of a verb ("porta-bagagem"), and "coração", "tição", "guidão" and the like.
+# "meções" is the plural that the English Wiktionary gives "mesão".
+MASCULINE_WITH_A_FEMININE_ENDING = {
+    "abração", "abrações", "almoção", "almoções", "batidão", "batidões", "bidão", "bidões", "cabeção",
+    "cabeções", "cabo-de-secção", "cabos-de-secção", "calção", "calções", "cação", "cações",
+    "chi-coração", "chi-corações", "coração", "corações", "crianção", "crianções", "doidão", "doidões",
+    "escanção", "escanções", "estado-nação", "estados-nação", "estados-nações", "estremeção",
+    "estremeções", "garção", "garções", "gato-selvagem", "gatos-selvagens", "guidão", "guidões",
+    "mação", "mações", "meções", "pato-selvagem", "patos-selvagens", "peidão", "peidões",
+    "porta-bagagem", "porta-bagagens", "sabidão", "sabidões", "samba-canção", "samba-exaltação",
+    "sambas-canção", "sambas-canções", "tição", "tições", "táxi-lotação", "táxis-lotação",
+    "valor-verdade", "valores-verdade",
+}
+
+
+def test_a_masculine_noun_with_a_feminine_ending_is_reviewed():
+    ending = re.compile("(ção|ções|dade|dades|agem|agens|idão|idões)$")
+    listed = {word for word in tugalex._noun_gender_exceptions() if ending.search(word)}
+    masculine = {word for word in listed if TugaLexicon.get_noun_gender(word) == "m"}
+    assert masculine == MASCULINE_WITH_A_FEMININE_ENDING
+
+
+# Priberam: "enxó" is "nome feminino no português de Portugal / nome masculino
+# no português do Brasil"; "neoplasma" and "cosmorama" are "nome masculino".
+@pytest.mark.parametrize("word,gender", [
+    ("enxó", "mf"), ("enxós", "mf"),
+    ("neoplasma", "m"), ("neoplasmas", "m"),
+    ("cosmorama", "m"), ("cosmoramas", "m"),
+])
+def test_noun_gender_follows_priberam(word, gender):
+    assert TugaLexicon.get_noun_gender(word) == gender
+
+
+def test_each_override_is_in_the_shipped_data():
+    with open(OVERRIDES, encoding="utf-8", newline="") as f:
+        rows = {row["word"]: row["gender"] for row in csv.DictReader(f)}
+    page = (ROOT / "docs" / "datasets.md").read_text(encoding="utf-8")
+    assert f"`scripts/noun_gender_overrides.csv` ({len(rows)} rows)" in page
+    shipped = {word: TugaLexicon.get_noun_gender(word) or "" for word in rows}
+    assert shipped == rows, "run scripts/build_noun_gender.py"
