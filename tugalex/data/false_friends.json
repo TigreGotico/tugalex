@@ -1,0 +1,1758 @@
+{
+ "source": "Dicionário Priberam da Língua Portuguesa, https://dicionario.priberam.org",
+ "words": [
+  {
+   "word": "rapariga",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_rapariga.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "1. Mulher nova. = JOVEM, MOÇA",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rapariga.html",
+      "url": "https://dicionario.priberam.org/rapariga"
+     },
+     "note": "pt-PT: girl/young woman",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "moça"},
+     "equivalent_gender": {"pt-BR": "f"},
+     "equivalent_source": {
+      "quote": "JOVEM, MOÇA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rapariga.html",
+      "url": "https://dicionario.priberam.org/rapariga"
+     }
+    },
+    {
+     "region_label": "BR regional",
+     "quote": "4. [Brasil: Regionalismo] Prostituta ou concubina.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rapariga.html",
+      "url": "https://dicionario.priberam.org/rapariga"
+     },
+     "note": "pt-BR regional: prostitute; avoid in pt-BR output",
+     "lect": "pt-BR"
+    }
+   ]
+  },
+  {
+   "word": "moça",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_moça.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "4. [Brasil, Calão, Depreciativo] [Brasil, Tabuísmo, Depreciativo] Mulher que exerce a prostituição.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_moça.html",
+      "url": "https://dicionario.priberam.org/moça"
+     },
+     "note": "general sense 1 is young woman; BR vulgar senses 4 and 5",
+     "lect": "pt-BR"
+    }
+   ]
+  },
+  {
+   "word": "puto",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_puto.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "1. [Portugal, Informal] Criança ou jovem do sexo masculino.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_puto.html",
+      "url": "https://dicionario.priberam.org/puto"
+     },
+     "note": "pt-PT: boy/kid",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "garoto"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "GAROTO, MENINO, MIÚDO, RAPAZ",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_puto.html",
+      "url": "https://dicionario.priberam.org/puto"
+     }
+    },
+    {
+     "region_label": "BR",
+     "quote": "3. [Brasil, Informal, Depreciativo] Homem homossexual.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_puto.html",
+      "url": "https://dicionario.priberam.org/puto"
+     },
+     "note": "pt-BR: derogatory",
+     "lect": "pt-BR"
+    }
+   ]
+  },
+  {
+   "word": "bicha",
+   "gender": "f",
+   "gender_source": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "3. [Portugal, Informal] Fileira de pessoas, umas atrás das outras",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html",
+      "url": "https://dicionario.priberam.org/bicha"
+     },
+     "note": "pt-PT: queue",
+     "lect": "pt-PT",
+     "default": true,
+     "cues": ["fila", "espera", "esperar", "supermercado", "caixa", "trânsito"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "fila"},
+     "equivalent_gender": {"pt-BR": "f"},
+     "equivalent_source": {
+      "quote": "FILA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html",
+      "url": "https://dicionario.priberam.org/bicha"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "10. [Informal, Depreciativo] Homossexual masculino.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_bicha.html",
+      "url": "https://dicionario.priberam.org/bicha"
+     },
+     "note": "derogatory; pt-BR does not use bicha for a queue (fila)",
+     "lect": "both"
+    }
+   ]
+  },
+  {
+   "word": "propina",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_propina.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "3. Quantia paga para frequentar um estabelecimento de ensino superior.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_propina.html",
+      "url": "https://dicionario.priberam.org/propina"
+     },
+     "note": "pt-PT usage: tuition fee",
+     "lect": "pt-PT",
+     "default": true,
+     "cues": ["universidade", "faculdade", "curso", "estudante", "pagar"],
+     "cues_source": "editorial"
+    },
+    {
+     "region_label": "BR",
+     "quote": "5. [Brasil, Informal] Dinheiro ou bem que se oferece a alguém em troca de favor ou negócio lucrativo, geralmente ilícito",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_propina.html",
+      "url": "https://dicionario.priberam.org/propina"
+     },
+     "note": "pt-BR: bribe",
+     "lect": "pt-BR",
+     "default": true,
+     "cues": ["corrupção", "suborno", "político", "polícia", "pagar"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-PT": "suborno"},
+     "equivalent_gender": {"pt-PT": "m"},
+     "equivalent_source": {
+      "quote": "SUBORNO",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_propina.html",
+      "url": "https://dicionario.priberam.org/propina"
+     }
+    }
+   ]
+  },
+  {
+   "word": "camisola",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_camisola.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "1. [ Vestuário ] Peça de roupa, geralmente com mangas, que se veste pela cabeça e que cobre o tronco.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_camisola.html",
+      "url": "https://dicionario.priberam.org/camisola"
+     },
+     "note": "pt-PT usage: sweater/jersey",
+     "equivalent": {"pt-BR": "suéter"},
+     "equivalent_gender": {"pt-BR": "mf"},
+     "equivalent_source": {
+      "quote": "Casaco fechado, ger. de lã, que se veste pela cabeça; PULÔVER; CAMISOLA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_suéter.txt",
+      "url": "https://www.aulete.com.br/suéter"
+     },
+     "lect": "pt-PT",
+     "default": true
+    },
+    {
+     "region_label": "BR",
+     "quote": "2. [Brasil] [ Vestuário ] Camisa comprida de dormir.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_camisola.html",
+      "url": "https://dicionario.priberam.org/camisola"
+     },
+     "note": "pt-BR: nightdress",
+     "default": true,
+     "equivalent": {"pt-PT": "camisa de dormir"},
+     "equivalent_gender": {"pt-PT": "f"},
+     "equivalent_source": {
+      "quote": "CAMISA DE DORMIR",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_camisa.txt",
+      "url": "https://dicionario.priberam.org/camisa"
+     },
+     "lect": "pt-BR",
+     "cues": ["dormir", "cama", "noite", "seda"],
+     "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "cueca",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_cueca.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "3. [ Vestuário ] Peça de roupa interior",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_cueca.html",
+      "url": "https://dicionario.priberam.org/cueca"
+     },
+     "note": "plural cuecas = underpants",
+     "lect": "both",
+     "default": true
+    },
+    {
+     "region_label": "PT",
+     "quote": "2. [Portugal, Informal] [ Futebol ] Forma de ultrapassar um adversário fazendo passar a bola por entre as pernas dele",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_cueca.html",
+      "url": "https://dicionario.priberam.org/cueca"
+     },
+     "note": "pt-PT football move; pt-BR equivalent caneta",
+     "lect": "pt-PT",
+     "cues": ["futebol", "bola", "jogador", "jogo", "drible"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "caneta"},
+     "equivalent_gender": {"pt-BR": "f"},
+     "equivalent_source": {
+      "quote": "Equivalente no português do Brasil: caneta",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_cueca.html",
+      "url": "https://dicionario.priberam.org/cueca"
+     }
+    },
+    {
+     "region_label": "PT",
+     "quote": "Lus. Peça íntima do vestuário feminino, o mesmo que calcinha (2)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_cueca.txt",
+      "url": "https://www.aulete.com.br/cueca"
+     },
+     "note": "pt-PT women's underwear; pt-BR calcinha",
+     "lect": "pt-PT",
+     "cues": ["mulher", "senhora", "feminina", "renda", "sutiã", "soutien"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "calcinha"},
+     "equivalent_gender": {"pt-BR": "f"},
+     "equivalent_source": {
+      "quote": "Lus. Peça íntima do vestuário feminino, o mesmo que calcinha (2)",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_cueca.txt",
+      "url": "https://www.aulete.com.br/cueca"
+     }
+    }
+   ]
+  },
+  {
+   "word": "peixe",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_peixe.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "4. [Brasil, Informal] Pessoa que é privilegiada por ser protegida de outra.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_peixe.html",
+      "url": "https://dicionario.priberam.org/peixe"
+     },
+     "note": "pt-BR figurative; sense 3 \"[Informal] Mulher vistosa.\" has no regional label",
+     "lect": "pt-BR"
+    }
+   ]
+  },
+  {
+   "word": "banheiro",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "3. [Portugal] Pessoa cuja actividade é a vigilância de praias ou estâncias balneares",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+      "url": "https://dicionario.priberam.org/banheiro"
+     },
+     "note": "pt-PT: lifeguard; BR sense 5 is the toilet room. dated in pt-PT; not the usual reading there (owner ruling, native speaker)",
+     "lect": "pt-PT",
+     "cues": ["praia", "mar", "nadador", "salvamento", "afogar", "afogado", "banhista"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "salva-vidas"},
+     "equivalent_gender": {"pt-BR": "mf"},
+     "equivalent_source": {
+      "quote": "NADADOR-SALVADOR, SALVA-VIDAS",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+      "url": "https://dicionario.priberam.org/banheiro"
+     }
+    },
+    {
+     "region_label": "BR",
+     "quote": "5. [Brasil] Compartimento dotado de equipamento sanitário que permite realizar as necessidades fisiológicas e a higiene pessoal. = CASA DE BANHO, CASINHA",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+      "url": "https://dicionario.priberam.org/banheiro"
+     },
+     "note": "pt-BR: toilet room; PT sense 3 is lifeguard",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {"pt-PT": "casa de banho"},
+     "equivalent_gender": {"pt-PT": "f"},
+     "equivalent_source": {
+      "quote": "CASA DE BANHO, CASINHA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_banheiro.html",
+      "url": "https://dicionario.priberam.org/banheiro"
+     }
+    }
+   ]
+  },
+  {
+   "word": "passadeira",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "14. [Brasil] Mulher que passa a roupa a ferro",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+      "url": "https://dicionario.priberam.org/passadeira"
+     },
+     "note": "pt-BR: ironing woman; PT sense 2 is pedestrian crossing",
+     "lect": "pt-BR",
+     "cues": ["roupa", "passar", "ferro", "lavadeira", "empregada"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-PT": "engomadeira"},
+     "equivalent_source": {
+      "quote": "ENGOMADEIRA",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+      "url": "https://dicionario.priberam.org/passadeira"
+     }
+    },
+    {
+     "region_label": "PT",
+     "quote": "2. [Portugal] Larga tira ou sinalização colocada sobre os pavimentos, destinada à passagem ou atravessamento dos peões . (Equivalente no português do Brasil: faixa de pedestres.)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+      "url": "https://dicionario.priberam.org/passadeira"
+     },
+     "note": "pt-PT: pedestrian crossing; BR ironing woman is sense 14",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "faixa de pedestres"},
+     "equivalent_gender": {"pt-BR": "f"},
+     "equivalent_source": {
+      "quote": "Equivalente no português do Brasil: faixa de pedestres",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_passadeira.html",
+      "url": "https://dicionario.priberam.org/passadeira"
+     }
+    }
+   ]
+  },
+  {
+   "word": "rato",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "8. [Brasil, Informal] Agente policial.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
+      "url": "https://dicionario.priberam.org/rato"
+     },
+     "note": "pt-BR slang: police officer",
+     "lect": "pt-BR"
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "Dispositivo que se liga ao computador e que serve para transmitir ordens por botões e alterar a posição do cursor sobre o monitor do computador. (Equivalente no português do Brasil: mouse.)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
+      "url": "https://dicionario.priberam.org/rato"
+     },
+     "note": "pt-PT computing sense (Priberam marks it [Informática]); pt-BR says mouse",
+     "before": [
+      "clicar com o",
+      "clique com o",
+      "cliquei com o",
+      "clicou com o",
+      "clicando com o",
+      "clicamos com o",
+      "botão direito do",
+      "botão esquerdo do",
+      "botão do",
+      "botões do",
+      "cursor do",
+      "ponteiro do",
+      "clique do",
+      "cliques do",
+      "clique no",
+      "cliques no",
+      "teclado e",
+      "teclado ou"
+     ],
+     "after": [
+      "usb",
+      "óptico",
+      "ótico",
+      "wireless",
+      "sem fio",
+      "sem fios",
+      "com fios",
+      "com roda",
+      "e teclado",
+      "e o teclado",
+      "do computador",
+      "de computador",
+      "para pc",
+      "para computador"
+     ],
+     "lect": "pt-PT",
+     "cues": [
+      "computador",
+      "clicar",
+      "clique",
+      "cliques",
+      "cliquei",
+      "clica",
+      "clicou",
+      "cursor",
+      "usb"
+     ],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "mouse"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "Dispositivo que se liga ao computador e que serve para transmitir ordens por botões e alterar a posição do cursor sobre o monitor do computador. (Equivalente no português do Brasil: mouse.)",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
+      "url": "https://dicionario.priberam.org/rato"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "Pequeno mamífero roedor da família dos murídeos, de cauda comprida, encontrado em todo o mundo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_rato.html",
+      "url": "https://dicionario.priberam.org/rato"
+     },
+     "note": "rodent sense, shared by both lects; no equivalent",
+     "before": [
+      "gato e",
+      "gato e o",
+      "veneno de",
+      "dentes de",
+      "urina do",
+      "pariu um",
+      "comeu um",
+      "comeu o",
+      "comendo um",
+      "comendo o",
+      "matou o",
+      "matou um"
+     ],
+     "after": [
+      "roeu",
+      "roía",
+      "roer",
+      "roem",
+      "roeram",
+      "fugiu",
+      "correu"
+     ],
+     "cues_source": "editorial",
+     "lect": "both",
+     "default": true
+    }
+   ]
+  },
+  {
+   "word": "legal",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "2. Conforme com a lei, ou por ela prescrito.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_legal.txt",
+      "url": "https://dicionario.priberam.org/legal"
+     },
+     "note": "lawful; shared sense, default in both lects",
+     "lect": "both",
+     "default": true
+    },
+    {
+     "region_label": "BR",
+     "quote": "4. [Brasil, Informal] Que denota qualidades positivas (ex.: óculos legais; filme legal; garota legal, sugestão legal ). [Equivalentes no português de Portugal: fixe, giro.]",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_legal.txt",
+      "url": "https://dicionario.priberam.org/legal"
+     },
+     "note": "pt-BR informal: good, nice; not the default",
+     "lect": "pt-BR",
+     "equivalent": {"pt-PT": "fixe"},
+     "equivalent_source": {
+      "quote": "Equivalentes no português de Portugal: fixe, giro.",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_legal.txt",
+      "url": "https://dicionario.priberam.org/legal"
+     }
+    }
+   ]
+  },
+  {
+   "word": "broche",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_broche.txt: nome masculino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "Jóia ou adorno com um alfinete para prender como enfeite na roupa",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_broche.txt",
+      "url": "https://dicionario.priberam.org/broche"
+     },
+     "note": "jewel/pin; shared sense, default in both lects",
+     "lect": "both",
+     "default": true
+    },
+    {
+     "region_label": "PT",
+     "quote": "5. [Portugal, Calão] Prática sexual que consiste em estimular o pénis com a boca ou com a língua. [Equivalente no português do Brasil: boquete.]",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_broche.txt",
+      "url": "https://dicionario.priberam.org/broche"
+     },
+     "note": "pt-PT vulgar: fellatio; no cues, never selected by context",
+     "lect": "pt-PT",
+     "equivalent": {"pt-BR": "boquete"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "Equivalente no português do Brasil: boquete.",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_broche.txt",
+      "url": "https://dicionario.priberam.org/broche"
+     }
+    }
+   ]
+  },
+  {
+   "word": "apelido",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_apelido.txt: nome masculino",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "1. [Portugal] Nome de família. = SOBRENOME",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_apelido.txt",
+      "url": "https://dicionario.priberam.org/apelido"
+     },
+     "note": "pt-PT: family name",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "sobrenome"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "Nome de família; SOBRENOME",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_apelido.txt",
+      "url": "https://www.aulete.com.br/apelido"
+     }
+    },
+    {
+     "region_label": "BR",
+     "quote": "coloq Alcunha dada a alguém, a uma cidade ou povo",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/michaelis_apelido.txt",
+      "url": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/apelido"
+     },
+     "note": "pt-BR: nickname",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {"pt-PT": "alcunha"},
+     "equivalent_gender": {"pt-PT": "f"},
+     "equivalent_source": {
+      "quote": "coloq Alcunha dada a alguém, a uma cidade ou povo",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/michaelis_apelido.txt",
+      "url": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/apelido"
+     }
+    }
+   ]
+  },
+  {
+   "word": "pica",
+   "gender": "f",
+   "gender_source": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_pica.txt: nome feminino",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "Injecção .",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_pica.txt",
+      "url": "https://dicionario.priberam.org/pica"
+     },
+     "note": "pt-PT informal: injection",
+     "lect": "pt-PT"
+    },
+    {
+     "region_label": "BR",
+     "quote": "9. [Brasil, Calão] Órgão sexual masculino. = PÉNIS",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_pica.txt",
+      "url": "https://dicionario.priberam.org/pica"
+     },
+     "note": "pt-BR vulgar: penis",
+     "lect": "pt-BR",
+     "equivalent": {"pt-PT": "pénis"},
+     "equivalent_gender": {"pt-PT": "m"},
+     "equivalent_source": {
+      "quote": "PÉNIS",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_pica.txt",
+      "url": "https://dicionario.priberam.org/pica"
+     }
+    },
+    {
+     "region_label": "PT",
+     "quote": "12. [Portugal, Informal] Pessoa que verifica a validade de bilhetes em transportes colectivos",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_pica.txt",
+      "url": "https://dicionario.priberam.org/pica"
+     },
+     "note": "pt-PT informal: ticket inspector; no sourced pt-BR word in the entry text",
+     "lect": "pt-PT"
+    }
+   ]
+  },
+  {
+   "word": "grosso",
+   "senses": [
+    {
+     "region_label": "PT",
+     "quote": "14. [Portugal, Informal] Que ingeriu demasiada bebida alcoólica",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_grosso.txt",
+      "url": "https://dicionario.priberam.org/grosso"
+     },
+     "note": "pt-PT informal: drunk",
+     "lect": "pt-PT"
+    },
+    {
+     "region_label": "BR",
+     "quote": "Bras. Pop. Mal-educado, rude, grosseiro",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_grosso.txt",
+      "url": "https://www.aulete.com.br/grosso"
+     },
+     "note": "pt-BR popular: rude",
+     "lect": "pt-BR",
+     "equivalent": {"pt-PT": "mal-educado"},
+     "equivalent_source": {
+      "quote": "Bras. Pop. Mal-educado, rude, grosseiro",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_grosso.txt",
+      "url": "https://www.aulete.com.br/grosso"
+     }
+    }
+   ]
+  },
+  {
+   "word": "esquisito",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "Bras. Feio (de mau aspecto ou mal vestido)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/aulete_esquisito.txt",
+      "url": "https://www.aulete.com.br/esquisito"
+     },
+     "note": "pt-BR: ugly",
+     "lect": "pt-BR"
+    },
+    {
+     "region_label": "BR",
+     "quote": "7. [Brasil] Lugar deserto. = ERMO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_esquisito.txt",
+      "url": "https://dicionario.priberam.org/esquisito"
+     },
+     "note": "pt-BR: deserted place",
+     "lect": "pt-BR",
+     "equivalent": {"pt-PT": "ermo"},
+     "equivalent_source": {
+      "quote": "ERMO",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_esquisito.txt",
+      "url": "https://dicionario.priberam.org/esquisito"
+     }
+    }
+   ]
+  },
+  {
+   "word": "rojão",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "Pedaço de carne de porco frita, mas não reduzida a torresmo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html",
+      "url": "https://dicionario.priberam.org/rojão"
+     },
+     "note": "the dish is Portuguese; Brazil uses the same word for it (owner ruling, native speaker)",
+     "lect": "both",
+     "default": true,
+     "cues": ["comer", "comi", "comeu", "porco", "carne", "prato", "almoço", "jantar", "minhota", "restaurante", "receita", "fritos"],
+     "cues_source": "editorial"
+    },
+    {
+     "region_label": "BR",
+     "quote": "Foguete.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html",
+      "url": "https://dicionario.priberam.org/rojão"
+     },
+     "note": "pt-BR: firework rocket",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {"pt-PT": "foguete"},
+     "equivalent_gender": {"pt-PT": "m"},
+     "equivalent_source": {
+      "quote": "Foguete.",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_rojão.html",
+      "url": "https://dicionario.priberam.org/rojão"
+     }
+    }
+   ]
+  },
+  {
+   "word": "arquivo",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "Lugar ou edifício onde se guardam documentos.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
+      "url": "https://dicionario.priberam.org/arquivo"
+     },
+     "note": "archive sense, shared by both lects; no equivalent",
+     "before": [
+      "queima de"
+     ],
+     "after": [
+      "municipal",
+      "nacional",
+      "distrital",
+      "regional",
+      "histórico",
+      "público",
+      "morto",
+      "geral",
+      "central",
+      "secreto",
+      "paroquial",
+      "diocesano",
+      "arquidiocesano",
+      "da ditadura",
+      "da pide",
+      "da torre do tombo"
+     ],
+     "cues_source": "editorial",
+     "lect": "both",
+     "default": true
+    },
+    {
+     "region_label": "BR",
+     "quote": "Conjunto de dados gravados no suporte físico de um sistema informático. (Equivalente no português de Portugal: ficheiro.)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
+      "url": "https://dicionario.priberam.org/arquivo"
+     },
+     "note": "pt-BR computing sense: data stored on a computer; the cues select it, without a cue no equivalent is returned",
+     "before": [
+      "salvei o",
+      "salve o",
+      "salvar o",
+      "salvou o",
+      "baixei o",
+      "baixe o",
+      "baixar o",
+      "anexar o",
+      "anexei o",
+      "salvei os",
+      "salve os",
+      "salvar os",
+      "baixar os",
+      "baixe os"
+     ],
+     "after": [
+      "pdf",
+      "zip",
+      "rar",
+      "mp3",
+      "mp4",
+      "txt",
+      "csv",
+      "docx",
+      "xlsx",
+      "jpg",
+      "png",
+      "exe",
+      "de texto",
+      "de áudio",
+      "de vídeo",
+      "de imagem",
+      "de configuração",
+      "em pdf",
+      "executável",
+      "compactado"
+     ],
+     "lect": "pt-BR",
+     "cues": [
+      "computador",
+      "salvar",
+      "salve",
+      "salvei",
+      "baixar",
+      "baixei",
+      "download",
+      "upload",
+      "anexar",
+      "pdf",
+      "zip",
+      "backup",
+      "disco",
+      "clicar",
+      "clique"
+     ],
+     "cues_source": "editorial",
+     "equivalent": {"pt-PT": "ficheiro"},
+     "equivalent_gender": {"pt-PT": "m"},
+     "equivalent_source": {
+      "quote": "Conjunto de dados gravados no suporte físico de um sistema informático. (Equivalente no português de Portugal: ficheiro.)",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_arquivo.html",
+      "url": "https://dicionario.priberam.org/arquivo"
+     }
+    }
+   ]
+  },
+  {
+   "word": "ficheiro",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_ficheiro.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "Conjunto de dados gravados no suporte físico de um sistema informático. (Equivalente no português do Brasil: arquivo.)",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_ficheiro.html",
+      "url": "https://dicionario.priberam.org/ficheiro"
+     },
+     "note": "pt-PT computing sense; Michaelis lists the pt-BR use as colloquial (coloq) in its computing sense",
+     "lect": "pt-PT",
+     "default": true,
+     "equivalent": {"pt-BR": "arquivo"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "Conjunto de dados gravados no suporte físico de um sistema informático. (Equivalente no português do Brasil: arquivo.)",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/priberam_ficheiro.html",
+      "url": "https://dicionario.priberam.org/ficheiro"
+     }
+    }
+   ]
+  },
+  {
+   "word": "tela",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_tela.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "BR",
+     "quote": "Superfície fluorescente sobre a qual se forma a imagem nos tubos catódicos (televisão, informática, etc.). = ECRÃ",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_tela.html",
+      "url": "https://dicionario.priberam.org/tela"
+     },
+     "note": "pt-BR device screen sense; pt-PT says ecrã. Chosen without a cue. The projection screen (Superfície, geralmente branca, na qual se projectam vistas fixas ou animadas. = ECRÃ) is the same equivalent and is not stored",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {"pt-PT": "ecrã"},
+     "equivalent_gender": {"pt-PT": "m"},
+     "equivalent_source": {
+      "quote": "ECRÃ",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_tela.html",
+      "url": "https://dicionario.priberam.org/tela"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "O tecido em que se pintam os quadros desde que, postos no cavalete, se lhes dá a primeira mão de pintura.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_tela.html",
+      "url": "https://dicionario.priberam.org/tela"
+     },
+     "note": "painting sense (Pintura): the canvas a painter uses; both lects; no equivalent",
+     "lect": "both",
+     "cues": ["pintor", "pintora", "pintores", "pintoras", "pintura", "pinturas", "pintar", "pintou", "pintaram", "pintava", "pintada", "pintadas", "pintado", "pintados", "óleo", "óleos", "pincel", "pincéis", "cavalete", "cavaletes", "aguarela", "aguarelas", "aquarela", "aquarelas", "acrílico"],
+     "cues_source": "editorial"
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "Tecido de (algodão, linho ou cânhamo).",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_tela.html",
+      "url": "https://dicionario.priberam.org/tela"
+     },
+     "note": "cloth sense; both lects; no equivalent",
+     "lect": "both",
+     "cues": ["tecido", "linho", "algodão"],
+     "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "salvar",
+   "pos": "verb",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "Inform Armazenar dados digitalizados para serem disponibilizados quando houver necessidade; gravar.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/salvar-gravar/michaelis_salvar.txt",
+      "url": "https://michaelis.uol.com.br/moderno-portugues/busca/portugues-brasileiro/salvar"
+     },
+     "note": "pt-BR computing sense: store data on a digital medium. No dictionary gives a regional mark for this sense. The pt-BR lect comes from two Brazilian dictionaries that list the sense (Michaelis, Aulete), from the Ciberdúvidas answer and from corpus counts, not from a dictionary mark. guardar is the second pt-PT equivalent; the owner of this table, a native speaker, gives gravar as the usual form.",
+     "after": [
+      "com outro nome",
+      "em formato",
+      "em formatos",
+      "na agenda",
+      "nos favoritos",
+      "nos meus favoritos",
+      "nos meus documentos",
+      "na pasta",
+      "no disco",
+      "no pendrive",
+      "no celular",
+      "no computador",
+      "no pc"
+     ],
+     "lect": "pt-BR",
+     "cues": ["arquivo", "arquivos", "planilha", "planilhas", "alterações", "pdf", "docx", "xlsx", "jpg", "png", "zip", "nuvem", "pendrive", "backup", "rascunho", "download", "senha", "senhas", "configurações"],
+     "cues_source": "editorial",
+     "equivalent": {"pt-PT": "gravar"},
+     "equivalent_source": {
+      "quote": "GRAVAR, GUARDAR",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/salvar-gravar/priberam_salvar.txt",
+      "url": "https://dicionario.priberam.org/salvar"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "Tirar ou livrar de um perigo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/false-friends/salvar-gravar/priberam_salvar.txt",
+      "url": "https://dicionario.priberam.org/salvar"
+     },
+     "note": "rescue sense, shared by both lects; no equivalent",
+     "after": [
+      "vidas",
+      "a vida",
+      "as vidas",
+      "uma vida",
+      "muitas vidas",
+      "mais vidas",
+      "o mundo",
+      "o planeta",
+      "a humanidade",
+      "a terra",
+      "empregos",
+      "empresas",
+      "a economia",
+      "os bancos",
+      "a princesa",
+      "o arquivo público",
+      "o arquivo municipal",
+      "o arquivo nacional",
+      "o arquivo histórico",
+      "os arquivos da ditadura",
+      "a nuvem"
+     ],
+     "cues_source": "editorial",
+     "lect": "both",
+     "default": true
+    }
+   ]
+  },
+  {
+   "word": "lixeira",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "4. [Figurado, Por extensão] Local muito sujo ou com muito lixo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
+      "url": "https://dicionario.priberam.org/lixeira"
+     },
+     "note": "figurative use, the same in both variants; no equivalent",
+     "lect": "both",
+     "before": [
+      "está uma",
+      "estava uma",
+      "ficou uma",
+      "virou uma",
+      "vira uma",
+      "parece uma",
+      "parecia uma",
+      "parecendo uma"
+     ],
+     "after": [
+      "da história",
+      "da política",
+      "humana"
+     ],
+     "cues_source": "editorial"
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "2. Recipiente, pequeno ou médio, de vários formatos, no qual se coloca o lixo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
+      "url": "https://dicionario.priberam.org/lixeira"
+     },
+     "note": "pt-BR: the waste bin, indoors too",
+     "before": [
+      "lixo na",
+      "lixo numa",
+      "lixo em uma"
+     ],
+     "after": [
+      "da cozinha",
+      "do banheiro",
+      "do toalete",
+      "do quarto",
+      "da sala",
+      "do escritório",
+      "da garagem",
+      "da casa",
+      "de pedal",
+      "com pedal",
+      "de plástico",
+      "de reciclagem"
+     ],
+     "cues_source": "editorial",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {
+      "pt-PT": "caixote do lixo"
+     },
+     "equivalent_gender": {
+      "pt-PT": "m"
+     },
+     "equivalent_source": {
+      "ruling": {
+       "by": "repository owner, native pt-PT speaker",
+       "quote": "yes for all, in pt-PT lixeira is usually the outside place where garbage ends, sometimes in open air, it' not the one we have inside the home."
+      }
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "1. Lugar onde se deposita o lixo (ex.: lixeira municipal ). = MONTUREIRA, MONTURO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
+      "url": "https://dicionario.priberam.org/lixeira"
+     },
+     "note": "the outdoor dump, in both variants; the only sense in pt-PT, per the owner ruling. No equivalent.",
+     "lect": "both",
+     "default": true,
+     "cues": ["municipal", "municipais", "céu", "clandestina", "clandestinas", "ilegal", "ilegais", "entulho", "aterro"],
+     "cues_source": "editorial"
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "2. Recipiente, pequeno ou médio, de vários formatos, no qual se coloca o lixo.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_lixeira.html",
+      "url": "https://dicionario.priberam.org/lixeira"
+     },
+     "note": "pt-BR computing use of the bin sense: the place for deleted files. No saved source gives the pt-PT interface term, so the word stays.",
+     "before": [
+      "esvaziar a",
+      "esvazie a",
+      "restaurar da",
+      "restaure da",
+      "recuperar da",
+      "recupere da",
+      "excluído da",
+      "excluídos da",
+      "apagado da",
+      "apagados da",
+      "deletado da",
+      "deletados da",
+      "removido da",
+      "removidos da",
+      "arraste para a",
+      "arrastar para a",
+      "mover para a",
+      "movido para a",
+      "ícone de",
+      "ícone da"
+     ],
+     "after": [
+      "do windows",
+      "do computador",
+      "do sistema",
+      "do mac",
+      "do drive",
+      "do google drive",
+      "do gmail",
+      "do email",
+      "do outlook",
+      "do desktop",
+      "do celular"
+     ],
+     "lect": "pt-BR",
+     "cues": ["computador", "arquivo", "arquivos", "esvaziar", "esvazie", "restaurar", "restaure", "windows", "desktop", "e-mail", "email"],
+     "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "suco",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_suco.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "3. Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUMO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_suco.html",
+      "url": "https://dicionario.priberam.org/suco"
+     },
+     "note": "pt-BR: the drink, fruit or vegetable juice. No dictionary gives a regional mark; the owner of this table, a native pt-PT speaker, rules that pt-PT uses sumo for the drink.",
+     "before": [
+      "copo de",
+      "copos de",
+      "garrafa de",
+      "garrafas de",
+      "jarra de",
+      "jarras de",
+      "tomou um",
+      "tomar um",
+      "tomei um",
+      "bebeu um",
+      "bebi um",
+      "beber um",
+      "pediu um",
+      "está tomando",
+      "está bebendo",
+      "você bebe"
+     ],
+     "after": [
+      "de laranja",
+      "de limão",
+      "de limões",
+      "de uva",
+      "de uvas",
+      "de maçã",
+      "de maçãs",
+      "de fruta",
+      "de frutas",
+      "de tomate",
+      "de maracujá",
+      "de cenoura",
+      "de caju",
+      "de açaí",
+      "de abacaxi",
+      "de groselha",
+      "de graviola",
+      "de goiaba",
+      "de manga",
+      "de melancia",
+      "de morango",
+      "de beterraba",
+      "de romã",
+      "de toranja",
+      "natural",
+      "naturais",
+      "de caixinha"
+     ],
+     "cues_source": "editorial",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {
+      "pt-PT": "sumo"
+     },
+     "equivalent_gender": {
+      "pt-PT": "m"
+     },
+     "equivalent_source": {
+      "quote": "Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUMO",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_suco.html",
+      "url": "https://dicionario.priberam.org/suco"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "suco gástrico • [ Fisiologia ] • [ Fisiologia ] Líquido segregado pelo estômago.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_suco.html",
+      "url": "https://dicionario.priberam.org/suco"
+     },
+     "note": "physiology term, the same in both variants; no equivalent",
+     "after": [
+      "gástrico",
+      "gástricos",
+      "intestinal",
+      "intestinais",
+      "pancreático",
+      "pancreáticos",
+      "digestivo",
+      "digestivos",
+      "entérico",
+      "biliar"
+     ],
+     "lect": "both",
+     "cues": [
+      "gástrico",
+      "gástricos",
+      "intestinal",
+      "intestinais",
+      "pancreático",
+      "pancreáticos",
+      "digestivo",
+      "digestivos",
+      "entérico",
+      "biliar",
+      "estômago"
+     ],
+     "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "pedestre",
+   "gender": "mf",
+   "gender_source": "Languages/Portuguese/Orthography and Dictionaries/priberam_pedestre.html: nome de dois géneros (senses 5 and 6); senses 1 to 4 are adjective de dois géneros",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "5. Pessoa que anda a pé. = PEÃO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pedestre.html",
+      "url": "https://dicionario.priberam.org/pedestre"
+     },
+     "note": "the person on foot; pt-PT uses peão. The owner ruling covers this sense only.",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {
+      "pt-PT": "peão"
+     },
+     "equivalent_gender": {
+      "pt-PT": "m"
+     },
+     "equivalent_plural": {
+      "pt-PT": "peões"
+     },
+     "equivalent_source": {
+      "ruling": {
+       "by": "repository owner, native pt-PT speaker",
+       "quote": "agree with the 4",
+       "question": "do these four pt-BR to pt-PT swaps hold? Priberam lists each pair as synonyms with no country label, so I need your ruling, as for sorvete → gelado: (1) videogame → videojogo, (2) pedestre (the person, not percurso pedestre) → peão, (3) abacaxi → ananás, (4) garota → rapariga. My recommendation: yes to 1 and 2. For 3, yes only if abacaxi is not also the everyday word for one kind of the fruit in Portugal. For 4, yes except garota de programa and the \"girlfriend\" sense."
+      },
+      "quote": "Pessoa que anda a pé. = PEÃO",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pedestre.html",
+      "url": "https://dicionario.priberam.org/pedestre"
+     },
+     "equivalent_plural_source": {
+      "quote": "Plural: peões.",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_peão.html",
+      "url": "https://dicionario.priberam.org/peão"
+     }
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "3. Que se faz a pé (ex.: percurso pedestre ). = PEDONAL",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_pedestre.html",
+      "url": "https://dicionario.priberam.org/pedestre"
+     },
+     "note": "the adjective, the same word in both variants; no equivalent. The cues are editorial: a cue word anywhere in the sentence keeps the word, including in a sentence that names a person.",
+     "before": [
+      "percurso",
+      "percursos",
+      "passeio",
+      "passeios",
+      "trilho",
+      "trilhos",
+      "trilha",
+      "trilhas",
+      "caminho",
+      "caminhos",
+      "circuito",
+      "circuitos",
+      "rota",
+      "rotas",
+      "roteiro",
+      "roteiros",
+      "via",
+      "vias",
+      "rua",
+      "ruas",
+      "avenida",
+      "avenidas",
+      "praça",
+      "praças",
+      "espaço",
+      "espaços",
+      "zona",
+      "zonas",
+      "área",
+      "áreas",
+      "passagem",
+      "passagens",
+      "passarela",
+      "passarelas",
+      "travessia",
+      "travessias",
+      "faixa",
+      "faixas",
+      "calçada",
+      "calçadas",
+      "calçadão",
+      "calçadões",
+      "ponte",
+      "pontes",
+      "túnel",
+      "túneis",
+      "trânsito",
+      "tráfego",
+      "circulação",
+      "circulações",
+      "acesso",
+      "acessos",
+      "orientação",
+      "atividade",
+      "atividades",
+      "prova",
+      "provas",
+      "caminhada",
+      "caminhadas",
+      "estátua",
+      "estátuas"
+     ],
+     "lect": "both",
+     "cues": [
+      "percurso",
+      "percursos",
+      "passeio",
+      "passeios",
+      "corrida",
+      "corridas",
+      "estátua",
+      "estátuas",
+      "trilho",
+      "trilhos",
+      "trilha",
+      "trilhas",
+      "ponte",
+      "pontes",
+      "prosa",
+      "faixa",
+      "faixas",
+      "via",
+      "vias",
+      "zona",
+      "zonas",
+      "rota",
+      "rotas",
+      "acesso",
+      "acessos",
+      "caminho",
+      "caminhos",
+      "tráfego",
+      "tráfegos",
+      "fluxo",
+      "fluxos",
+      "circulação",
+      "circulações",
+      "travessia",
+      "travessias",
+      "caminhada",
+      "caminhadas",
+      "passagem",
+      "passagens",
+      "passarela",
+      "passarelas",
+      "calçadão",
+      "calçadões",
+      "área",
+      "áreas",
+      "circuito",
+      "circuitos",
+      "roteiro",
+      "roteiros",
+      "itinerário",
+      "itinerários",
+      "visita",
+      "visitas",
+      "excursão",
+      "excursões",
+      "mobilidade",
+      "mobilidades",
+      "turismo",
+      "viaduto",
+      "viadutos",
+      "semáforo",
+      "semáforos",
+      "maratona",
+      "maratonas",
+      "prova",
+      "provas",
+      "entrada",
+      "entradas",
+      "portão",
+      "portões",
+      "estilo",
+      "estilos",
+      "linguagem",
+      "linguagens",
+      "trajeto",
+      "trajetos",
+      "trajecto",
+      "trajectos"
+     ],
+     "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "abacaxi",
+   "gender": "m",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_abacaxi.html: nome masculino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "2. Fruto dessa planta. = ANANÁS",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_abacaxi.html",
+      "url": "https://dicionario.priberam.org/abacaxi"
+     },
+     "note": "the fruit; pt-PT uses ananás",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {
+      "pt-PT": "ananás"
+     },
+     "equivalent_gender": {
+      "pt-PT": "m"
+     },
+     "equivalent_plural": {
+      "pt-PT": "ananases"
+     },
+     "equivalent_source": {
+      "ruling": {
+       "by": "repository owner, native pt-PT speaker",
+       "quote": "agree with the 4",
+       "question": "do these four pt-BR to pt-PT swaps hold? Priberam lists each pair as synonyms with no country label, so I need your ruling, as for sorvete → gelado: (1) videogame → videojogo, (2) pedestre (the person, not percurso pedestre) → peão, (3) abacaxi → ananás, (4) garota → rapariga. My recommendation: yes to 1 and 2. For 3, yes only if abacaxi is not also the everyday word for one kind of the fruit in Portugal. For 4, yes except garota de programa and the \"girlfriend\" sense."
+      },
+      "quote": "Fruto dessa planta. = ANANÁS",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_abacaxi.html",
+      "url": "https://dicionario.priberam.org/abacaxi"
+     },
+     "equivalent_plural_source": {
+      "quote": "Plural: ananases.",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_ananás.html",
+      "url": "https://dicionario.priberam.org/ananás"
+     }
+    },
+    {
+     "region_label": "BR regional",
+     "quote": "4. [Brasil] Dificuldade, problema.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_abacaxi.html",
+      "url": "https://dicionario.priberam.org/abacaxi"
+     },
+     "note": "figurative senses 3 and 4 and descascar um abacaxi (to solve a difficulty); the word stays, an editorial limit that the ruling does not state. A cue word keeps the word also in a literal sentence about peeling the fruit.",
+     "lect": "pt-BR",
+     "cues": [
+      "descascar",
+      "descascando",
+      "descascou",
+      "descascamos",
+      "descascam",
+      "descascaram",
+      "descascaria",
+      "descasque",
+      "descasquei",
+      "descascado",
+      "problema",
+      "problemas",
+      "descasca",
+      "descasco",
+      "descascas",
+      "descascava",
+      "descascavam",
+      "descasquem",
+      "descascasse",
+      "descascassem",
+      "descascará",
+      "descascarão",
+      "descascariam",
+      "descascarei",
+      "descascaremos",
+      "descascada",
+      "descascarem",
+      "descascarmos",
+      "descasquemos",
+      "descascávamos",
+      "resolver",
+      "resolvendo",
+      "resolveu",
+      "resolvi",
+      "resolvemos",
+      "resolveram",
+      "resolve",
+      "resolvo",
+      "resolvia",
+      "resolvido",
+      "resolva",
+      "resolverá"
+     ],
+     "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "garota",
+   "gender": "f",
+   "gender_source": "tugalex gender table; Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html: nome feminino",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "2. Jovem do sexo feminino. = MENINA",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html",
+      "url": "https://dicionario.priberam.org/garota"
+     },
+     "note": "the young woman; sense 1, a female child, is also = MENINA. Priberam does not name rapariga here: the equivalent rests on the ruling alone.",
+     "lect": "pt-BR",
+     "default": true,
+     "equivalent": {
+      "pt-PT": "rapariga"
+     },
+     "equivalent_gender": {
+      "pt-PT": "f"
+     },
+     "equivalent_source": {
+      "ruling": {
+       "by": "repository owner, native pt-PT speaker",
+       "quote": "agree with the 4",
+       "question": "do these four pt-BR to pt-PT swaps hold? Priberam lists each pair as synonyms with no country label, so I need your ruling, as for sorvete → gelado: (1) videogame → videojogo, (2) pedestre (the person, not percurso pedestre) → peão, (3) abacaxi → ananás, (4) garota → rapariga. My recommendation: yes to 1 and 2. For 3, yes only if abacaxi is not also the everyday word for one kind of the fruit in Portugal. For 4, yes except garota de programa and the \"girlfriend\" sense."
+      }
+     }
+    },
+    {
+     "region_label": "BR regional",
+     "quote": "garota de programa • [Brasil] Mulher ou jovem que vende os seus serviços sexuais sem se expor na rua, geralmente com negociação ou marcação.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html",
+      "url": "https://dicionario.priberam.org/garota"
+     },
+     "note": "garota de programa; the word stays",
+     "lect": "pt-BR",
+     "cues": [
+      "programa",
+      "programas"
+     ],
+     "cues_source": "editorial"
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "3. Pessoa do sexo feminino com quem se namora. = NAMORADA, PEQUENA",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_garota.html",
+      "url": "https://dicionario.priberam.org/garota"
+     },
+     "note": "the girlfriend; the word stays. The cues minha, sua, tua and dele also keep the word in other sentences, for example about a daughter.",
+     "lect": "pt-BR",
+     "cues": [
+      "namorar",
+      "namorando",
+      "namorei",
+      "namorou",
+      "namoramos",
+      "namoram",
+      "namoro",
+      "namorado",
+      "namorados",
+      "namorada",
+      "namoradas",
+      "minha",
+      "sua",
+      "tua",
+      "dele"
+     ],
+     "cues_source": "editorial"
+    }
+   ]
+  },
+  {
+   "word": "gelado",
+   "gender": "m",
+   "gender_source": "Languages/Portuguese/Orthography and Dictionaries/priberam_gelado.html: nome masculino (senses 7 and 8)",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "1. Coberto de gelo; muito frio.",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_gelado.html",
+      "url": "https://dicionario.priberam.org/gelado"
+     },
+     "note": "the adjective (chá gelado, vento gelado), the same in both variants; no equivalent. The word stays unless a neighbour phrase proves the noun.",
+     "lect": "both",
+     "default": true
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "7. Sobremesa congelada, doce e aromatizada, feita geralmente de água, leite ou sumo de frutas. = SORVETE",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_gelado.html",
+      "url": "https://dicionario.priberam.org/gelado"
+     },
+     "note": "the noun, ice cream: pt-BR says sorvete. Only a neighbour phrase that needs the noun selects this sense, because the adjective has the same form.",
+     "lect": "pt-PT",
+     "before": [
+      "bola de",
+      "bolas de",
+      "cone de",
+      "cones de",
+      "colher de",
+      "balde de",
+      "embalagem de",
+      "porção de",
+      "fábrica de",
+      "fábricas de",
+      "fabricantes de",
+      "máquina de",
+      "máquinas de",
+      "formas de",
+      "fila de",
+      "consumo de",
+      "produção de",
+      "indústria dos",
+      "mundo dos",
+      "comer um",
+      "comer o",
+      "comer os",
+      "comi um",
+      "comeu um",
+      "comprar um",
+      "comprei um",
+      "quero um",
+      "gostaria de um",
+      "lamber um",
+      "lambam um",
+      "experimentar um",
+      "partilhar o meu"
+     ],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "sorvete"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "Sobremesa congelada, doce e aromatizada, feita geralmente de água, leite ou sumo de frutas. = SORVETE",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_gelado.html",
+      "url": "https://dicionario.priberam.org/gelado"
+     }
+    }
+   ]
+  },
+  {
+   "word": "sumo",
+   "gender": "m",
+   "gender_source": "Languages/Portuguese/Orthography and Dictionaries/priberam_sumo.html: nome masculino (sumo 2, sense 1)",
+   "senses": [
+    {
+     "region_label": "no regional label",
+     "quote": "4. Muito grande (ex.: assunto de suma importância; fala com suma elegância; missão de suma responsabilidade; suma relevância de uma decisão ). = ELEVADO, EXTREMO, MÁXIMO, SUPREMO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_sumo.html",
+      "url": "https://dicionario.priberam.org/sumo"
+     },
+     "note": "the adjective (sumo pontífice, de sumo interesse), the same in both variants. The noun for the highest point and the sport (pt-BR sumô) stay too; no equivalent. The word stays unless a neighbour phrase proves the drink.",
+     "lect": "both",
+     "default": true
+    },
+    {
+     "region_label": "no regional label",
+     "quote": "1. Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUCO",
+     "source": {
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_sumo.html",
+      "url": "https://dicionario.priberam.org/sumo"
+     },
+     "note": "the drink or the juice of a fruit: pt-BR says suco. Only a neighbour phrase that needs the drink selects this sense, because the adjective and the sport have the same form.",
+     "lect": "pt-PT",
+     "before": [
+      "copo de",
+      "copos de",
+      "garrafa de",
+      "garrafas de",
+      "pacote de",
+      "pacotes de",
+      "jarro de",
+      "jarros de"
+     ],
+     "after": [
+      "de laranja",
+      "de limão",
+      "de uva",
+      "de uvas",
+      "de maçã",
+      "de pera",
+      "de fruta",
+      "de frutas",
+      "de frutos",
+      "de maracujá",
+      "de melancia",
+      "de ananás",
+      "de romã",
+      "de alperce",
+      "de pêssego",
+      "de arando",
+      "natural",
+      "naturais"
+     ],
+     "cues_source": "editorial",
+     "equivalent": {"pt-BR": "suco"},
+     "equivalent_gender": {"pt-BR": "m"},
+     "equivalent_source": {
+      "quote": "1. Líquido orgânico extraído ou libertado de uma matéria vegetal ou animal. = SUCO",
+      "papers": "Languages/Portuguese/Orthography and Dictionaries/priberam_sumo.html",
+      "url": "https://dicionario.priberam.org/sumo"
+     }
+    }
+   ]
+  }
+ ]
+}

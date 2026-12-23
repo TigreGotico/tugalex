@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tugalex"
 dynamic = ["version"]
-description = "A lexicon handler and linguistic utility for Portuguese dialects"
+description = "A Portuguese word list, noun and given-name gender, and variant and false-friend data"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 requires-python = ">=3.11"
 dependencies = []
-keywords = ["portuguese", "nlp", "lexicon", "phonetics", "ipa", "syllables", "orthography", "ao1990"]
+keywords = ["portuguese", "nlp", "lexicon", "gender"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: Apache Software License",
@@ -27,12 +27,15 @@ test = ["pytest"]
 Homepage = "https://github.com/TigreGotico/tugalex"
 Repository = "https://github.com/TigreGotico/tugalex"
 
+[tool.pytest.ini_options]
+markers = ["network: downloads from Hugging Face; runs only with TUGALEX_NETWORK=1"]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["tugalex*"]
 
 [tool.setuptools.package-data]
-tugalex = ["data/*.csv", "data/*.csv.gz"]
+tugalex = ["data/*.csv", "data/*.csv.gz", "data/*.json"]
 
 [tool.setuptools.dynamic]
 version = { attr = "tugalex.version.VERSION_STR" }
