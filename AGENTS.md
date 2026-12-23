@@ -21,7 +21,7 @@ The documentation starts at [docs/index.md](docs/index.md).
 | `tugalex/data/` | The packaged datasets ([datasets.md](docs/datasets.md)) |
 | `scripts/` | The build scripts for the datasets and their override files |
 | `tests/`, `examples/` | The pytest suite and one runnable script for each feature |
-| `docs/` | The documentation; `docs/img/` holds the figure scripts, their JSON data and the SVG files |
+| `docs/` | The documentation; `docs/img/` holds the figure scripts, their JSON data and the PNG files |
 | `*.ipynb` | An analysis notebook for the phonetic lexicon dataset on Hugging Face |
 
 ## Setup and tests

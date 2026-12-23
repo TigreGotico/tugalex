@@ -25,10 +25,7 @@ This page lists the datasets under `tugalex/data/`, says how to rebuild each one
 
 The two gender lists use the values `m`, `f` and `mf`. The noun list also holds words with an empty gender: closed-class words that take no gender.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/gender-rows-dark.svg">
-  <img alt="Rows of each gender value in the two gender lists. Noun exceptions: 14,319 masculine, 3,663 feminine, 5,316 both genders, 176 none. Given names: 5,010 masculine, 4,694 feminine, 683 both genders." src="img/gender-rows.svg">
-</picture>
+![Rows of each gender value in the two gender lists. Noun exceptions: 14,319 masculine, 3,663 feminine, 5,316 both genders, 176 none. Given names: 5,010 masculine, 4,694 feminine, 683 both genders.](img/gender-rows.png)
 
 | Gender value | Noun exceptions | Given names |
 | --- | ---: | ---: |
