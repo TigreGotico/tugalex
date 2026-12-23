@@ -9,6 +9,11 @@ on:
       - 'requirements*.txt'
       - 'requirements/**'
       - '**/LICENSE*'
+      - '**/LICENCE*'
+      - '**/NOTICE*'
+      - '**/COPYING*'
+      - 'tugalex/data/**'
+      - '!tugalex/data/**/*.py'
       - '.github/workflows/license_check.yml'
   workflow_dispatch:
 
