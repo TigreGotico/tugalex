@@ -49,7 +49,7 @@ Use uv, never pip. Each `verify` command calls `python`, so run `source .venv/bi
 3. Run `python scripts/build_noun_gender.py`. It downloads 60 MB from kaikki.org, or reads a local copy with `--source PATH`. If other words change too, the download is newer than the data: say so in the pull request.
 4. Run `uv run --no-project --with matplotlib python docs/img/plot_gender_rows.py`.
 5. Run `uv pip install -U --prerelease=allow text2spoken`, then `python scripts/export_text2spoken_genders.py`.
-6. Run the full test suite. It fails while a count or a text2spoken version on `docs/datasets.md` or `docs/index.md` is old, and while `MASCULINE_WITH_A_FEMININE_ENDING` in `tests/test_noun_gender.py` does not agree with a masculine noun in `-ção`, `-dade`, `-agem` or `-idão`.
+6. Run the full test suite. It fails while a noun count or a text2spoken version on `docs/datasets.md` or `docs/index.md` is old, and while `MASCULINE_WITH_A_FEMININE_ENDING` in `tests/test_noun_gender.py` does not agree with a masculine noun in `-ção`, `-dade`, `-agem` or `-idão`.
 
 ## Before you push
 

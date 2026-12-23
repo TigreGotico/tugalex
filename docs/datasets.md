@@ -64,7 +64,7 @@ Count the rows of a packaged file with the standard library:
 
 `exports/text2spoken_pt_noun_gender.json` replaces the last two steps, TugaLex and the endings, with the same result. It holds:
 
-- `masculine`: 14,200 words that the two sets of endings below do not read as masculine, such as `dia` and `hotel`.
+- `masculine`: 14,198 words that the two sets of endings below do not read as masculine, such as `dia` and `hotel`.
 - `feminine`: 2,875 words that they do not read as feminine, such as `lei`.
 - `no_gender`: 250 words that have no single gender and that an ending of `more_suffixes` would match, such as `soprano` and `disso`.
 - `more_suffixes`: the endings of TugaLex that `gender_suffixes` does not have, such as `-os`.
@@ -72,7 +72,7 @@ Count the rows of a packaged file with the standard library:
 
 Not every word of the lists is a noun. `masculine` and `feminine` also hold pronouns, numerals and contractions that agree with a noun, such as `ele`.
 
-This code gives the gender of a word in lowercase:
+This code gives the gender of a word in lowercase. The first ending that matches decides, and an ending with `null` gives no gender:
 
 ```python
 import json
@@ -96,18 +96,18 @@ print([gender(word) for word in ("dia", "lei", "livro", "novos", "disso")])
 
 Keep the other steps of `_gender_of` as they are:
 
-- `function_words`, the currency nouns, the genders that the caller gives and the `noun_gender` table come first. The lists do not hold the function words, and `gender("este")` gives `None`.
+- `function_words`, the currency nouns, the genders that the caller gives and the `noun_gender` table come first. The code above gives many function words a gender, such as `esta` and `para`, so it must not see them.
 - With `lexicon=False`, `_gender_of` uses `gender_suffixes` only. Do not add `more_suffixes` to `gender_suffixes`: `2 vezes 3 são 6` would then read "duas vezes três são seis".
 
 A word that is in no list needs `more_suffixes` too. A number before a word with no gender takes the default gender, which is masculine, but two forms need a known gender. pt-PT reads `3 500 novos empregos` as "três mil e quinhentos novos empregos" only when `novos` has a gender, and else leaves `3 500`. `1/2 livro` is "meio livro" only when `livro` has one.
 
 The result differs from `get_noun_gender` for a noun of both genders: `artista` is `"mf"` there, and `feminine` here by its ending.
 
-The file is in the repository and not in the wheel. To pin a version, copy the file from a release tag. Tags up to 3.13.0a1 do not have it.
+The file is in the repository and not in the wheel. To pin a version, copy the file from a release tag. Older tags do not have it.
 
 Its licence is CC BY-SA 4.0, not the Apache-2.0 of the code, because the words and genders come from the English Wiktionary through [kaikki.org](https://kaikki.org/dictionary/Portuguese/index.html). `scripts/noun_gender_overrides.csv` corrects some of them, most with a Priberam citation. Keep `source` with a copy: it holds the attribution, the changes and the address of the licence.
 
-The lists were computed against text2spoken 0.0.2a331. After a change of the gender data, or of `gender_suffixes` or `function_words` in text2spoken, write the file again:
+The lists were computed against text2spoken 0.0.2a338. After a change of the gender data, or of `gender_suffixes` or `function_words` in text2spoken, write the file again:
 
 ```bash
 uv pip install -U --prerelease=allow text2spoken
