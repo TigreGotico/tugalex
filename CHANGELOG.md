@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.14.0a1](https://github.com/TigreGotico/tugalex/tree/3.14.0a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.13.1a1...3.14.0a1)
+
+**Merged pull requests:**
+
+- feat: noun-gender export for text2spoken [\#170](https://github.com/TigreGotico/tugalex/pull/170) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.13.1a1](https://github.com/TigreGotico/tugalex/tree/3.13.1a1) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/3.13.0a2...3.13.1a1)
@@ -401,10 +409,6 @@
 ## [2.4.3a1](https://github.com/TigreGotico/tugalex/tree/2.4.3a1) (2026-11-13)
 
 [Full Changelog](https://github.com/TigreGotico/tugalex/compare/2.4.2a1...2.4.3a1)
-
-**Merged pull requests:**
-
-- fix: add the Portal entries pai and mãe to the regional dictionary [\#63](https://github.com/TigreGotico/tugalex/pull/63) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [2.4.2a1](https://github.com/TigreGotico/tugalex/tree/2.4.2a1) (2026-11-12)
 
